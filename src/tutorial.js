@@ -119,8 +119,6 @@ export class TutorialManager {
         this._tunnelEntered  = false;
         /** step 3 के लिए — antimaCharana शुरू होने की प्रतीक्षा */
         this._waitingForAntimaCharana = false;
-        /** step 3 के लिए — antimaCharana शुरू होने की प्रतीक्षा (card रोकने हेतु) */
-        this._waitingForAntimaCharana = false;
         /** step 4 के लिए — पहला प्रारब्ध मिलने की प्रतीक्षा */
         this._waitingForPraarabdha = false;        
     }
