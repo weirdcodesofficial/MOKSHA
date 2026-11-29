@@ -144,7 +144,7 @@ const STRINGS = {
 
         'tutorial.praarabdha.credit': '— स्कन्द पुराण',
         'tutorial.praarabdha.meaning': '',
-        'tutorial.praarabdha.task': 'प्रारब्ध भोगना ही पड़ता है — टाला नहीं जा सकता।\nमृत्यु पर प्रारब्ध +१ जुड़ता है। धैर्य रखो।\n\n"ENTER" दबाओ — यात्रा शुरू हो!',
+        'tutorial.praarabdha.task': '📜 प्रारब्ध भोगना ही पड़ता है — टाला नहीं जा सकता।\nमृत्यु पर प्रारब्ध +१ जुड़ता है। धैर्य रखो।\n\n"ENTER" दबाओ — यात्रा शुरू हो!',
         'tutorial.praarabdha.hint': 'पुण्य, नाम, और समर्पण से मोक्ष मिलता है।',
         
         // ── अंत-स्क्रीन (End screens) ──
@@ -371,7 +371,7 @@ const STRINGS = {
 
         'tutorial.praarabdha.credit': '— Skanda Purana',
         'tutorial.praarabdha.meaning': 'Papa wanes through enduring; impurity wanes through tapas.',
-        'tutorial.praarabdha.task': 'Praarabdha must be endured — it cannot be avoided.\nOn death, Praarabdha increases by 1. Be patient.\n\nPress "ENTER" — let the journey begin!',
+        'tutorial.praarabdha.task': '📜 Praarabdha must be endured — it cannot be avoided.\nOn death, Praarabdha increases by 1. Be patient.\n\nPress "ENTER" — let the journey begin!',
         'tutorial.praarabdha.hint': 'Moksha comes through Punya, Naama, and Samarpana.',        
 
         // ── End screens ──
