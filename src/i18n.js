@@ -129,7 +129,7 @@ const STRINGS = {
 
         'tutorial.maya.credit': '— योगवासिष्ठ',
         'tutorial.maya.meaning': ' नाम जपत मंगल दिसि दसहूँ।',
-        'tutorial.maya.task': 'ऊपर से गिरती माया-\n🌿 पुण्य: अच्छे कर्म — सुखद, परंतु बंधन।\n🥀 पाप: बुरे कर्म — आघात + दृष्टि-भ्रम।\n🐚 शंख (चक्रवात-शमन) : Y | GAMEPAD Y: शंख-ध्वनि से माया-चक्रवात नष्ट करें।\n🪔 ज्योति (दृष्टि-प्रकाश) : B | GAMEPAD B: पाप-अंधकार में दृष्टि पुनः प्राप्त करें।\nॐ Naama: The greatest aid in attaining Moksha.\n✋ कृपा: २० नाम पर १ कृपा। कृपा बढ़ने से पाप-माया घटती है।',
+        'tutorial.maya.task': 'ऊपर से गिरती माया-\n🌿 पुण्य: अच्छे कर्म — सुखद, परंतु बंधन।\n🥀 पाप: बुरे कर्म — आघात + दृष्टि-भ्रम।\n🐚 शंख (चक्रवात-शमन) : Y | GAMEPAD Y: शंख-ध्वनि से माया-चक्रवात नष्ट करें।\n🪔 ज्योति (दृष्टि-प्रकाश) : B | GAMEPAD B: पाप-अंधकार में दृष्टि पुनः प्राप्त करें।\nॐ Naama: The greatest aid in attaining Moksha.\n✋ कृपा: २० नाम पर १ कृपा। कृपा बढ़ने से पाप-माया घटती है।\n🌀 चक्रवात: संसार का भ्रम-तूफ़ान — 160px range में player को स्वयं की ओर खींचता है। अन्य शुभ/अशुभ माया को भी खींचता है।',
         'tutorial.maya.hint': 'माया पहचानना — पहला कदम है।',
 
         'tutorial.jaapa.credit': '— रामचरितमानस',
@@ -356,7 +356,7 @@ const STRINGS = {
 
         'tutorial.maya.credit': '— Yogavashishtha',
         'tutorial.maya.meaning': 'This universe is a prison of Maya; it deludes the entire world.',
-        'tutorial.maya.task': 'Collect/Dedicate floating Karma Maya-\n🌿 Punya: Good karma — pleasant, yet bondage..\n🥀 Paapa: Bad karma — a strike, and clouded vision.\n🐚 Shankha (quells the storm) : Y | GAMEPAD Y: Destroy the Maya-Chakravaata with the sound of the conch.\n🪔 Jyoti (light of sight) : B | GAMEPAD B: Regain vision in the darkness of Paapa.\nॐ Naama (self-remembrance): The pure energy that burns Praarabdha to ash.\n✋ Kripa: 1 Kripa for every 20 Naama. As Kripa grows, the Maya of Paapa wanes.',
+        'tutorial.maya.task': 'Collect/Dedicate floating Karma Maya-\n🌿 Punya: Good karma — pleasant, yet bondage..\n🥀 Paapa: Bad karma — a strike, and clouded vision.\n🐚 Shankha (quells the storm) : Y | GAMEPAD Y: Destroy the Maya-Chakravaata with the sound of the conch.\n🪔 Jyoti (light of sight) : B | GAMEPAD B: Regain vision in the darkness of Paapa.\nॐ Naama (self-remembrance): The pure energy that burns Praarabdha to ash.\n✋ Kripa: 1 Kripa for every 20 Naama. As Kripa grows, the Maya of Paapa wanes.\n🌀 Chakravaata: The storm of Samsara — pulls the player toward itself within a 160px range. Also drags nearby Shuvha and Ashuvha Maya into its vortex.',
         'tutorial.maya.hint': 'Recognising Maya — that is the first step.',
 
         'tutorial.jaapa.credit': '— Raamacharitmaanasa',
