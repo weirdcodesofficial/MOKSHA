@@ -166,8 +166,8 @@ const PAGE_2 = {
 
             // ── Fruits of karma ──
             { type: 'heading', text: '⏳ Fruits of Karma ⏳' },
-            { type: 'term', label: '🌿 Punya', text: 'Good deeds — pleasant, yet bondage.' },
-            { type: 'term', label: '🥀 Paapa', text: 'Ill deeds — a strike, and clouded vision.' },
+            { type: 'term', label: '🌿 Punya', text: 'Good karma — pleasant, yet bondage.' },
+            { type: 'term', label: '🥀 Paapa', text: 'Bad karma — a strike, and clouded vision.' },
             { type: 'term', label: 'ॐ Naama', text: 'The greatest aid in attaining Moksha.' },
             { type: 'term', label: '✋ Kripa', text: '1 Kripa for every 20 Naama. As Kripa grows, the Maya of Paapa wanes.' },
             { type: 'term', label: '📜 Praarabdha', text: 'At every rebirth — however great the accumulated karma — Praarabdha rises by only +1. It hastens Samaya by ×1.15. Maximum 15. With 10 Naama the rate of enduring doubles.' },

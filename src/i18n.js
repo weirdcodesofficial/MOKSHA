@@ -124,17 +124,17 @@ const STRINGS = {
 
         'tutorial.move.credit': '— भगवद्गीता ६.५',
         'tutorial.move.meaning': '',
-        'tutorial.move.task': 'अपनी लगाम (मन) को खींचो और इंद्रियों को नियंत्रित करो।\nकीबोर्ड: ← → | Gamepad: L-Stick',
+        'tutorial.move.task': '☸️ अपनी लगाम 🪢 (मन) को खींचो और इंद्रियों को नियंत्रित करो।\n W/D or arrow keys ⬅️ ➡️',
         'tutorial.move.hint': 'आत्मा का उद्धार स्वयं आत्मा करे।',
 
         'tutorial.maya.credit': '— योगवासिष्ठ',
-        'tutorial.maya.meaning': '',
-        'tutorial.maya.task': 'ऊपर से गिरती माया को संचित/समर्पित करो।\nश्वेतवर्ण(एकाक्षर) "ॐ" — नाम(मंत्र) है, इसे संचित करो।',
+        'tutorial.maya.meaning': ' नाम जपत मंगल दिसि दसहूँ।',
+        'tutorial.maya.task': 'ऊपर से गिरती माया-\n🌿 पुण्य: अच्छे कर्म — सुखद, परंतु बंधन।\n🥀 पाप: बुरे कर्म — आघात + दृष्टि-भ्रम।\n🐚 शंख (चक्रवात-शमन) : Y | GAMEPAD Y: शंख-ध्वनि से माया-चक्रवात नष्ट करें।\n🪔 ज्योति (दृष्टि-प्रकाश) : B | GAMEPAD B: पाप-अंधकार में दृष्टि पुनः प्राप्त करें।\nॐ Naama: The greatest aid in attaining Moksha.\n✋ कृपा: २० नाम पर १ कृपा। कृपा बढ़ने से पाप-माया घटती है।',
         'tutorial.maya.hint': 'माया पहचानना — पहला कदम है।',
 
         'tutorial.jaapa.credit': '— रामचरितमानस',
         'tutorial.jaapa.meaning': '',
-        'tutorial.jaapa.task': 'नाम-जाप करो।\nकीबोर्ड: SPACE | Gamepad: RT\n(नाम संग्रह होने पर ही काम करेगा)',
+        'tutorial.jaapa.task': '📿 नाम-जाप करो।\nकीबोर्ड: SPACE | Gamepad: RT\n(नाम संग्रह होने पर ही काम करेगा)',
         'tutorial.jaapa.hint': 'नाम ही रक्षा करता है — बार-बार जपो।',
 
         'tutorial.tunnel.credit': '— भगवद्गीता १८.५५',
@@ -351,17 +351,17 @@ const STRINGS = {
 
         'tutorial.move.credit': '— Bhagavad Gita 6.5',
         'tutorial.move.meaning': 'Let one lift oneself by oneself; let one not degrade oneself.',
-        'tutorial.move.task': 'Pull the reins of your mind and control your senses.\nKeyboard: ← → | Gamepad: L-Stick',
+        'tutorial.move.task': 'Pull the reins 🪢 of your mind and control your senses.\n w/D arrow keys ⬅️ ➡️',
         'tutorial.move.hint': 'Let the self be uplifted by the self.',
 
         'tutorial.maya.credit': '— Yogavashishtha',
         'tutorial.maya.meaning': 'This universe is a prison of Maya; it deludes the entire world.',
-        'tutorial.maya.task': 'Collect/Dedicate floating Karma Maya.\nThe White Glowing/Single Letter "ॐ" is the Naama — collect it.',
+        'tutorial.maya.task': 'Collect/Dedicate floating Karma Maya-\n🌿 Punya: Good karma — pleasant, yet bondage..\n🥀 Paapa: Bad karma — a strike, and clouded vision.\n🐚 Shankha (quells the storm) : Y | GAMEPAD Y: Destroy the Maya-Chakravaata with the sound of the conch.\n🪔 Jyoti (light of sight) : B | GAMEPAD B: Regain vision in the darkness of Paapa.\nॐ Naama (self-remembrance): The pure energy that burns Praarabdha to ash.\n✋ Kripa: 1 Kripa for every 20 Naama. As Kripa grows, the Maya of Paapa wanes.',
         'tutorial.maya.hint': 'Recognising Maya — that is the first step.',
 
         'tutorial.jaapa.credit': '— Raamacharitmaanasa',
-        'tutorial.jaapa.meaning': 'Naama brings auspiciousness in all ten directions.',
-        'tutorial.jaapa.task': 'Chant the Naama.\nKeyboard: SPACE | Gamepad: RT\n(works only when Naama has been collected)',
+        'tutorial.jaapa.meaning': 'Naama jaapa brings auspiciousness in all ten directions.',
+        'tutorial.jaapa.task': '📿 Chant the Naama.\nKeyboard: SPACE | Gamepad: RT\n(works only when Naama has been collected)',
         'tutorial.jaapa.hint': 'The Naama alone protects — chant it again and again.',
 
         'tutorial.tunnel.credit': '— Bhagavad Gita 18.55',
