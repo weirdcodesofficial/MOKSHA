@@ -1,5 +1,23 @@
 # 🕉️ *मोक्ष*
+<div align="right">
 
+[English](#english) | [हिन्दी](#hindi)
+
+</div>
+
+<details open>
+<summary><a id="english"></a>🇬🇧 <strong>English</strong></summary>
+
+English description of MOKSHA goes here.
+
+</details>
+
+<details>
+<summary><a id="hindi"></a>🇮🇳 <strong>हिन्दी</strong></summary>
+
+मोक्ष का हिंदी विवरण यहाँ लिखें।
+
+</details>
 > **"मोक्ष प्राप्ति का एकमात्र मार्ग — त्याग।"**
 > *The only path to liberation — is let it go.*
 
