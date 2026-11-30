@@ -8,76 +8,65 @@
 <details open>
 <summary><a id="english"></a>🇬🇧 <strong>English</strong></summary>
 
-English description of MOKSHA goes here.
-
-</details>
-
-<details>
-<summary><a id="hindi"></a>🇮🇳 <strong>हिन्दी</strong></summary>
-
-मोक्ष का हिंदी विवरण यहाँ लिखें।
-
-</details>
-> **"मोक्ष प्राप्ति का एकमात्र मार्ग — त्याग।"**
 > *The only path to liberation — is let it go.*
 
 An HTML5 browser game rooted in **Sanatan shaashtra** and **Karmic Philosophy**.
 Control your chariot through the cosmic field, master your senses, burn your karma, and attain **Moksha**.
 
-⚠️ **महत्वपूर्ण चेतावनी (Important Notice)** यह गेम खेलने के लिए **कीबोर्ड (Keyboard)** या **गेमपैड (Gamepad)** की आवश्यकता है। कृपया बेहतर अनुभव के लिए इसे अपने **डेस्कटॉप** या **लैपटॉप Chrome ब्राउज़र** पर ही खोलें।
+⚠️ **Important Notice:** A **Keyboard** or **Gamepad** is required to play this game. Please open it on your **Desktop** or **Laptop Chrome browser** for the best experience.
 
-🎮 **[Play on itch.io](https://weirdcodes.itch.io/moksha)** &nbsp;|&nbsp;
-💛 **[Support on PayPal](https://paypal.me/pankajsharma18)**
-
----
-
-- For now its only for hindi users who deeply understand hindu philosophy.
-- You have to control you senses to get out the reincarnation cycle for getting moksha.
-- Challenge is that how less reincarnations you get before you get moksha.​​
+🎮 **[itch.io पर खेलें](https://weirdcodes.itch.io/moksha)** &nbsp;|&nbsp;
+💛 **[PayPal पर सहयोग करें](https://paypal.me/pankajsharma18)**
 
 ---
 
-## 🕉️ Spiritual Philosophy (Sanatan Model)
+- For now, it is exclusively for Hindi-speaking users who have a deep understanding of Hindu philosophy.
+- You must control your senses to break free from the cycle of reincarnation and attain Moksha.
+- The real challenge is seeing how few reincarnations it takes you to achieve Moksha.
 
-The game is built on **Katha Upanishad's chariot metaphor** (Nachiketopakhyana):
+---
 
-| Symbol | Game Element | Meaning |
+## 🕉️ आध्यात्मिक दर्शन (सनातन मॉडल)
+
+यह गेम **कठोपनिषद के रथ-रूपक** (नचिकेता-उपाख्यान) पर आधारित है:
+
+| प्रतीक | गेम का तत्व | आध्यात्मिक अर्थ |
 |---|---|---|
-| 🐎 6 Horses | Six senses of the player | इंद्रियाँ — The senses |
-| 🪢 Reins | Player control | मन — The mind |
-| 🛻 Chariot | Game entity | शरीर — The body |
-| 👁️ Passenger | Soul (Aatma) | आत्मा — The soul |
-| ॐ Naam-Jaap | SPACE / RT button | नाम-स्मरण — Self-remembrance |
-| 🌬️ Swaansa | Lotus petals ring | आयु-शेष — Remaining life |
+| 🐎 6 घोड़े | खिलाड़ी की छह इंद्रियाँ | इंद्रियाँ (पाँच ज्ञानेंद्रियाँ और मन) |
+| 🪢 लगाम | खिलाड़ी का नियंत्रण | मन (इंद्रियों को साधने वाला) |
+| 🛻 रथ | गेम का मुख्य पात्र | शरीर (भौतिक देह) |
+| 👁️ रथी (यात्री) | जीवात्मा | आत्मा (भीतर स्थित चेतना) |
+| ॐ नाम-जाप | SPACE / RT बटन | नाम-स्मरण (आत्म-स्मरण) |
+| 🌬️ श्वांस | कमल की पंखुड़ियों का घेरा | आयु-शेष (बचा हुआ जीवनकाल) |
 
 ### Core Karma System
 
 | Concept | Variable | Behaviour |
 |---|---|---|
-| **पुण्य** (Good Karma) | `shuvhaKarma` | Slows chariot; auto-binds if not released in time |
-| **पाप** (Bad Karma) | `ashuvhaKarma` | Slows + strikes chariot (vision distortion) |
-| **प्रारब्ध** (Past Life Karma) | `prarabdha` | +1 per rebirth only (regardless of sanchita karma amount); endured over time — speeds samaya decay ×1.15; 10 Naam accelerates bhog 2×; max 15 |
-| **समर्पित** (Surrendered) | `samarpita` | ≥50 triggers चेतना-जागृति (Awakening) |
-| **चेतना-जागृति** (Awakening) | `chetanaaJaagrita` | **True gate for Moksha** — also grants `isKarmaImmune` (गीता 4.37) |
-| **कृपा** (Grace) | `kripa` | Earned through surrender; frees karma-bondage |
-| **शंख** (Conch) | `shankha` | Dispels chakravaata (तूफ़ान) of Maya when Naam is unavailable (यंत्र-मार्ग) |
-| **ज्योति** (Lamp) | `jyoti` | Restores vision in the darkness of bad karma |
+| **Punya** (Good Karma) | `shuvhaKarma` | Slows chariot; auto-binds if not released in time |
+| **Paap** (Bad Karma) | `ashuvhaKarma` | Slows + strikes chariot (vision distortion) |
+| **Prarabdha** (Past Life Karma) | `prarabdha` | +1 per rebirth only (regardless of sanchita karma amount); endured over time — speeds samaya decay ×1.15; 10 Naam accelerates bhog 2×; max 15 |
+| **Samarpita** (Surrendered) | `samarpita` | ≥50 triggers Chetanaa-Jaagriti (Awakening) |
+| **Chetanaa-Jaagriti** (Awakening) | `chetanaaJaagrita` | **True gate for Moksha** — also grants `isKarmaImmune` (Gita 4.37) |
+| **Kripa** (Grace) | `kripa` | Earned through surrender; frees karma-bondage |
+| **Shankha** (Conch) | `shankha` | Dispels chakravaata (storm) of Maya when Naam is unavailable (Yantra-Marga) |
+| **Jyoti** (Lamp) | `jyoti` | Restores vision in the darkness of bad karma |
 
 ## 🎮 Controls
 
 | Action | Keyboard | Gamepad | Spiritual Meaning |
 |---|---|---|---|
-| Steer Chariot | `A` / `D`, `←` / `→` | DPAD L/R | इंद्रिय-नियंत्रण |
-| Naam-Jaap (Chant) | `SPACE` | RT (7) | Naama jaapa maya ko bhashma karke samarpita karta hai. |
+| Steer Chariot | `A` / `D`, `←` / `→` | DPAD L/R | Sense-control (Indriya-Niyantrana) |
+| Naam-Jaap (Chant) | `SPACE` | RT (7) | Chanting burns away illusion (Maya) and builds surrender |
 | Vairagya (Detach) | `S`, `↓` | X (2) | Prevent good-karma bondage |
 | Samarpana (Surrender) | `W`, `↑` | RB (5) | Only in final phase (samaya < 100) |
 | Pralaya (Sacrifice) | `Q` | LB (4) | Voluntary chariot dissolution |
 | Pure Rebirth | `R` | LT (6) | Zero karma → new life |
-| shaashtra (Knowledge) | `ESC` | BACK (8) | Open wisdom scroll |
+| Shaashtra (Knowledge) | `ESC` | BACK (8) | Open wisdom scroll |
 | Pause | `F` | START (9) | Stillness |
-| Shankha (Conch) | `Y` | Y (0) | Dispel chakravaata (यंत्र-मार्ग, when Naam unavailable) |
+| Shankha (Conch) | `Y` | Y (0) | Dispel chakravaata (Yantra-Marga, when Naam is unavailable) |
 | Jyoti (Lamp) | `B` | B (1) | Restore vision in bad-karma darkness |
-| shaashtra Scroll | `↑` / `↓` (hold) | DPAD U/D | Navigate wisdom text |
+| Shaashtra Scroll | `↑` / `↓` (hold) | DPAD U/D | Navigate wisdom text |
 
 ---
 
@@ -86,20 +75,20 @@ The game is built on **Katha Upanishad's chariot metaphor** (Nachiketopakhyana):
 - 🕉️ **Vedic Karma Engine** — Real-time Punya/Paap/Prarabdha/Samarpita system
 - 🌸 **Lotus Petal Ring** — 10 animated petals visualise remaining swaansa
 - 🌀 **Chakravaata (Maya Tufaan)** — Can only be dispelled by Naam-Jaapa or Shankha if Naam-Jaap unavailable
-- 🎵 **Layered Ambient Audio** — 4 continuous loops (bgMusic, Shathendriya, SushuptiSwaansa, JaagritaSwaansa) with smooth duck/fade
+- 🎵 **Layered Ambient Audio** — 4 continuous loops (`bgMusic`, `Shathendriya`, `SushuptiSwaansa`, `JaagritaSwaansa`) with smooth duck/fade
 - 🔮 **Sci-Fi Yantra Visuals** — CRT scanlines, gold scan-sweep, Yantra polygons, cyberGrid
 - 🔱 **Three End States** — Moksha (liberation), Pralaya (dissolution), Punarjanma (rebirth)
 - 🎮 **Full Gamepad Support** — Xbox/generic controller with deadzone handling
 - 📱 **Mobile Touch Controls** — On-screen virtual buttons overlay; multi-touch safe; blocker-stack visibility system
 - 🔄 **Gyroscope Steering** — Device tilt → chariot steering (gamma axis); iOS 13+ permission dialog; calibration support
-- 🎓 **Guru-Diksha Tutorial** — 5-step गुरु-दीक्षा system; slow-mode cards; forced maya spawn; praarabdha-wait gate
+- 🎓 **Guru-Diksha Tutorial** — 5-step Guru-Diksha system; slow-mode cards; forced maya spawn; praarabdha-wait gate
 - ⚡ **60fps Performance** — Pool-based architecture (no GC pressure), sprite caching, emoji sprite cache, gradient buckets
-- 📜 **In-Game shaashtra** — Full philosophical treatise accessible via ESC
+- 📜 **In-Game Shaashtra** — Full philosophical treatise accessible via ESC
 - 🔔 **Canvas Alert Queue** — Contextual slide-in alert cards (top-right), category-colored, auto-dismiss; de-duplicated (no per-second flood)
 - ⚖️ **Prarabdha Bhog System** — Endure past karma over time; unit-break explosion; MAX 15 cap; samaya penalty ×1.15; `_praarabdhaSpeedMul` carry-forward across janma
-- 👁️ **Chetanaa Immunity** — चेतना-जागृति grants karma immunity (गीता 4.37 — ज्ञानाग्निः सर्वकर्माणि भस्मसात्)
-- 🧩 **ES6 Modular Architecture** — KarmaEngine split into 4 mixins: KarmaMixin, PhysicsMixin, StateMixin + Renderer + Touch + Tutorial
-- 🧘‍♀️ **Bhakti-Marga Spawn Bias** — Naama always spawns inside the tunnel (tunnelProb=1.0); other Maya objects spawn 85% outside and 15% inside — obstacles remain but Naama stays dominant in the path
+- 👁️ **Chetanaa Immunity** — Chetanaa-Jaagriti grants karma immunity (Gita 4.37 — *Jnanagnih sarva-karmani bhasmasat*)
+- 🧩 **ES6 Modular Architecture** — KarmaEngine split into 4 mixins: `KarmaMixin`, `PhysicsMixin`, `StateMixin` + `Renderer` + `Touch` + `Tutorial`
+- 🧘‍♀️ **Bhakti-Marga Spawn Bias** — Naama always spawns inside the tunnel (`tunnelProb=1.0`); other Maya objects spawn 85% outside and 15% inside — obstacles remain but Naama stays dominant in the path
 
 ---
 
@@ -132,9 +121,10 @@ http://localhost:8080
 - **Required APIs:** HTML5 Canvas 2D, RequestAnimationFrame, Web Audio API, Fetch, **ES6 Modules**
 
 ### High Mode vs Low Mode
-```
+```javascript
 gameReadinessMode = (audioLoadFailures.length === 0) ? 'high' : 'low'
 ```
+
 > High/Low Mode is determined by **audio load success**, not hardware specs.
 
 | Factor | High Mode | Low Mode |
@@ -148,12 +138,17 @@ gameReadinessMode = (audioLoadFailures.length === 0) ? 'high' : 'low'
 - **RAM:** 4GB (minimum), 8GB+ (recommended)
 - **GPU:** Integrated graphics sufficient
 
+### Hardware (for 60fps)
+- **CPU:** Dual-core 2015+ (minimum), Quad-core (recommended)
+- **RAM:** 4GB (minimum), 8GB+ (recommended)
+- **GPU:** Integrated graphics sufficient
+
 ### Browser Settings
 1. Hardware acceleration **ON**
 2. Run in **foreground tab** (background RAF throttles timer)
 3. Browser zoom at **100%** (conflicts with `scaleGame()`)
 4. Disable aggressive extensions (may block CDN audio/fonts → Low Mode)
-5. ⚠️ Firefox पर smooth 60fps की गारंटी नहीं — **Chrome strongly recommended**
+5. ⚠️ Smooth 60fps is not guaranteed on Firefox — **Chrome strongly recommended**
 
 ---
 
@@ -178,26 +173,292 @@ MOKSHA/
 ├── style.css         — All UI styles, extracted from index.html
 ├── audio/            — 28 .mp3 ambient & SFX files
 └── src/
-    ├── audio.js      — AudioManager: 28-mp3 preload, ambient layers, duck system
-    ├── engine.js     — KarmaEngine: slim orchestrator, core loop, pools, state transitions
-    ├── i18n.js       — भाषा-प्रबंधक: hi/en keys, persistence, resolveAlert, tLines
-    ├── shaashtra.js  — शास्त्र-ग्रंथ: 3 pages, संरचित blocks, श्लोक-कोश (भाषा-निरपेक्ष)
-    ├── karma.js      — KarmaMixin: Vedic logic, maya spawn, kripa, forceSpawnMaya
-    ├── physics.js    — PhysicsMixin: glow-rings, particles, floating text, pool helpers
-    ├── state.js      — StateMixin: HUD updates, alert queue, triggerAlert, animations
-    ├── render.js     — Renderer: Canvas draw functions, alert cards, tutorial card, sprite caches
-    ├── touch.js      — TouchControls: on-screen buttons, blocker-stack; GyroscopeControls: tilt steering
-    ├── tutorial.js   — TutorialManager: 5-step गुरु-दीक्षा, slow-mode, praarabdha-wait gate
-    └── main.js       — Orchestrator: wires all modules, gameLoop, input, gamepad, gyro, tutorial
+├── audio.js      — AudioManager: 28-mp3 preload, ambient layers, duck system
+├── engine.js     — KarmaEngine: slim orchestrator, core loop, pools, state transitions
+├── i18n.js       — Language Manager: hi/en keys, persistence, resolveAlert, tLines
+├── shaashtra.js  — Shaashtra Scripture: 3 pages, structured blocks, shloka treasury (language-agnostic)
+├── karma.js      — KarmaMixin: Vedic logic, maya spawn, kripa, forceSpawnMaya
+├── physics.js    — PhysicsMixin: glow-rings, particles, floating text, pool helpers
+├── state.js      — StateMixin: HUD updates, alert queue, triggerAlert, animations
+├── render.js     — Renderer: Canvas draw functions, alert cards, tutorial card, sprite caches
+├── touch.js      — TouchControls: on-screen buttons, blocker-stack; GyroscopeControls: tilt steering
+├── tutorial.js   — TutorialManager: 5-step Guru-Diksha, slow-mode, praarabdha-wait gate
+└── main.js       — Orchestrator: wires all modules, gameLoop, input, gamepad, gyro, tutorial
+```
+
+---
+
+# 📖 MOKSHA — Project Reference Document (Developer Reference)
+
+> **Purpose:** This document serves as a permanent reference for the MOKSHA codebase.
+> **Last Updated Base:** v0.0.9 — Touch controls + Gyroscope steering + Guru-Diksha tutorial + StateMixin split (~8312 lines across 11 `src` files + `style.css`)
+> **Language/Stack:** HTML5 Canvas, Vanilla JS ES6 Modules (no build tooling, no TypeScript, no framework), Web Audio API, Gamepad API, Touch API, DeviceOrientation API
+
+---
+
+## 1. The Spiritual Model (Shaastriya Model)
+
+| Spiritual Concept | Code Variable / Constant | Meaning & Behaviour |
+|---|---|---|
+| **Punya** (Good Karma) | `shuvhaKarma`, `pendingGoodKarma` | Slows down speed; seductive temptation — auto-binds if not renounced in time |
+| **Paap** (Bad Karma) | `ashuvhaKarma` | Slows down speed + strikes the chariot (shake/vision distortion) |
+| **Prarabdha** (Past Karma) | `prarabdha` | +1 per rebirth only (regardless of accumulated karma amount); `MAX_PRARABDHA=15` cap; decays through endurance (×1.15 samaya penalty); 2× speed with 10 Naam |
+| **Samarpita** (Surrendered) | `samarpita` | When `>= CHETANA_JAGRITI_THRESHOLD` (50), triggers Chetanaa-Jaagriti |
+| **Chetanaa-Jaagriti** (Awakening) | `chetanaaJaagrita` (boolean) | **True condition for Moksha** — triggered at `samarpita >= 50`; grants `isKarmaImmune = true` upon awakening (Gita 4.37) |
+| **Naam** (Divine Name) | `sanchitaNaama` | 1 Naam = burns Punya, 5 Naam = burns Paap |
+| **Kripa** (Grace) | `kripa` | If bound → `kripa--` & karma moves to samarpita; if unbound → `kripa++` |
+| **Shankha** (Conch) | `shankha` | `Y`/gamepad — for dispelling chakravaata |
+| **Jyoti** (Lamp) | `jyoti` | `B`/gamepad — for vision in bad-karma darkness |
+| **Swaansa** (Breath) | `swaansa`, `samaya` | Visualised via lotus-petal ring (§2.8) |
+| **Cosmic Horizon** | `samaya <= 0` | Decision moment for Moksha or rebirth |
+| **Punarjanma** (Rebirth) | `punaraJanmaCount` + `isApavitra` | Time restarts from `SAMAYA_PRAARAMBHIKA` (2880) |
+
+### 1.1 Symbolism
+- **6 Horses** = 6 senses; **Reins** = Mind; **Chariot** = Body; **Charioteer** = Mind; **Passenger** = Soul (Aatma)
+- **Om Naam** = Self-remembrance; **Swaansa** (Breath) = Remaining lifespan — visualised via lotus-petal ring (§2.8)
+
+### 1.2 Moksha Condition
+```js
+if (shuvhaKarma === 0 && ashuvhaKarma === 0 && !pendingGoodKarma
+    && prarabdha === 0 && chetanaaJaagrita && poornaSamarpana) { /* Moksha */ }
+```
+⚠️ Always use the `chetanaaJaagrita` boolean, not `samarpita >= 50`.
+
+### 1.3 Rebirth — Pure vs Impure
+```js
+let isApavitra = (shuvhaKarma > 0 || ashuvhaKarma > 0 || prarabdha > 0);
+let earnsKripaOnRebirth = (sanchitaNaama >= 20 || samarpita >= 30 || chetanaaJaagrita);
+```
+"Impure" (`isApavitra`) only applies when karma-bondage remains — lacking `samarpita` or `naama` is not considered "impure".
+
+### 1.4 Grace Logic (`grantKripa`) — Scripture-Aligned Behaviour
+```js
+grantKripa(x, y, reason = null) {
+    let hadKarma = (shuvhaKarma + ashuvhaKarma) > 0;
+    if (hadKarma) {
+        if (kripa > 0) { kripa--; }   // Grace spent — used to free karma-bondage
+        samarpita += freedKarma;       // Freed karma converts into surrendered (samarpita)
+        shuvhaKarma = 0; ashuvhaKarma = 0;
+        // ⚠️ Prarabdha unaffected — burden of past lives, burned only by 10 Naam
+    } else { kripa++; }               // Pure grace received
+}
+```
+
+### 1.5 `chakravaata` — Scripture-Aligned Behaviour
+- `chakravaata` **also pulls the player** (range: 220px) — the fear-form of Maya
+- `chakravaata` also pulls `shuvha`/`rikta` Maya towards itself
+- `naam-jaap` ring burns `chakravaata` to ashes (Naam-Marga / Path of the Name) — the Divine Name is omnipotent
+- Shankha-ring (`Y`) also destroys `chakravaata` (Yantra-Marga / Path of the Instrument) — when no Naam is accumulated
+- Direct collision with player → `ashuvhaKarma++` — Naam or Shankha is the only protection
+
+---
+
+## 2. Core Game-State — Variable Map
+
+### 2.1 Karma / Moksha-Related State
+Properties of the `KarmaEngine` class (access all via `engine.*`):
+
+```
+engine.shuvhaKarma, engine.ashuvhaKarma, engine.sanchitaNaama  — Current active quantities
+engine.prarabdha, engine.samarpita, engine.punaraJanmaCount — Accumulated / lifetime counters
+engine.kripa, engine.shankha, engine.jyoti                  — Rare resource counters
+engine.chetanaaJaagrita (boolean)                            — Moksha gate
+engine.isKarmaImmune                                        — Temporary immunity / protection
+engine.poornaSamarpana                                      — All Naam surrendered in the final phase
+engine._praarabdhaSpeedMul                                  — Accumulated speed burden from past lives (carry-forward)
+engine._praarabdhaSpeedStack                                — FIFO stack — for undoing per-birth multiplier
+```
+
+</details>
+
+<details>
+<summary><a id="hindi"></a>🇮🇳 <strong>हिन्दी</strong></summary>
+
+> **"मोक्ष प्राप्ति का एकमात्र मार्ग — त्याग।"**
+
+**सनातन शास्त्र** और **कर्म सिद्धांत (दर्शन)** पर आधारित एक HTML5 ब्राउज़र गेम।
+ब्रह्मांडीय क्षेत्र (कर्मक्षेत्र) में अपने रथ को नियंत्रित करें, अपनी इंद्रियों पर विजय पाएं, अपने कर्मों को भस्म करें और **मोक्ष** प्राप्त करें।
+
+⚠️ **महत्वपूर्ण चेतावनी:** यह गेम खेलने के लिए **कीबोर्ड** या **गेमपैड** की आवश्यकता है। कृपया बेहतर अनुभव के लिए इसे अपने **डेस्कटॉप** या **लैपटॉप Chrome ब्राउज़र** पर ही खोलें।
+
+🎮 **[Play on itch.io](https://weirdcodes.itch.io/moksha)** &nbsp;|&nbsp;
+💛 **[Support on PayPal](https://paypal.me/pankajsharma18)**
+
+---
+
+- फिलहाल यह केवल उन हिंदी भाषी उपयोगकर्ताओं के लिए है जो हिंदू दर्शन (सनातन धर्म) की गहरी समझ रखते हैं।
+- मोक्ष प्राप्त करने और पुनर्जन्म के चक्र से बाहर निकलने के लिए आपको अपनी इंद्रियों पर नियंत्रण रखना होगा।
+- असली चुनौती यह है कि आप मोक्ष प्राप्त करने से पहले कम से कम कितने पुनर्जन्म लेते हैं।
+
+---
+
+## 🕉️ आध्यात्मिक दर्शन (सनातन मॉडल)
+
+यह गेम **कठोपनिषद के रथ-रूपक** (नचिकेता-उपाख्यान) पर आधारित है:
+
+| प्रतीक | गेम का तत्व | आध्यात्मिक अर्थ |
+|---|---|---|
+| 🐎 6 घोड़े | खिलाड़ी की छह इंद्रियाँ | इंद्रियाँ (पाँच ज्ञानेंद्रियाँ और मन) |
+| 🪢 लगाम | खिलाड़ी का नियंत्रण | मन (इंद्रियों को साधने वाला) |
+| 🛻 रथ | गेम का मुख्य पात्र | शरीर (भौतिक देह) |
+| 👁️ रथी (यात्री) | जीवात्मा | आत्मा (भीतर स्थित चेतना) |
+| ॐ नाम-जाप | SPACE / RT बटन | नाम-स्मरण (आत्म-स्मरण) |
+| 🌬️ श्वांस | कमल की पंखुड़ियों का घेरा | आयु-शेष (बचा हुआ जीवनकाल) |
+
+### मुख्य कर्म प्रणाली (Core Karma System)
+
+| अवधारणा | वेरिएबल (Variable) | व्यवहार (Behaviour) |
+|---|---|---|
+| **पुण्य** (शुभ कर्म) | `shuvhaKarma` | रथ की गति धीमी करता है; समय पर न छोड़ने पर स्वतः बंधन बन जाता है |
+| **पाप** (अशुभ कर्म) | `ashuvhaKarma` | रथ को धीमा करता है और आघात पहुँचाता है (दृष्टि-भ्रम उत्पन्न होता है) |
+| **प्रारब्ध** (पूर्व जन्म का कर्म) | `prarabdha` | प्रति पुनर्जन्म केवल +1 बढ़ता है (संचित कर्म की मात्रा चाहे जो हो); समय के साथ भोगना पड़ता है — समय क्षय (samaya decay) को ×1.15 तेज़ करता है; 10 नाम-जाप से भोग की गति 2× हो जाती है; अधिकतम सीमा 15 |
+| **समर्पित** (पूर्ण समर्पण) | `samarpita` | ≥50 होने पर चेतना-जागृति (Awakening) सक्रिय होती है |
+| **चेतना-जागृति** (आत्म-बोध) | `chetanaaJaagrita` | **मोक्ष का वास्तविक द्वार** — यह `isKarmaImmune` (कर्म-मुक्ति) भी प्रदान करता है (गीता 4.37) |
+| **कृपा** (ईश्वरीय अनुग्रह) | `kripa` | समर्पण के माध्यम से प्राप्त होती है; कर्म-बंधन से मुक्त करती है |
+| **शंख** (नाद) | `shankha` | जब नाम-जाप उपलब्ध न हो, तब माया के चक्रवात (तूफ़ान) को नष्ट करता है (यंत्र-मार्ग) |
+| **ज्योति** (प्रकाश) | `jyoti` | पाप कर्म के अंधकार में दृष्टि को पुनः स्पष्ट करती है |
+
+## 🎮 नियंत्रण (Controls)
+
+| क्रिया (Action) | कीबोर्ड (Keyboard) | गेमपैड (Gamepad) | आध्यात्मिक अर्थ |
+|---|---|---|---|
+| रथ संचालन (Steer Chariot) | `A` / `D`, `←` / `→` | DPAD L/R | इंद्रिय-नियंत्रण |
+| नाम-जाप (Chant) | `SPACE` | RT (7) | नाम-जाप माया को भस्म करके समर्पित करता है |
+| वैराग्य (Detach) | `S`, `↓` | X (2) | शुभ-कर्म (पुण्य) के बंधन से बचाव |
+| समर्पण (Surrender) | `W`, `↑` | RB (5) | केवल अंतिम चरण में सक्रिय (समय < 100) |
+| प्रलय (Sacrifice) | `Q` | LB (4) | स्वेच्छा से रथ (शरीर) का विसर्जन |
+| शुद्ध पुनर्जन्म (Pure Rebirth) | `R` | LT (6) | शून्य कर्म → नया जीवन |
+| शास्त्र (Knowledge) | `ESC` | BACK (8) | ज्ञान-ग्रंथ खोलें |
+| विराम (Pause) | `F` | START (9) | स्थिरता (ठहराव) |
+| शंख (Conch) | `Y` | Y (0) | माया के चक्रवात को नष्ट करें (यंत्र-मार्ग, जब नाम-जाप उपलब्ध न हो) |
+| ज्योति (Lamp) | `B` | B (1) | पाप-कर्म के अंधकार में दृष्टि पुनः प्राप्त करें |
+| शास्त्र स्क्रॉल (Scroll) | `↑` / `↓` (दबाए रखें) | DPAD U/D | ज्ञान-ग्रंथ के पृष्ठों को पढ़ें |
+
+---
+
+## ✨ मुख्य विशेषताएँ (Key Features)
+
+- 🕉️ **वैदिक कर्म इंजन (Vedic Karma Engine)** — रीयल-टाइम पुण्य / पाप / प्रारब्ध / समर्पित प्रणाली
+- 🌸 **कमल पंखुड़ी चक्र (Lotus Petal Ring)** — 10 एनिमेटेड पंखुड़ियाँ शेष श्वांस (आयु) को दर्शाती हैं
+- 🌀 **चक्रवात (माया तूफ़ान)** — इसे केवल नाम-जाप या नाम-जाप उपलब्ध न होने पर शंख द्वारा ही नष्ट किया जा सकता है
+- 🎵 **बहु-स्तरीय परिवेशी ध्वनि (Layered Ambient Audio)** — सहज डक/फेड के साथ 4 निरंतर ऑडियो लूप (`bgMusic`, `Shathendriya`, `SushuptiSwaansa`, `JaagritaSwaansa`)
+- 🔮 **साइ-फाई यंत्र विज़ुअल्स (Sci-Fi Yantra Visuals)** — CRT स्कैनलाइन्स, गोल्ड स्कैन-स्वीप, यंत्र बहुभुज (polygons) और `cyberGrid`
+- 🔱 **तीन अंतिम अवस्थाएँ (Three End States)** — मोक्ष (मुक्ति), प्रलय (विसर्जन) और पुनर्जन्म (नया जीवन)
+- 🎮 **पूर्ण गेमपैड सपोर्ट (Full Gamepad Support)** — डेडज़ोन हैंडलिंग के साथ Xbox और सामान्य कंट्रोलर का समर्थन
+- 📱 **मोबाइल टच नियंत्रण (Mobile Touch Controls)** — ऑन-स्क्रीन वर्चुअल बटन ओवरले; मल्टी-टच सुरक्षित; ब्लॉकर-स्टैक विज़िबिलिटी सिस्टम
+- 🔄 **जाइरोस्कोप संचालन (Gyroscope Steering)** — डिवाइस झुकाव (tilt) से रथ नियंत्रण (gamma axis); iOS 13+ अनुमति संवाद; कैलिब्रेशन सपोर्ट
+- 🎓 **गुरु-दीक्षा ट्यूटोरियल (Guru-Diksha Tutorial)** — 5-चरणीय गुरु-दीक्षा प्रणाली; स्लो-मोड कार्ड्स; फोर्स्ड माया स्पॉन; प्रारब्ध-प्रतीक्षा द्वार
+- ⚡ **60fps प्रदर्शन (60fps Performance)** — पूल-आधारित आर्किटेक्चर (बिना GC दबाव के), स्प्राइट कैशिंग, इमोजी स्प्राइट कैश और ग्रेडिएंट बकेट्स
+- 📜 **इन-गेम शास्त्र (In-Game Shaashtra)** — `ESC` दबाकर पढ़ा जा सकने वाला संपूर्ण दार्शनिक ग्रंथ
+- 🔔 **कैनवास अलर्ट क्यू (Canvas Alert Queue)** — संदर्भ-आधारित स्लाइड-इन अलर्ट कार्ड्स (ऊपर-दाएँ), श्रेणी-रंगीन, स्वतः बंद होने वाले; डुप्लीकेट-रहित
+- ⚖️ **प्रारब्ध भोग प्रणाली (Prarabdha Bhog System)** — समय के साथ पूर्व कर्मों को भोगना; यूनिट-ब्रेक विस्फोट; अधिकतम सीमा 15; समय दंड ×1.15; जन्मों के पार `_praarabdhaSpeedMul` का प्रभाव
+- 👁️ **चेतना अभयता (Chetanaa Immunity)** — चेतना-जागृति कर्मों के बंधन से मुक्ति प्रदान करती है (गीता 4.37 — *ज्ञानाग्निः सर्वकर्माणि भस्मसात्*)
+- 🧩 **ES6 मॉड्यूलर आर्किटेक्चर (Modular Architecture)** — `KarmaEngine` 4 मिक्सिन में विभाजित: `KarmaMixin`, `PhysicsMixin`, `StateMixin` + `Renderer` + `Touch` + `Tutorial`
+- 🧘‍♀️ **भक्ति-मार्ग स्पॉन बायस (Bhakti-Marga Spawn Bias)** — नाम सदैव मार्ग (tunnel) के भीतर प्रकट होता है (`tunnelProb=1.0`); माया की अन्य वस्तुएँ 85% बाहर और 15% भीतर प्रकट होती हैं — बाधाएँ बनी रहती हैं लेकिन पथ पर नाम की प्रधानता रहती है
+
+---
+
+## 🚀 लोकल सिस्टम पर कैसे चलाएँ (How to Run Locally)
+
+```bash
+# 1. रिपॉजिटरी क्लोन करें
+git clone https://github.com/weirdcodesofficial/MOKSHA.git
+cd MOKSHA
+
+# 2. लोकल सर्वर पर चलाएँ (ऑडियो और ES6 मॉड्यूल दोनों के लिए आवश्यक — file:// दोनों को ब्लॉक करता है)
+npx serve .
+# अथवा
+python -m http.server 8080
+
+# 3. ब्राउज़र में खोलें
+http://localhost:8080
+```
+
+> ⚠️ **`index.html` को सीधे न खोलें** — `file://` प्रोटोकॉल ऑडियो लोडिंग और ES6 मॉड्यूल इम्पोर्ट दोनों को ब्लॉक कर देता है → गेम शुरू नहीं होगा।
+
+---
+
+## 💻 सिस्टम आवश्यकताएँ (System Requirements)
+
+### ब्राउज़र (Browser)
+- ✅ **अनुशंसित (Recommended):** Chrome (पूर्णतः परीक्षित — सहज 60fps अनुभव)
+- ⚠️ **Firefox:** गेमपैड ऑटो-डिटेक्ट और ऑडियो ऑटोप्ले ब्लॉक रहता है
+- ⚠️ **Edge / Safari:** अपरीक्षित (Untested)
+- **आवश्यक APIs:** HTML5 Canvas 2D, RequestAnimationFrame, Web Audio API, Fetch, **ES6 Modules**
+
+### हाई मोड बनाम लो मोड
+```javascript
+gameReadinessMode = (audioLoadFailures.length === 0) ? 'high' : 'low'
+```
+
+> हाई/लो मोड का निर्धारण **ऑडियो लोड होने की सफलता** पर निर्भर करता है, न कि हार्डवेयर स्पेसिफिकेशन पर।
+
+| कारक (Factor) | हाई मोड (High Mode) | लो मोड (Low Mode) |
+|---|---|---|
+| नेटवर्क (Network) | सभी 28 mp3 फ़ाइलें समय पर लोड होती हैं | समय-सीमा (Timeout) समाप्त → Low |
+| Web Audio API | उपलब्ध है | पुराना ब्राउज़र → Low |
+| सर्वर / CDN | HTTP 200 | CORS / ब्लॉकर → Low |
+
+### हार्डवेयर (60fps के लिए)
+- **CPU:** डुअल-कोर (Dual-core) 2015+ (न्यूनतम), क्वाड-कोर (Quad-core) (अनुशंसित)
+- **RAM:** 4GB (न्यूनतम), 8GB+ (अनुशंसित)
+- **GPU:** इंटीग्रेटेड ग्राफिक्स (Integrated graphics) पर्याप्त है
+
+### हार्डवेयर (60fps के लिए)
+- **CPU:** डुअल-कोर (Dual-core) 2015+ (न्यूनतम), क्वाड-कोर (Quad-core) (अनुशंसित)
+- **RAM:** 4GB (न्यूनतम), 8GB+ (अनुशंसित)
+- **GPU:** इंटीग्रेटेड ग्राफिक्स (Integrated graphics) पर्याप्त है
+
+### ब्राउज़र सेटिंग्स (Browser Settings)
+1. हार्डवेयर एक्सेलेरेशन (Hardware acceleration) **ON** रखें
+2. गेम को **फ़ोरग्राउंड टैब (foreground tab)** में चलाएँ (बैकग्राउंड में RAF टाइमर धीमा हो जाता है)
+3. ब्राउज़र ज़ूम **100%** रखें (यह `scaleGame()` के साथ टकराव करता है)
+4. आक्रामक एक्सटेंशन (aggressive extensions) बंद करें (ये CDN ऑडियो/फ़ॉन्ट को ब्लॉक कर सकते हैं → Low Mode)
+5. ⚠️ Firefox पर सहज (smooth) 60fps की गारंटी नहीं है — **Chrome की दृढ़ता से अनुशंसा की जाती है**
+
+---
+
+## 🛠️ तकनीकी स्टैक (Tech Stack)
+
+| स्तर (Layer) | तकनीक (Technology) |
+|---|---|
+| रेंडरिंग (Rendering) | HTML5 Canvas 2D |
+| लॉजिक (Logic) | Vanilla JS (ES6 Modules) — बिना किसी फ्रेमवर्क या बिल्ड टूल के |
+| ऑडियो (Audio) | Web Audio API (लेयर्ड एम्बिएंट ध्वनि + SFX डक सिस्टम) |
+| इनपुट (Input) | Keyboard + Gamepad API + Touch API + DeviceOrientation API |
+| विज़ुअल्स (Visuals) | प्योर कैनवास (Pure Canvas) — कोई स्प्राइट नहीं, ऑडियो के अतिरिक्त कोई बाहरी एसेट नहीं |
+| स्टाइल (Style) | बाहरी `style.css` फ़ाइल (`index.html` से पृथक की गई) |
+
+---
+
+## 📁 फ़ाइल संरचना (File Structure)
+
+```
+MOKSHA/
+├── index.html        — मुख्य HTML ढाँचा + स्टार्ट स्क्रीन + टच-कंट्रोल ओवरले
+├── style.css         — सभी UI स्टाइल्स (index.html से पृथक की गई)
+├── audio/            — 28 .mp3 एम्बिएंट और SFX ऑडियो फ़ाइलें
+└── src/
+├── audio.js      — AudioManager: 28-mp3 प्रीलोड, एम्बिएंट लेयर्स, डक सिस्टम
+├── engine.js     — KarmaEngine: मुख्य ऑर्केस्ट्रेटर, कोर लूप, पूल्स, स्टेट ट्रांज़िशन
+├── i18n.js       — भाषा-प्रबंधक: hi/en कुंजियाँ, परसिस्टेंस, resolveAlert, tLines
+├── shaashtra.js  — शास्त्र-ग्रंथ: 3 पृष्ठ, संरचित ब्लॉक्स, श्लोक-कोश (भाषा-निरपेक्ष)
+├── karma.js      — KarmaMixin: वैदिक तर्क, माया स्पॉन, कृपा, forceSpawnMaya
+├── physics.js    — PhysicsMixin: ग्लो-रिंग्स, कण (particles), फ्लोटिंग टेक्स्ट, पूल हेल्पर्स
+├── state.js      — StateMixin: HUD अपडेट्स, अलर्ट क्यू, triggerAlert, एनिमेशन
+├── render.js     — Renderer: कैनवास ड्रॉ फ़ंक्शंस, अलर्ट कार्ड्स, ट्यूटोरियल कार्ड, स्प्राइट कैश
+├── touch.js      — TouchControls: ऑन-स्क्रीन बटन, ब्लॉकर-स्टैक; GyroscopeControls: टिल्ट स्टीयरिंग
+├── tutorial.js   — TutorialManager: 5-चरणीय गुरु-दीक्षा, स्लो-मोड, प्रारब्ध-प्रतीक्षा द्वार
+└── main.js       — ऑर्केस्ट्रेटर: सभी मॉड्यूल का संयोजन, gameLoop, इनपुट, गेमपैड, जाइरो, ट्यूटोरियल
 ```
 
 ---
 
 # 📖 मोक्ष — प्रोजेक्ट संदर्भ-दस्तावेज़ (Developer Reference)
 
-> **उद्देश्य:** यह दस्तावेज़ मोक्ष codebase के लिए एक स्थायी संदर्भ (reference) है।
-> **अंतिम अपडेट आधार:** v0.0.9 — Touch controls + Gyroscope steering + Guru-Diksha tutorial + StateMixin split (~8312 lines across 11 src files + style.css)
-> **भाषा/स्टैक:** HTML5 Canvas, Vanilla JS ES6 Modules (no build tooling, no TypeScript, no framework), Web Audio API, Gamepad API, Touch API, DeviceOrientation API
+> **उद्देश्य:** यह दस्तावेज़ मोक्ष कोडबेस (codebase) के लिए एक स्थायी संदर्भ (reference) है।
+> **अंतिम अपडेट आधार:** v0.0.9 — टच नियंत्रण + जाइरोस्कोप संचालन + गुरु-दीक्षा ट्यूटोरियल + StateMixin विभाजन (11 `src` फ़ाइलों और `style.css` में कुल ~8312 पंक्तियाँ)
+> **भाषा/स्टैक:** HTML5 Canvas, Vanilla JS ES6 Modules (बिना किसी बिल्ड टूल, TypeScript या फ्रेमवर्क के), Web Audio API, Gamepad API, Touch API, DeviceOrientation API
 
 ---
 
@@ -207,16 +468,16 @@ MOKSHA/
 |---|---|---|
 | **पुण्य** (शुभ कर्म) | `shuvhaKarma`, `pendingGoodKarma` | गति को मंद करता है; मोहक प्रलोभन — समय रहते त्याग न करने पर स्वतः बंध |
 | **पाप** (अशुभ कर्म) | `ashuvhaKarma` | गति मंद + रथ पर आघात (कंपन/दृष्टि-भ्रम) |
-| **प्रारब्ध** | `prarabdha` | प्रति पुनर्जन्म केवल +1 (संचित कर्म कितना भी हो); MAX_PRARABDHA=15 cap; भोग से घटता है (×1.15 samaya penalty); 10 नाम से 2× गति |
-| **समर्पित** | `samarpita` | जब >= CHETANA_JAGRITI_THRESHOLD (50), चेतना-जागृति ट्रिगर |
+| **प्रारब्ध** | `prarabdha` | प्रति पुनर्जन्म केवल +1 (संचित कर्म कितना भी हो); `MAX_PRARABDHA=15` सीमा; भोग से घटता है (×1.15 समय दंड); 10 नाम से 2× गति |
+| **समर्पित** | `samarpita` | जब `>= CHETANA_JAGRITI_THRESHOLD` (50), चेतना-जागृति ट्रिगर |
 | **चेतना-जागृति** | `chetanaaJaagrita` (boolean) | **मोक्ष की प्रामाणिक शर्त** — `samarpita >= 50` ट्रिगर; जागृति पर `isKarmaImmune = true` (गीता 4.37) |
-| **नाम** | `sanchitaNaama` | 1 नाम=पुण्य भस्म, 5=पाप भस्म|
-| **कृपा** | `kripa` | बंधन हो → kripa-- व कर्म समर्पित में; बंधन न हो → kripa++ |
-| **शंख** | `shankha` | Y/gamepad — chakravaata-शमन हेतु |
-| **ज्योति** | `jyoti` | B/gamepad — पाप-अंधकार में दृष्टि हेतु |
+| **नाम** | `sanchitaNaama` | 1 नाम = पुण्य भस्म, 5 नाम = पाप भस्म |
+| **कृपा** | `kripa` | बंधन हो → `kripa--` व कर्म समर्पित में; बंधन न हो → `kripa++` |
+| **शंख** | `shankha` | `Y`/गेमपैड — चक्रवात-शमन हेतु |
+| **ज्योति** | `jyoti` | `B`/गेमपैड — पाप-अंधकार में दृष्टि हेतु |
 | **श्वास** | `swaansa`, `samaya` | कमल-पंखुड़ी वलय से दृश्यित (§2.8) |
 | **ब्रह्मांडीय क्षितिज** | `samaya <= 0` | मोक्ष या पुनर्जन्म का निर्णय-क्षण |
-| **पुनर्जन्म** | `punaraJanmaCount` + `isApavitra` | समय SAMAYA_PRAARAMBHIKA (2880) से पुनः आरंभ |
+| **पुनर्जन्म** | `punaraJanmaCount` + `isApavitra` | समय `SAMAYA_PRAARAMBHIKA` (2880) से पुनः आरंभ |
 
 ### 1.1 प्रतीकवाद
 - **6 घोड़े** = 6 इंद्रियाँ; **लगाम** = मन; **रथ** = शरीर; **सारथी** = मन; **यात्री** = आत्मा
@@ -249,11 +510,11 @@ grantKripa(x, y, reason = null) {
 }
 ```
 
-### 1.5 chakravaata — शास्त्र-संगत व्यवहार
-- chakravaata **player को भी खींचता है** (range: 220px) — माया का भय-रूप
-- chakravaata shuvha/rikta माया को भी अपनी ओर खींचता है
-- naam-jaap वलय chakravaata को भस्म करती है (नाम-मार्ग) — नाम सर्वशक्तिमान है
-- शंख-वलय (Y) भी chakravaata भस्म करती है (यंत्र-मार्ग) — जब नाम संचित न हो
+### 1.5 `chakravaata` — शास्त्र-संगत व्यवहार
+- `chakravaata` **player को भी खींचता है** (range: 220px) — माया का भय-रूप
+- `chakravaata` `shuvha`/`rikta` माया को भी अपनी ओर खींचता है
+- `naam-jaap` वलय `chakravaata` को भस्म करती है (नाम-मार्ग) — नाम सर्वशक्तिमान है
+- शंख-वलय (`Y`) भी `chakravaata` भस्म करती है (यंत्र-मार्ग) — जब नाम संचित न हो
 - player सीधे टकराए → `ashuvhaKarma++` — नाम या शंख ही एकमात्र रक्षा
 
 ---
@@ -262,6 +523,7 @@ grantKripa(x, y, reason = null) {
 
 ### 2.1 कर्म/मोक्ष-संबंधी स्टेट
 `KarmaEngine` class की properties (सभी `engine.*` से access करें):
+
 ```
 engine.shuvhaKarma, engine.ashuvhaKarma, engine.sanchitaNaama  — वर्तमान सक्रिय मात्रा
 engine.prarabdha, engine.samarpita, engine.punaraJanmaCount — संचित/आजीवन काउंटर
@@ -272,6 +534,8 @@ engine.poornaSamarpana                                      — अंतिम-
 engine._praarabdhaSpeedMul                                  — पूर्व-जन्मों का संचित गति-भार (carry-forward)
 engine._praarabdhaSpeedStack                                — FIFO stack — प्रति-जन्म multiplier undo हेतु
 ```
+
+</details>
 
 ### 2.2 समय/श्वास
 ```
