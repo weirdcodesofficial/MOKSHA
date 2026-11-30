@@ -1,0 +1,76 @@
+name: Add README language toggle
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/add-readme-language-toggle.yml
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Insert Hindi and English language toggle
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("README.md")
+          text = path.read_text(encoding="utf-8")
+          marker = "<!-- LANGUAGE_TOGGLE_START -->"
+
+          if marker not in text:
+              toggle = '''<!-- LANGUAGE_TOGGLE_START -->
+          <div align="right">
+
+          <a href="#english"><strong>English</strong></a> &nbsp;|&nbsp; <a href="#hindi"><strong>हिन्दी</strong></a>
+
+          </div>
+
+          <details open>
+          <summary><a id="english"></a>🇬🇧 <strong>English</strong></summary>
+
+          **MOKSHA** is an HTML5 browser game rooted in Sanatan Dharma and karmic philosophy. Control your chariot, master your senses, transform your karma, and seek Moksha.
+
+          Use the links above to switch between the English and Hindi sections. The existing project documentation below remains available in its original detailed format.
+
+          </details>
+
+          <details>
+          <summary><a id="hindi"></a>🇮🇳 <strong>हिन्दी</strong></summary>
+
+          **मोक्ष** सनातन शास्त्रों और कर्म-दर्शन पर आधारित एक HTML5 ब्राउज़र गेम है। रथ को नियंत्रित करें, इंद्रियों पर विजय पाएं, कर्म को शुद्ध करें और मोक्ष की ओर बढ़ें।
+
+          हिन्दी और English अनुभागों के बीच ऊपर दिए गए लिंक से जाएँ। नीचे मौजूदा विस्तृत परियोजना-दस्तावेज़ उपलब्ध है।
+
+          </details>
+
+          <!-- LANGUAGE_TOGGLE_END -->
+
+          ---
+
+          '''
+              path.write_text(toggle + text, encoding="utf-8")
+          PY
+
+      - name: Commit README change
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "README already has the language toggle."
+            exit 0
+          fi
+          git diff --cached --stat
+          git commit -m "docs: add Hindi and English README toggle"
+          git push
