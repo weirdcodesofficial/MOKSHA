@@ -29,7 +29,7 @@
 // अर्थ भाषा के अनुसार बदलता है; मूल पाठ कभी नहीं।
 export const SHAASHTRA_SHLOKAS = {
     gita437: {
-        text:   'ज्ञानाग्निः सर्वकर्माणि भस्मसात् कुरुते',
+        text:   'यथैधांसि समिद्धोऽग्निर्भस्मसात्कुरुतेऽर्जुन।\nज्ञानाग्निः सर्वकर्माणि भस्मसात्कुरुते तथा॥',
         credit: { hi: 'गीता ४.३७', en: 'Bhagavad Gita 4.37' },
         meaning: {
             hi: '',   // हिंदी पाठक के लिए अर्थ आसपास के गद्य में है
@@ -70,21 +70,21 @@ const PAGE_1 = {
             { type: 'para', text: 'समय और अंतरिक्ष की आपकी यात्रा दिव्य रथ द्वारा निर्देशित है। यह रथ आत्मा के मोक्ष की ओर बढ़ने वाले मार्ग का प्रतीक है, जो संसार की कर्मिक हवाओं को पार करता है।' },
             { type: 'para', text: 'आपके द्वारा किया गया प्रत्येक कर्म — पुण्य हो या पाप — समय विकृति (गति) के रूप में फल लाता है। पुण्य और पाप दोनों ही गति को मंद करते हैं — दोनों ही बंधन हैं। पाप सीधे रथ पर आघात करता है (कंपन व दृष्टि-भ्रम), जबकि पुण्य मोहक प्रलोभन देकर मन को बहकाता है।' },
             { type: 'term', label: '🌬️ श्वास', text: 'यह आयु-शेष का प्रतीक है — इस जीवन-चक्र में बचे शेष श्वासों की गिनती।' },
-            { type: 'term', label: '⚖️ ब्रह्मांडीय क्षितिज — निर्णय का क्षण', text: 'जब समय शून्य पर पहुँचता है, यही निर्णय का क्षण है। यदि उस क्षण आत्मा सर्वथा निष्कर्म हो, चेतना जागृत हो (समर्पित ≥50), और पूर्ण नाम-समर्पण (⬆️ / W) किया गया हो — तभी मोक्ष प्राप्त होता है। अन्यथा पुनर्जन्म होता है।' },
+            { type: 'term', label: '⚖️ ब्रह्मांडीय क्षितिज — निर्णय का क्षण', text: 'जब समय < 100 पर पहुँचता है, यही निर्णय का क्षण है। यदि उस क्षण आत्मा सर्वथा निष्कर्म हो, चेतना जागृत हो (समर्पित ≥50), और पूर्ण नाम-समर्पण (⬆️ / W) किया गया हो — तभी मोक्ष प्राप्त होता है। अन्यथा पुनर्जन्म होता है।' },
             { type: 'term', label: '👁️ चेतना-जागृति — कर्म-रक्षा', text: 'जब चेतना जागृत होती है, तो माया का कर्म-प्रभाव शून्य हो जाता है। जागृत आत्मा पर कर्म-बंधन नहीं लगता।' },
-            { type: 'term', label: '♻️ पुनर्जन्म — पवित्र बनाम अपवित्र', text: 'जब समय शून्य पर कर्म-भार शेष हो — पुनर्जन्म होता है। पवित्र पुनर्जन्म (R key) तभी संभव है जब शुभकर्म, अशुभकर्म और प्रारब्ध — तीनों शून्य हों। यदि कोई भी शेष हो तो आत्मा "अपवित्र" रूप में पुनः आती है।' },
+            { type: 'term', label: '♻️ पुनर्जन्म — पवित्र बनाम अपवित्र', text: 'जब समय शून्य पर कर्म-भार शेष हो — पुनर्जन्म होता है। पवित्र पुनर्जन्म तभी संभव है जब शुभकर्म, अशुभकर्म और प्रारब्ध — तीनों शून्य हों। यदि कोई भी शेष हो तो आत्मा "अपवित्र" रूप में पुनः आती है।' },
             { type: 'shloka', id: 'gita437' },
         ],
     },
     en: {
         title: '🌀 Cosmology 🌀',
         blocks: [
-            { type: 'para', text: 'Your journey through time and space is guided by a divine chariot. The chariot is the symbol of the path a soul travels toward Moksha, crossing the karmic winds of Samsara.' },
+            { type: 'para', text: 'Your journey through time and space is guided by a divine chariot. The chariot is the symbol of the path a soul travels toward Moksha, crossing the karmic winds of the world.' },
             { type: 'para', text: 'Every act you perform — Punya or Paapa — bears fruit as a distortion of time (gatee). Both Punya and Paapa slow the chariot; both are bondage. Paapa strikes the chariot directly (tremor and clouded vision), while Punya leads the mind astray through alluring temptation.' },
             { type: 'term', label: '🌬️ Swaansa (breath)', text: 'The symbol of remaining lifespan — the count of breaths left in this cycle of life.' },
-            { type: 'term', label: '⚖️ Cosmic horizon — the moment of decision', text: 'When Samaya reaches zero, that is the moment of decision. If at that instant the soul is wholly free of karma, Chetana is awakened (Samarpita ≥ 50), and full Naama-Samarpana (⬆️ / W) has been offered — only then is Moksha attained. Otherwise, Punarjanma follows.' },
+            { type: 'term', label: '⚖️ Cosmic horizon — the moment of decision', text: 'When Samaya reaches < 100, that is the moment of decision. If at that instant the soul is wholly free of karma, Chetana is awakened (Samarpita ≥ 50), and full Naama-Samarpana (⬆️ / W) has been offered — only then is Moksha attained. Otherwise, Punarjanma follows.' },
             { type: 'term', label: '👁️ Chetana-Jaagriti — karmic immunity', text: 'When Chetana awakens, the karmic effect of Maya falls to zero. Karma no longer binds an awakened soul.' },
-            { type: 'term', label: '♻️ Punarjanma — Pure vs Impure', text: 'When Samaya reaches zero with karma remaining, rebirth follows. A Pure Rebirth (R key) is only possible when Punya, Paapa, and Praarabdha are all zero. If any remains, the soul returns in an "impure" form.' },
+            { type: 'term', label: '♻️ Punarjanma — Pure vs Impure', text: 'When Samaya reaches zero with karma remaining, rebirth follows. A Pure Rebirth is only possible when Punya, Paapa, and Praarabdha are all zero. If any remains, the soul returns in an "impure" form.' },
             { type: 'shloka', id: 'gita437' },
         ],
     },
@@ -117,9 +117,14 @@ const PAGE_2 = {
 
             // ── अंतिम चरण ──
             { type: 'heading', text: '🏔️ अंतिम चरण 🏔️' },
-            { type: 'term', label: '🙏 समर्पित (50)', text: 'चेतना जागृत होती है — मोक्ष-पथ की ओर।' },
             { type: 'term', label: '🌌 भक्ति-मार्ग', text: '1 नाम → पुण्य भस्म | 5 नाम → पाप भस्म | 10 नाम → प्रारब्ध भस्म।' },
-            { type: 'term', label: 'ॐ 🙌 पूर्ण समर्पण : ⬆️ | RB/R1 | W', text: 'भक्ति-मार्ग के भीतर समस्त पूर्ण समर्पण करें।' },
+            { type: 'term', label: '🙏 समर्पित (50)', text: 'चेतना जागृत होती है — मोक्ष-पथ की ओर।' },
+            { type: 'term', label: '😴 सुषुप्ति अवस्था', text: 'चेतना सोई है (समर्पित < 50) — कर्म-माया पूरे प्रभाव से बाँधती है।' },
+            { type: 'term', label: '👁️ जागृत अवस्था', text: 'चेतना जाग चुकी है (समर्पित ≥ 50) — कर्म-माया का प्रभाव शून्य होता है।' },
+            { type: 'term', label: '☀️ सचेत अवस्था', text: 'मन सजग है — माया और कर्म को पहचानकर रथ को साधता है।' },
+            { type: 'term', label: '⚫ अचेत अवस्था', text: 'पाप के अंधकार में दृष्टि-भ्रम — आत्मा अपने ही मार्ग से अनजान।' },
+            { type: 'term', label: '🤲 माँगने (संग्रह करने) की अवस्था', text: 'भक्ति-मार्ग में नाम और समर्पण का संग्रह — पूर्ण समर्पण (🙌) से पहले की अवस्था।' },
+            { type: 'term', label: '🙌 पूर्ण समर्पण की अवस्था: ⬆️ | RB/R1 | W', text: 'भक्ति-मार्ग के भीतर समस्त पूर्ण समर्पण करें।' },
             { type: 'note', text: '⚠️ केवल "अंतिम चरण" (समय < 100s) में।', color: '#ff3232' },
 
             // ── कर्मफल ──
@@ -159,9 +164,14 @@ const PAGE_2 = {
 
             // ── Final phase ──
             { type: 'heading', text: '🏔️ The Final Phase 🏔️' },
-            { type: 'term', label: '🙏 Samarpita (50)', text: 'Chetana awakens — the path toward Moksha opens.' },
             { type: 'term', label: '🌌 The Bhakti path', text: '1 Naama → burns Punya | 5 Naama → burns Paapa | 10 Naama → burns Praarabdha.' },
-            { type: 'term', label: '🙌 Poorna-Samarpana : ⬆️ | RB/R1 | W', text: 'Surrender completely while inside the Bhakti path.' },
+            { type: 'term', label: '🙏 Samarpita (50)', text: 'Chetana awakens — the path toward Moksha opens.' },
+            { type: 'term', label: '😴 Unconscious state', text: 'Chetana sleeps (Samarpita < 50) — karmic Maya binds with full force.' },
+            { type: 'term', label: '👁️ Conscious state', text: 'Chetana has awakened (Samarpita ≥ 50) — the effect of karmic Maya falls to zero.' },
+            { type: 'term', label: '☀️ Aware state', text: 'The mind is alert — it recognises Maya and karma, and steers the chariot.' },
+            { type: 'term', label: '⚫ Unaware state', text: 'Clouded vision in the darkness of Paapa — the soul is a stranger to its own path.' },
+            { type: 'term', label: '🤲 Seeking (gathering) state', text: 'On the Bhakti path, gathering Naama and surrender — the state before Poorna-Samarpana (🙌).' },
+            { type: 'term', label: '🙌 Poorna-Samarpana state: ⬆️ | RB/R1 | W', text: 'Surrender completely while inside the Bhakti path.' },
             { type: 'note', text: '⚠️ Only during the final phase (Samaya < 100s).', color: '#ff3232' },
 
             // ── Fruits of karma ──
@@ -250,7 +260,10 @@ export function renderShaashtraPage(pageIndex, lang) {
                 break;
 
             case 'term':
-                html += `<p><strong>${escapeHtml(b.label)} :</strong> ${escapeHtml(b.text)}</p>`;
+                // text वैकल्पिक है — न हो तो केवल label दिखाएँ (अनाथ ':' नहीं)
+                html += b.text
+                    ? `<p><strong>${escapeHtml(b.label)} :</strong> ${escapeHtml(b.text)}</p>`
+                    : `<p><strong>${escapeHtml(b.label)}</strong></p>`;
                 break;
 
             case 'note':
