@@ -889,7 +889,8 @@ class AudioManager {
     _isActiveGameplay() {
         const s = this._getGameState?.();
         if (!s) return false;
-        return s.isGameStarted && !s.gameOver && !s.won && !s.isPaused && !s.isShaashtraVisible;
+        // tutorial card खुला हो तो भी ध्वनि रुके (pause / शास्त्र-पठन की तरह)
+        return s.isGameStarted && !s.gameOver && !s.won && !s.isPaused && !s.isShaashtraVisible && !s.tutorialCardActive;
     }
 
     // ── Synth / buffer playback ─────────────────────────────

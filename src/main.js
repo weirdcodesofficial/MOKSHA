@@ -836,6 +836,7 @@ AM?.setGameStateGetter?.(() => ({
     gameOver:        engine.gameOver,
     won:             engine.won,
     isPaused:        engine.isPaused,
+    tutorialCardActive: tutorial.hasActiveCard(),
     isShaashtraVisible: engine.isShaashtraVisible,
     chetanaaJaagrita: engine.chetanaaJaagrita,
 }));
