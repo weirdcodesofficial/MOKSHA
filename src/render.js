@@ -1617,7 +1617,7 @@ export const Renderer = {
             context.fillStyle    = 'rgba(255, 130, 130, 0.90)';
             context.textAlign    = 'center';
             context.textBaseline = 'middle';
-            context.fillText('✕ छोड़ें', SKIP_X + SKIP_W / 2, SKIP_Y + SKIP_H / 2);
+            context.fillText(t('tutorial.skip'), SKIP_X + SKIP_W / 2, SKIP_Y + SKIP_H / 2);
         }
         
 
@@ -1699,7 +1699,7 @@ export const Renderer = {
             context.fillStyle    = 'rgba(50, 255, 100, 0.85)';
             context.textAlign    = 'center';
             context.textBaseline = 'middle';
-            context.fillText('✓  आगे बढ़ रहे हैं…', W / 2, BTN_Y + 10);
+           context.fillText(t('tutorial.resolved'), W / 2, BTN_Y + 10);
 
             // track — खाली हिस्सा
             const BAR_H = 5;
