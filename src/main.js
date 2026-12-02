@@ -728,12 +728,12 @@ initLang();
 applyTitles();                        // page load पर सही भाषा में सेट करो
 onLangChange(() => applyTitles());    // हर भाषा-बदलाव पर दोबारा सेट करो
 
-if(languageToggle) languageToggle.checked = (getLang() === 'en');
+if(languageToggle) languageToggle.checked = (getLang() === 'hi'); // ON = हिंदी (दाईं ओर)
 applyStartScreenLanguage();
 
 languageToggle?.addEventListener('change', () => {
-    setLang(languageToggle.checked ? 'en' : 'hi');
-    if (languageToggle) languageToggle.checked = (getLang() === 'en');
+    setLang(languageToggle.checked ? 'hi' : 'en');
+    if (languageToggle) languageToggle.checked = (getLang() === 'hi');
     applyStartScreenLanguage();
 });
 
@@ -743,7 +743,7 @@ languageToggle?.addEventListener('change', () => {
 // storage ही सत्य है — checkbox को उसके अधीन लाएँ।
 window.addEventListener('pageshow', (e) => {
     if (!e.persisted) return;            // सामान्य load — boot-sync ने सँभाल लिया
-    if (languageToggle) languageToggle.checked = (getLang() === 'en');
+    if (languageToggle) languageToggle.checked = (getLang() === 'hi');
     applyStartScreenLanguage();
 });
 
