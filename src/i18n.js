@@ -1,6 +1,6 @@
 export const LANG_STORAGE_KEY = 'moksha_lang';
 export const SUPPORTED_LANGS = ['hi', 'en'];
-export const DEFAULT_LANG = 'hi';
+export const DEFAULT_LANG = 'en';
 
 const STRINGS = {
     hi: {
