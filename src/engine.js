@@ -1069,7 +1069,7 @@ export class KarmaEngine {
     /**
      * punahaPraarambha (R-key / restart-btn) — सम्पूर्ण reset।
      */
-    reset() {
+    reset(silent = false) {
         // ── Karma reset ──
         this.praarabdha = 0; this.praarabdhaTimer = 0; this.shuvhaKarma = 0; this.ashuvhaKarma = 0;
          this.praarabdhaPenaltiMul = 1.0; this._praarabdhaSpeedMul = 1.0; this._praarabdhaSpeedStack = []; this.sanchitaNaama = 0; this.samarpita = 0; this.punaraJanmaCount = 0;        this.isKarmaImmune = false; this.kripa = 0; this.shankha = 0; this.jyoti = 0;
@@ -1135,7 +1135,7 @@ export class KarmaEngine {
         if (this._UI?.overlay)        this._UI.overlay.style.display        = 'none';
         if (this._UI?.viraamaOverlay) this._UI.viraamaOverlay.style.display = 'none';
         this._updateUIStats();
-        this._cb.playSound?.('punaha');
+        if (!silent) this._cb.playSound?.('punaha');
 
         // ── Player position reset ──
         this.player.x = this.WIDTH / 2 - 30;

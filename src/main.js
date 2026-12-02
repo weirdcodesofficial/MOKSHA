@@ -521,10 +521,73 @@ document.getElementById('restart-btn')?.addEventListener('click', () => {
 document.getElementById('punarjanma-btn')?.addEventListener('click', () => {
     engine.reset(); lastTime = performance.now();
 });
+
+// ── गृह बटन (स्तम्भन overlay) — मुख्य पृष्ठ पर लौटना ──
+// start-screen game शुरू होते ही DOM से हट जाता है (देखें: remove()), इसलिए
+// page reload ही audio, gyro और engine state को एक साथ साफ़ करता है।
+// यह मोक्ष या पुनर्जन्म नहीं है: प्रारब्ध नहीं बढ़ता, कर्म-फल सहेजा नहीं जाता।
+// native confirm() iframe (itch.io) में ब्लॉक हो सकता है, इसलिए दो-चरण पुष्टि।
+(() => {
+    const homeBtn = document.getElementById('home-btn');
+    if (!homeBtn) return;
+
+    const HOME_LABEL_DEFAULT = homeBtn.textContent;          // "🏠 गृह"
+    const HOME_LABEL_CONFIRM = '⚠️ पक्का? कर्म-फल खो जाएगा';
+    const HOME_CONFIRM_WINDOW_MS = 3000;                     // दोबारा दबाने की अवधि
+    let homeConfirmTimer = null;
+
+    homeBtn.addEventListener('click', () => {
+        // दूसरा दबाव (अवधि के भीतर) → मुख्य पृष्ठ पर लौटें
+        if (homeConfirmTimer) {
+            clearTimeout(homeConfirmTimer);
+            location.reload();
+            return;
+        }
+        // पहला दबाव → पुष्टि माँगें, अवधि बीतने पर लेख पहले जैसा
+        homeBtn.textContent = HOME_LABEL_CONFIRM;
+        homeConfirmTimer = setTimeout(() => {
+            homeBtn.textContent = HOME_LABEL_DEFAULT;
+            homeConfirmTimer = null;
+        }, HOME_CONFIRM_WINDOW_MS);
+    });
+})();
 document.getElementById('quit-btn')?.addEventListener('click', () => {
     UI.viraamaOverlay.style.display = 'none';
     engine.actionPralaya();
 });
+
+// ── होम-स्क्रीन: चल रहा खेल छोड़कर मुख्य पृष्ठ पर लौटें ──
+function goHome() {
+    if (!isGameStarted) return;
+
+    // 1. game-loop रोकें
+    if (_rafId) { cancelAnimationFrame(_rafId); _rafId = null; }
+
+    // 2. flags — ⚠️ engine.reset() से पहले, ताकि नई ambient layers gain=0 से शुरू हों
+    isGameStarted       = false;
+    _tutorialClickReady = false;
+
+    // 3. input साफ़ करें + touch controls छिपाएँ
+    Object.keys(keys).forEach(k => { keys[k] = false; });
+    touch.clearAll();
+    gyro.clearState();
+    touch.block('start');
+    touch.unblock('tutorial');   // tutorial-card के बीच में निकले तो blocker न अटके
+
+    // 4. engine पूर्ण reset (silent — होम पर 'punaha' ध्वनि नहीं)
+    engine.reset(true);
+
+    // 5. audio — loop रुक गया है, इसलिए एक बार हाथ से mute-gate लागू करें
+    AM?.updateAmbientVolumes();
+
+    // 6. start-screen वापस + gamepad poller दोबारा चालू
+    //    (poller isGameStarted पर खुद बंद हो चुका है — duplicate नहीं बनेगा)
+    _showStartScreen();
+    startScreenGpState.start = true;   // START बटन दबा हो तो तुरंत game शुरू न हो
+    requestAnimationFrame(pollGamepadOnStartScreen);
+}
+document.getElementById('home-btn')?.addEventListener('click', goHome);
+document.getElementById('home-btn-end')?.addEventListener('click', goHome);
 document.getElementById('music-toggle-btn')?.addEventListener('click', () => {
     AM?.ensureAudio(); AM?.toggleBgMusic();
 });
@@ -665,6 +728,15 @@ const startBtn = document.getElementById('start-btn');
 const languageToggle = document.getElementById('language-toggle');
 const tutorialBtn = document.getElementById('tutorial-btn');
 
+/** start-screen को DOM में रखें, सिर्फ़ दिखाएँ/छिपाएँ — ताकि home पर लौट सकें */
+function _hideStartScreen() {
+    const el = document.getElementById('start-screen');
+    if (el) el.style.display = 'none';
+}
+function _showStartScreen() {
+    const el = document.getElementById('start-screen');
+    if (el) el.style.display = 'flex';
+}
 function applyStartScreenLanguage() {
     const language = getLang();
     const isEnglish = language === 'en';
@@ -704,6 +776,10 @@ function applyStartScreenLanguage() {
     if (resumeBtn)    resumeBtn.textContent    = t('viraama.resume');
     if (restartBtnEl) restartBtnEl.textContent = t('viraama.restart');
     if (quitBtn)      quitBtn.textContent      = t('viraama.quit');
+    const homeBtn    = document.getElementById('home-btn');
+    const homeBtnEnd = document.getElementById('home-btn-end');
+    if (homeBtn)    homeBtn.textContent    = t('viraama.home');
+    if (homeBtnEnd) homeBtnEnd.textContent = '🏠 ' + t('viraama.home');    
 
     // ── Shaashtra overlay header — भाषा के अनुसार update ──
     const shaashtraH2 = document.querySelector('#shaashtra-overlay .shaashtra-header h2');
@@ -785,7 +861,7 @@ startBtn?.addEventListener('click', () => {
     AM?.ensureAudio();
     touch.unblock('start');   // start-screen हटा — controls दिखाएँ
     isGameStarted = true;
-    document.getElementById('start-screen')?.remove();
+    _hideStartScreen();
     _initDefaultGyroSteering(); // iOS — user-gesture पर tilt default चालू
     // ── प्रथम जन्म alert — Issue #73 ──
     engine._alertKey('prathamaJanma', '🌅', 'achievement');
@@ -807,7 +883,7 @@ tutorialBtn?.addEventListener('click', () => {
     // localStorage key हटाएँ — TutorialManager.start() इसे check करता है
     try { localStorage.removeItem('moksha_tutorial_seen');} catch (_) {}
     isGameStarted = true;
-    document.getElementById('start-screen')?.remove();
+    _hideStartScreen();
     _initDefaultGyroSteering(); // iOS — user-gesture पर tilt default चालू
     // ── प्रथम जन्म alert — Issue #73 ──
     engine._alertKey('prathamaJanma', '🌅', 'achievement');

@@ -85,7 +85,7 @@
         <div class="language-picker">
             <span id="english-language-label" class="language-option active">English</span>
             <label class="language-switch" for="language-toggle" data-i18n-title="start.switchLabel">
-                <input id="language-toggle" type="checkbox" role="switch" checked aria-label="Switch game language" aria-describedby="language-choice-status">
+                <input id="language-toggle" type="checkbox" role="switch" aria-label="Switch game language" aria-describedby="language-choice-status">
                 <span class="language-switch-track" aria-hidden="true">
                     <span class="language-switch-thumb"></span>
                 </span>
@@ -131,6 +131,13 @@
                    transition:transform 0.18s ease,box-shadow 0.18s ease;">
             ♻️ पुनर्जन्म
         </button>
+        <button id="home-btn-end"
+            style="margin-top:12px;padding:10px 30px;font-size:14px;font-weight:700;
+                   font-family:'Noto Sans Devanagari',sans-serif;color:#ffa600;
+                   background:rgba(255,136,0,0.1);border:1.5px solid rgba(255,120,30,0.6);
+                   border-radius:8px;cursor:pointer;letter-spacing:1px;">
+            🏠 मुख्य पृष्ठ
+        </button>        
     </div>
 
     <!-- ── Stambhan (Pause) Overlay ── -->
@@ -139,6 +146,7 @@
             <h2>॥ स्तम्भन ॥</h2>
             <button id="resume-btn">जारी रखें</button>
             <button id="restart-btn">पुनः आरंभ</button>
+            <button id="home-btn">मुख्य पृष्ठ</button>
             <button id="quit-btn">छोड़ें</button>
         </div>
     </div>
