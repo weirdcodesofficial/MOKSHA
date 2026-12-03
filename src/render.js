@@ -1600,7 +1600,7 @@ export const Renderer = {
         context.textAlign = 'right';
         context.textBaseline = 'top';
         context.fillText(
-            `${card.stepNumber} / ${card.totalSteps}`,
+            card.badge ?? `${card.stepNumber} / ${card.totalSteps}`,
             SKIP_X - 8,
             CARD_Y + 14
         );
@@ -1628,7 +1628,7 @@ export const Renderer = {
         context.textBaseline = 'top';
         context.shadowBlur  = sb(14);
         context.shadowColor = '#ffd700';
-        context.fillText('🕉️', W / 2, CARD_Y + 16);
+        context.fillText(card.icon ?? '🕉️', W / 2, CARD_Y + 16);
         context.shadowBlur  = 0;
 
         // ── 8-12. पाठ-खंड — y एक ही cursor से आगे बढ़ता है ──

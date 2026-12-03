@@ -149,6 +149,18 @@ const STRINGS = {
         'tutorial.praarabdha.meaning': '',
         'tutorial.praarabdha.task': '📜 प्रारब्ध भोगना ही पड़ता है — टाला नहीं जा सकता।\nमृत्यु पर प्रारब्ध +१ जुड़ता है। धैर्य रखो।\n\n"ENTER" दबाओ — यात्रा शुरू हो!',
         'tutorial.praarabdha.hint': 'पुण्य, नाम, और समर्पण से मोक्ष मिलता है।',
+
+        // ── पाप-माया (संदर्भ-दीक्षा) — श्लोक tutorial.js में, यहाँ केवल स्रोत/निर्देश ──
+        'tutorial.paapa.credit': '— भगवद्गीता ३.३७',
+        'tutorial.paapa.meaning': '',
+        'tutorial.paapa.task': 'यह 🥀 पाप-माया है — इंद्रिय-घोड़े इसकी ओर खिंच रहे हैं।\nइससे बचो, अन्यथा टकराने पर पाप-कर्म बंधेगा। ३ पाप होने पर दृष्टि अवरुद्ध होगी।\n५ नाम संचित हों तो टकराव या नाम-जाप (SPACE) की वलय इसे समर्पित कर देती है।',
+        'tutorial.paapa.hint': 'पाप भस्म करने को ५ नाम चाहिए — नाम ही रक्षा है।',        
+
+        // 🥀 पाप-माया का प्रथम आकर्षण — event-triggered कार्ड (केवल एक बार)
+        'tutorial.paapaMaya.credit': '— भगवद्गीता ७.१४',
+        'tutorial.paapaMaya.meaning': '',
+        'tutorial.paapaMaya.task': '🥀 पाप-माया तुम्हें अपनी ओर खींच रही है!\\n🪢 लगाम से दिशा बदलो और दूर हटो।\\n📿 नाम-जाप करो — २० नाम पर १ ✋ कृपा; कृपा बढ़ने से पाप-माया घटती है।\\n🪔 छू लिया तो दृष्टि-भ्रम होगा — ज्योति (B) से दृष्टि लौटाओ।',
+        'tutorial.paapaMaya.hint': 'माया दुरत्यया है — शरणागति (नाम) ही उसे तरने का मार्ग है।',
         
         // ── अंत-स्क्रीन (End screens) ──
         // ⚠️ केवल पाठ — CSS/styles code में रहते हैं, यहाँ कभी नहीं।
@@ -377,7 +389,19 @@ const STRINGS = {
         'tutorial.praarabdha.credit': '— Skanda Purana',
         'tutorial.praarabdha.meaning': 'Papa wanes through enduring; impurity wanes through tapas.',
         'tutorial.praarabdha.task': '📜 Praarabdha must be endured — it cannot be avoided.\nOn death, Praarabdha increases by 1. Be patient.\n\nPress "ENTER" — let the journey begin!',
-        'tutorial.praarabdha.hint': 'Moksha comes through Punya, Naama, and Samarpana.',        
+        'tutorial.praarabdha.hint': 'Moksha comes through Punya, Naama, and Samarpana.',
+
+        // ── Paapa Maya (contextual guidance) ──
+        'tutorial.paapa.credit': '— Bhagavad Gita 3.37',
+        'tutorial.paapa.meaning': 'It is desire, it is anger, born of rajas — all-devouring, greatly sinful. Know this as the enemy here.',
+        'tutorial.paapa.task': 'This is 🥀 Paapa Maya — the senses are being pulled toward it.\nAvoid it, or a collision will bind Paapa karma. At 3 Paapa your vision is obscured.\nWith 5 Naama, a collision or the Naama-Japa ring surrenders it.',
+        'tutorial.paapa.hint': 'Burning Paapa takes 5 Naama — Naama alone protects.',        
+
+        // 🥀 First Paapa-Maya pull — event-triggered card (shown once)
+        'tutorial.paapaMaya.credit': '— Bhagavad Gita 7.14',
+        'tutorial.paapaMaya.meaning': 'This divine Maya of Mine, woven of the gunas, is hard to cross; those who take refuge in Me alone cross beyond it.',
+        'tutorial.paapaMaya.task': '🥀 Paapa-Maya is pulling you in!\\n🪢 Steer with the reins and move away.\\n📿 Chant the Naama — 1 ✋ Kripa per 20 Naama; as Kripa grows, Paapa-Maya wanes.\\n🪔 If it touches you, your vision clouds — use Jyoti (B) to restore it.',
+        'tutorial.paapaMaya.hint': 'Maya is hard to cross — taking refuge in the Naama is the way across.',        
 
         // ── End screens ──
         'end.pralaya.title': '🌊 WOKE UP 🌊',

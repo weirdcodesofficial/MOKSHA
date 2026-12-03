@@ -42,6 +42,33 @@
 import { t } from './i18n.js';
 // ── localStorage key ─────────────────────────────────────────
 const TUTORIAL_STORAGE_KEY = 'moksha_tutorial_seen';
+/** पाप-माया की संदर्भ-दीक्षा — एक बार ही दिखे (मुख्य tutorial से स्वतंत्र) */
+const PAAPA_STORAGE_KEY = 'moksha_paapa_seen';
+
+/** पाप-माया card — श्लोक मूल देवनागरी में, कभी अनूदित नहीं (नियम E-1) */
+const PAAPA_CARD = {
+    shloka: 'काम एष क्रोध एष रजोगुणसमुद्भवः।\nमहाशनो महापाप्मा विद्ध्येनमिह वैरिणम्॥',
+};
+
+function _readSeen(key) {
+    try { return localStorage.getItem(key) === '1'; } catch (_) { return false; }
+}
+function _writeSeen(key) {
+    try { localStorage.setItem(key, '1'); } catch (_) { /* private mode — ignore */ }
+}
+
+// ── Event-triggered cards ────────────────────────────────────
+// क्रमिक steps से अलग: किसी घटना (event) पर, हर खिलाड़ी को केवल एक बार।
+// हर event का अपना localStorage key — ताकि tutorial पूरा/skip होने पर भी
+// यह कार्ड पहली बार अवश्य दिखे।
+const EVENT_SEEN_KEY_PREFIX = 'moksha_tutorial_event_seen_';
+
+// कार्ड का पाठ (credit/meaning/task/hint) i18n.js में tutorial.<id>.* से आता है।
+const TUTORIAL_EVENT_CARDS = {
+    paapaMaya: {
+        shloka: 'दैवी ह्येषा गुणमयी मम माया दुरत्यया।',   // गीता ७.१४ (पूर्वार्ध)
+    },
+};
 
 // ── Step definitions ─────────────────────────────────────────
 // हर step में:
@@ -115,12 +142,22 @@ export class TutorialManager {
         /** step 2 के लिए — naam-jaap latch flag */
         this._naamaJaapaUsed = false;
 
+        /** event card: अभी खुली card की id (null = कोई नहीं) */
+        this._eventCardId = null;
+
+        /** इस session में दिखाई जा चुकी event cards (localStorage का in-memory cache) */
+        this._eventSeen   = new Set();
+
         /** step 3 के लिए — tunnel latch flag */
         this._tunnelEntered  = false;
         /** step 3 के लिए — antimaCharana शुरू होने की प्रतीक्षा */
         this._waitingForAntimaCharana = false;
         /** step 4 के लिए — पहला प्रारब्ध मिलने की प्रतीक्षा */
-        this._waitingForPraarabdha = false;        
+        this._waitingForPraarabdha = false;     
+
+        /** संदर्भ-card — null | 'paapa'। steps से स्वतंत्र, _done होने पर भी चल सकता है */
+        this._ctxCard   = null;
+        this._paapaSeen = _readSeen(PAAPA_STORAGE_KEY);           
     }
 
     // ── Public API ───────────────────────────────────────────
@@ -131,6 +168,11 @@ export class TutorialManager {
      * @param {number} playerX — initial player X (step 0 baseline)
      */
     start(playerX) {
+        this._ctxCard   = null;
+        this._paapaSeen = _readSeen(PAAPA_STORAGE_KEY);        
+        // engine.reset() के बाद कोई अधूरा event card न बचे
+        this._eventCardId = null;
+
         if (localStorage.getItem(TUTORIAL_STORAGE_KEY) === '1') {
             this._done = true;
             return;
@@ -140,13 +182,30 @@ export class TutorialManager {
         this._step        = 0;
         this._cardVisible = true;   // पहला card तुरंत दिखाओ
     }
-
+    /**
+     * पहली बार पाप-माया खिंचने पर बुलाएँ (हर frame सुरक्षित — idempotent)।
+     * @returns {boolean} — true: card अभी खुला (caller touch-sync करे)
+     */
+    triggerPaapaCard() {
+        if (this._paapaSeen || this._ctxCard || this._cardVisible) return false;
+        this._ctxCard   = 'paapa';
+        this._paapaSeen = true;
+        _writeSeen(PAAPA_STORAGE_KEY);   // तुरंत लिखें — बीच में tab बंद हो तो भी एक बार
+        return true;
+    }
     /**
      * ENTER / click पर call करो।
      * Card dismiss होती है → force spawn (if needed) → action phase।
      * Step 4 में dismiss = skip()।
      */
     dismiss() {
+        if (this._ctxCard) { this._ctxCard = null; return; }
+        // event card खुली हो तो पहले वही बंद हो (क्रमिक tutorial अछूता रहे)
+        if (this._eventCardId !== null) {
+            this._eventCardId = null;
+            return;
+        }
+
         if (this._done || !this._cardVisible) return;
 
         const step = TUTORIAL_STEPS[this._step];
@@ -180,6 +239,14 @@ export class TutorialManager {
      * localStorage write → tutorial done।
      */
     skip() {
+        if (this._ctxCard) { this._ctxCard = null; return; } // ✕ — सिर्फ़ यही card, मुख्य tutorial नहीं
+        // ESC पर event card खुली हो तो केवल उसे बंद करो;
+        // क्रमिक tutorial को skip/सहेजना नहीं है
+        if (this._eventCardId !== null) {
+            this._eventCardId = null;
+            return;
+        }
+
         if (this._done) return;
         this._done        = true;
         this._cardVisible = false;
@@ -265,7 +332,7 @@ export class TutorialManager {
      * @returns {boolean}
      */
     isSlowMode() {
-        return !this._done && this._cardVisible;
+        return (!this._done && this._cardVisible) || this._ctxCard !== null;
     }
 
     /**
@@ -273,7 +340,7 @@ export class TutorialManager {
      * @returns {boolean}
      */
     hasActiveCard() {
-        return !this._done && this._cardVisible;
+        return (!this._done && this._cardVisible) || this._ctxCard !== null;
     }
 
     /**
@@ -290,6 +357,33 @@ export class TutorialManager {
      */
     getCurrentCard() {
         if (!this.hasActiveCard()) return null;
+
+        if (this._ctxCard === 'paapa') {
+            return {
+                shloka:        PAAPA_CARD.shloka,
+                shlokaCredit:  t('tutorial.paapa.credit'),
+                shlokaMeaning: t('tutorial.paapa.meaning'),
+                task:          t('tutorial.paapa.task'),
+                hint:          t('tutorial.paapa.hint'),
+                badge:         '🥀',   // step-counter की जगह
+                icon:          '🥀',   // 🕉️ की जगह
+            };
+        }        
+        // ── event card (क्रमिक steps से स्वतंत्र) ──
+        if (this._eventCardId !== null) {
+            const ev = TUTORIAL_EVENT_CARDS[this._eventCardId];
+            return {
+                shloka:        ev.shloka,
+                shlokaCredit:  t(`tutorial.${this._eventCardId}.credit`),
+                shlokaMeaning: t(`tutorial.${this._eventCardId}.meaning`),
+                task:          t(`tutorial.${this._eventCardId}.task`),
+                hint:          t(`tutorial.${this._eventCardId}.hint`),
+                stepNumber:    null,   // event card का कोई क्रम नहीं
+                totalSteps:    null,
+                isEvent:       true,
+            };
+        }
+
         const step = TUTORIAL_STEPS[this._step];
         return {
             shloka:        step.shloka,
@@ -310,6 +404,63 @@ export class TutorialManager {
     resize(w, h) {
         this._cw = w;
         this._ch = h;
+    }
+
+    // ── Event cards (किसी घटना पर, केवल पहली बार) ─────────────
+
+    /**
+     * किसी घटना (जैसे पाप-माया का प्रथम आकर्षण) पर कार्ड दिखाने का प्रयास।
+     * हर frame बुलाना सुरक्षित है — कार्ड केवल एक बार खुलेगा।
+     *
+     * नहीं खुलेगी (और "देखी हुई" चिह्नित नहीं होगी) यदि:
+     *  • id अज्ञात है
+     *  • कोई event card पहले से खुला है
+     *  • क्रमिक tutorial का card अभी खुला है (अगले अवसर पर दिखेगी)
+     *  • यह कार्ड पहले देखी जा चुकी है
+     *
+     * @param {string} id — TUTORIAL_EVENT_CARDS की key (जैसे 'paapaMaya')
+     * @returns {boolean} true यदि कार्ड अभी खुली
+     */
+    triggerEvent(id) {
+        if (!TUTORIAL_EVENT_CARDS[id]) return false;
+        if (this._eventCardId !== null) return false;
+        if (!this._done && this._cardVisible) return false;
+        if (this._isEventSeen(id)) return false;
+
+        this._eventCardId = id;
+        this._markEventSeen(id);   // खुलते ही चिह्नित — reload पर दोहराव नहीं
+        return true;
+    }
+
+    /**
+     * यह event card पहले देखी जा चुकी है?
+     * @param {string} id
+     * @returns {boolean}
+     */
+    _isEventSeen(id) {
+        if (this._eventSeen.has(id)) return true;
+        try {
+            if (localStorage.getItem(EVENT_SEEN_KEY_PREFIX + id) === '1') {
+                this._eventSeen.add(id);
+                return true;
+            }
+        } catch (_) {
+            // storage blocked — in-memory Set से इसी session में एक बार रहेगा
+        }
+        return false;
+    }
+
+    /**
+     * event card को "देखी हुई" चिह्नित करो (memory + localStorage)।
+     * @param {string} id
+     */
+    _markEventSeen(id) {
+        this._eventSeen.add(id);
+        try {
+            localStorage.setItem(EVENT_SEEN_KEY_PREFIX + id, '1');
+        } catch (_) {
+            // Private browsing / storage blocked — silently ignore
+        }
     }
 
     // ── Private ──────────────────────────────────────────────

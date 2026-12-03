@@ -255,7 +255,7 @@ function pollGamepad() {
 
 // ── Tutorial dismiss — START button (edge-triggered, सर्वोच्च priority) ──
     const _tStartPressed = !!gp.buttons[GAMEPAD_BUTTON.START]?.pressed;
-    if (_tStartPressed && !gpButtonStates['_tut_start'] && !tutorial.isDone()) {
+    if (_tStartPressed && !gpButtonStates['_tut_start'] && (!tutorial.isDone() || tutorial.hasActiveCard())) {
         tutorial.dismiss();
     }
     gpButtonStates['_tut_start'] = _tStartPressed;
@@ -399,7 +399,7 @@ window.addEventListener('keydown', (e) => {
     // ── Tutorial dismiss / skip ──
     if (key === 'enter') { tutorial.dismiss(); return; }
     if (key === 'escape') {
-        if (!tutorial.isDone()) { tutorial.skip(); return; }
+        if (!tutorial.isDone() || tutorial.hasActiveCard()) { tutorial.skip(); return; }
         toggleShaashtra(); return;
     }
     
@@ -456,7 +456,7 @@ window.addEventListener('pointerdown', () => AM?.ensureAudio(), { passive: true 
 // Ghost click guard: game start के 600ms बाद ही canvas click allow करें
 let _tutorialClickReady = false;
 canvas.addEventListener('click', (e) => {
-    if (!tutorial.isDone() && _tutorialClickReady) {
+    if ((!tutorial.isDone() || tutorial.hasActiveCard()) && _tutorialClickReady) {
         // canvas CSS-scale को compensate करें — client coords → canvas coords
         const rect  = canvas.getBoundingClientRect();
         const scaleX = canvas.width  / rect.width;
@@ -690,6 +690,10 @@ function gameLoop(ts) {
         // tutorial card visible होने पर touch controls hide
         touch.syncWithTutorial(tutorial.hasActiveCard());
         engine.update(dt, keys, frameNow);
+        // 🥀 पहली बार पाप-माया खिंची → संदर्भ-दीक्षा (एक बार, स्थायी)
+        if (engine.pulledMayaType === 'ashuvha' && tutorial.triggerPaapaCard()) {
+            touch.syncWithTutorial(true);   // card खुलते ही touch controls छिपें
+        }        
     }
 
     // ── Fix B (Issue #64): Audio updates — draw() से यहाँ move ──
@@ -882,6 +886,7 @@ tutorialBtn?.addEventListener('click', () => {
     touch.unblock('start');   // start-screen हटा — controls दिखाएँ
     // localStorage key हटाएँ — TutorialManager.start() इसे check करता है
     try { localStorage.removeItem('moksha_tutorial_seen');} catch (_) {}
+    try { localStorage.removeItem('moksha_paapa_seen');} catch (_) {}
     isGameStarted = true;
     _hideStartScreen();
     _initDefaultGyroSteering(); // iOS — user-gesture पर tilt default चालू
