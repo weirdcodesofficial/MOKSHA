@@ -215,6 +215,7 @@ export class KarmaEngine {
         this.pulledHorseIndex = -1;
         this._pulledHorseX    = 0;
         this._pulledHorseY    = 0;
+        this.pulledMayaType   = null;
 
         // ── Pending punya timer ──────────────────────────────
         this._pendingGoodKarma      = false;
@@ -561,6 +562,7 @@ export class KarmaEngine {
         // ── 10. Horse pull system ─────────────────────────────
         let isAlreadyPulled = false;
         this.pulledHorseIndex = -1;
+        this.pulledMayaType   = null;
         for (let i = 0; i < this.mayaPool.length; i++) this.mayaPool[i].isPulling = false;
 
         const horseCount   = 6;
@@ -588,6 +590,7 @@ export class KarmaEngine {
                 if (minDistance < HORSE_PULL_RANGE) {
                     isAlreadyPulled = true; m.isPulling = true;
                     this.pulledHorseIndex = closestIdx;
+                    this.pulledMayaType   = m.type;
                     let tx = targetHx + (mCx - targetHx) * 0.45;
                     let ty = targetHy + (mCy - targetHy) * 0.45;
                     this._pulledHorseX += (tx - this._pulledHorseX) * 0.3 * dt;
