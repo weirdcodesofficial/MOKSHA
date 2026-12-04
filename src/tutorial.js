@@ -50,6 +50,14 @@ const PAAPA_CARD = {
     shloka: 'काम एष क्रोध एष रजोगुणसमुद्भवः।\nमहाशनो महापाप्मा विद्ध्येनमिह वैरिणम्॥',
 };
 
+/** पुण्य-माया की संदर्भ-दीक्षा — एक बार ही दिखे (मुख्य tutorial से स्वतंत्र) */
+const PUNYA_STORAGE_KEY = 'moksha_punya_seen';
+
+/** पुण्य-माया card — श्लोक मूल देवनागरी में, कभी अनूदित नहीं (नियम E-1) — गीता ९.२१ */
+const PUNYA_CARD = {
+    shloka: 'ते तं भुक्त्वा स्वर्गलोकं विशालं\nक्षीणे पुण्ये मर्त्यलोकं विशन्ति।',
+};
+
 function _readSeen(key) {
     try { return localStorage.getItem(key) === '1'; } catch (_) { return false; }
 }
@@ -157,7 +165,8 @@ export class TutorialManager {
 
         /** संदर्भ-card — null | 'paapa'। steps से स्वतंत्र, _done होने पर भी चल सकता है */
         this._ctxCard   = null;
-        this._paapaSeen = _readSeen(PAAPA_STORAGE_KEY);           
+        this._paapaSeen = _readSeen(PAAPA_STORAGE_KEY);
+        this._punyaSeen = _readSeen(PUNYA_STORAGE_KEY);           
     }
 
     // ── Public API ───────────────────────────────────────────
@@ -169,7 +178,8 @@ export class TutorialManager {
      */
     start(playerX) {
         this._ctxCard   = null;
-        this._paapaSeen = _readSeen(PAAPA_STORAGE_KEY);        
+        this._paapaSeen = _readSeen(PAAPA_STORAGE_KEY);
+        this._punyaSeen = _readSeen(PUNYA_STORAGE_KEY);        
         // engine.reset() के बाद कोई अधूरा event card न बचे
         this._eventCardId = null;
 
@@ -193,6 +203,21 @@ export class TutorialManager {
         _writeSeen(PAAPA_STORAGE_KEY);   // तुरंत लिखें — बीच में tab बंद हो तो भी एक बार
         return true;
     }
+
+    /**
+     * पहली बार पुण्य-माया खिंचने पर बुलाएँ (हर frame सुरक्षित — idempotent)।
+     * दूसरा संदर्भ-card खुला हो तो false लौटता है और "देखा हुआ" चिह्नित नहीं करता,
+     * इसलिए अगले खिंचाव पर यह कार्ड फिर आएगा।
+     * @returns {boolean} — true: card अभी खुला (caller touch-sync करे)
+     */
+    triggerPunyaCard() {
+        if (this._punyaSeen || this._ctxCard || this._cardVisible) return false;
+        this._ctxCard   = 'punya';
+        this._punyaSeen = true;
+        _writeSeen(PUNYA_STORAGE_KEY);   // तुरंत लिखें — बीच में tab बंद हो तो भी एक बार
+        return true;
+    }
+
     /**
      * ENTER / click पर call करो।
      * Card dismiss होती है → force spawn (if needed) → action phase।
@@ -367,6 +392,17 @@ export class TutorialManager {
                 hint:          t('tutorial.paapa.hint'),
                 badge:         '🥀',   // step-counter की जगह
                 icon:          '🥀',   // 🕉️ की जगह
+            };
+        }
+        if (this._ctxCard === 'punya') {
+            return {
+                shloka:        PUNYA_CARD.shloka,
+                shlokaCredit:  t('tutorial.punya.credit'),
+                shlokaMeaning: t('tutorial.punya.meaning'),
+                task:          t('tutorial.punya.task'),
+                hint:          t('tutorial.punya.hint'),
+                badge:         '🌿',   // step-counter की जगह
+                icon:          '🌿',   // 🕉️ की जगह
             };
         }        
         // ── event card (क्रमिक steps से स्वतंत्र) ──

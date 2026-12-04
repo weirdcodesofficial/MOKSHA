@@ -690,9 +690,23 @@ function gameLoop(ts) {
         // tutorial card visible होने पर touch controls hide
         touch.syncWithTutorial(tutorial.hasActiveCard());
         engine.update(dt, keys, frameNow);
+        // 🔍 अस्थायी जाँच — काम होने पर हटाएँ
+        if (engine.pulledMayaType !== window._dbgPMT) {
+            window._dbgPMT = engine.pulledMayaType;
+            console.log('[pull]', window._dbgPMT,
+                '| punyaSeen:', tutorial._punyaSeen,
+                '| ctxCard:', tutorial._ctxCard,
+                '| cardVisible:', tutorial._cardVisible,
+                '| ls:', localStorage.getItem('moksha_punya_seen'));
+        }
         // 🥀 पहली बार पाप-माया खिंची → संदर्भ-दीक्षा (एक बार, स्थायी)
         if (engine.pulledMayaType === 'ashuvha' && tutorial.triggerPaapaCard()) {
             touch.syncWithTutorial(true);   // card खुलते ही touch controls छिपें
+        }
+        // 🌿 पहली बार पुण्य-माया खिंची → संदर्भ-दीक्षा (एक बार, स्थायी)
+               if (engine.mayaPool.some(m => m.active && m.type === 'shuvha' && m.isPulling)
+            && tutorial.triggerPunyaCard()) {
+            touch.syncWithTutorial(true);
         }        
     }
 
@@ -887,7 +901,7 @@ tutorialBtn?.addEventListener('click', () => {
     // localStorage key हटाएँ — TutorialManager.start() इसे check करता है
     try { localStorage.removeItem('moksha_tutorial_seen');} catch (_) {}
     try { localStorage.removeItem('moksha_paapa_seen');} catch (_) {}
-    isGameStarted = true;
+    try { localStorage.removeItem('moksha_punya_seen');} catch (_) {}    isGameStarted = true;
     _hideStartScreen();
     _initDefaultGyroSteering(); // iOS — user-gesture पर tilt default चालू
     // ── प्रथम जन्म alert — Issue #73 ──
