@@ -154,7 +154,13 @@ const STRINGS = {
         'tutorial.paapa.credit': '— भगवद्गीता ३.३७',
         'tutorial.paapa.meaning': '',
         'tutorial.paapa.task': 'यह 🥀 पाप-माया है — इंद्रिय-घोड़े इसकी ओर खिंच रहे हैं।\nइससे बचो, अन्यथा टकराने पर पाप-कर्म बंधेगा। ३ पाप होने पर दृष्टि अवरुद्ध होगी।\n५ नाम संचित हों तो टकराव या नाम-जाप (SPACE) की वलय इसे समर्पित कर देती है।',
-        'tutorial.paapa.hint': 'पाप भस्म करने को ५ नाम चाहिए — नाम ही रक्षा है।',        
+        'tutorial.paapa.hint': 'पाप भस्म करने को ५ नाम चाहिए — नाम ही रक्षा है।',
+
+        // ── पुण्य-माया (संदर्भ-दीक्षा) — श्लोक tutorial.js में, यहाँ केवल स्रोत/निर्देश ──
+        'tutorial.punya.credit': '— भगवद्गीता ९.२१',
+        'tutorial.punya.meaning': '',
+        'tutorial.punya.task': 'यह 🌿 पुण्य-माया है — इंद्रिय-घोड़े इसकी ओर खिंच रहे हैं।\nटकराने पर सिर के ऊपर हरा काउंटर (पुण्य +N) ३ सेकंड चलेगा।\n⏳ इसी बीच S | Gamepad: X दबाकर पुण्य छोड़ दो — यही वैराग्य है।\nन छोड़ा तो पुण्य जुड़ेगा — सुखद, परंतु बंधन।',
+        'tutorial.punya.hint': 'पुण्य का भोग भी बंधन है — ३ सेकंड में छोड़ना ही वैराग्य है।',        
 
         // 🥀 पाप-माया का प्रथम आकर्षण — event-triggered कार्ड (केवल एक बार)
         'tutorial.paapaMaya.credit': '— भगवद्गीता ७.१४',
@@ -395,7 +401,13 @@ const STRINGS = {
         'tutorial.paapa.credit': '— Bhagavad Gita 3.37',
         'tutorial.paapa.meaning': 'It is desire, it is anger, born of rajas — all-devouring, greatly sinful. Know this as the enemy here.',
         'tutorial.paapa.task': 'This is 🥀 Paapa Maya — the senses are being pulled toward it.\nAvoid it, or a collision will bind Paapa karma. At 3 Paapa your vision is obscured.\nWith 5 Naama, a collision or the Naama-Japa ring surrenders it.',
-        'tutorial.paapa.hint': 'Burning Paapa takes 5 Naama — Naama alone protects.',        
+        'tutorial.paapa.hint': 'Burning Paapa takes 5 Naama — Naama alone protects.',
+
+        // ── Punya Maya (contextual initiation) — shloka lives in tutorial.js ──
+        'tutorial.punya.credit': '— Bhagavad Gita 9.21',
+        'tutorial.punya.meaning': 'Having enjoyed the vast heaven, when their merit is exhausted, they re-enter the mortal world.',
+        'tutorial.punya.task': 'This is 🌿 Punya Maya — the senses are being pulled toward it.\nOn contact, a green counter (Punya +N) runs for 3 seconds above you.\n⏳ Press S | Gamepad: X within that time to let the Punya go — that is Vairaagya.\nIf you hold on, the Punya binds — pleasant, yet bondage.',
+        'tutorial.punya.hint': 'Enjoying Punya is itself bondage — letting go within 3 seconds is Vairaagya.',        
 
         // 🥀 First Paapa-Maya pull — event-triggered card (shown once)
         'tutorial.paapaMaya.credit': '— Bhagavad Gita 7.14',
