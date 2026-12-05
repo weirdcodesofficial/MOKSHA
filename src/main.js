@@ -708,6 +708,10 @@ function gameLoop(ts) {
             && tutorial.triggerPunyaCard()) {
             touch.syncWithTutorial(true);
         }        
+        // 📿 पहली बार नाम-माया खिंची → संदर्भ-दीक्षा (एक बार; क्रमिक tutorial चालू हो तो नहीं)
+        if (engine.pulledMayaType === 'naama' && tutorial.triggerNaamaCard()) {
+            touch.syncWithTutorial(true);
+        }
     }
 
     // ── Fix B (Issue #64): Audio updates — draw() से यहाँ move ──
@@ -901,7 +905,9 @@ tutorialBtn?.addEventListener('click', () => {
     // localStorage key हटाएँ — TutorialManager.start() इसे check करता है
     try { localStorage.removeItem('moksha_tutorial_seen');} catch (_) {}
     try { localStorage.removeItem('moksha_paapa_seen');} catch (_) {}
-    try { localStorage.removeItem('moksha_punya_seen');} catch (_) {}    isGameStarted = true;
+    try { localStorage.removeItem('moksha_punya_seen');} catch (_) {}
+     try { localStorage.removeItem('moksha_naama_seen');} catch (_) {}
+    isGameStarted = true;
     _hideStartScreen();
     _initDefaultGyroSteering(); // iOS — user-gesture पर tilt default चालू
     // ── प्रथम जन्म alert — Issue #73 ──

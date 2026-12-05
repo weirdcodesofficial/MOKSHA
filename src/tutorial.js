@@ -58,6 +58,14 @@ const PUNYA_CARD = {
     shloka: 'ते तं भुक्त्वा स्वर्गलोकं विशालं\nक्षीणे पुण्ये मर्त्यलोकं विशन्ति।',
 };
 
+/** नाम-माया की संदर्भ-दीक्षा — एक बार ही दिखे (मुख्य tutorial से स्वतंत्र) */
+const NAAMA_STORAGE_KEY = 'moksha_naama_seen';
+
+/** नाम-माया card — श्लोक मूल देवनागरी में, कभी अनूदित नहीं (नियम E-1) — गीता १०.२५ (अंश) */
+const NAAMA_CARD = {
+    shloka: 'यज्ञानां जपयज्ञोऽस्मि स्थावराणां हिमालयः।',
+};
+
 function _readSeen(key) {
     try { return localStorage.getItem(key) === '1'; } catch (_) { return false; }
 }
@@ -167,6 +175,7 @@ export class TutorialManager {
         this._ctxCard   = null;
         this._paapaSeen = _readSeen(PAAPA_STORAGE_KEY);
         this._punyaSeen = _readSeen(PUNYA_STORAGE_KEY);           
+        this._naamaSeen = _readSeen(NAAMA_STORAGE_KEY);
     }
 
     // ── Public API ───────────────────────────────────────────
@@ -180,6 +189,7 @@ export class TutorialManager {
         this._ctxCard   = null;
         this._paapaSeen = _readSeen(PAAPA_STORAGE_KEY);
         this._punyaSeen = _readSeen(PUNYA_STORAGE_KEY);        
+        this._naamaSeen = _readSeen(NAAMA_STORAGE_KEY);
         // engine.reset() के बाद कोई अधूरा event card न बचे
         this._eventCardId = null;
 
@@ -215,6 +225,21 @@ export class TutorialManager {
         this._ctxCard   = 'punya';
         this._punyaSeen = true;
         _writeSeen(PUNYA_STORAGE_KEY);   // तुरंत लिखें — बीच में tab बंद हो तो भी एक बार
+        return true;
+    }
+
+    /**
+     * पहली बार नाम-माया खिंचने पर बुलाएँ (हर frame सुरक्षित — idempotent)।
+     * क्रमिक tutorial चालू हो तब भी खुलता है (action phase में); क्रमिक card खुला हो तो नहीं।
+     * दूसरा संदर्भ-card खुला हो तो भी false, और "देखा हुआ" चिह्नित नहीं होता
+     * (अगले खिंचाव पर फिर प्रयास होगा)।
+     * @returns {boolean} — true: card अभी खुला (caller touch-sync करे)
+     */
+    triggerNaamaCard() {
+        if (this._naamaSeen || this._ctxCard || this._cardVisible) return false;
+        this._ctxCard   = 'naama';
+        this._naamaSeen = true;
+        _writeSeen(NAAMA_STORAGE_KEY);   // तुरंत लिखें — बीच में tab बंद हो तो भी एक बार
         return true;
     }
 
@@ -405,6 +430,17 @@ export class TutorialManager {
                 icon:          '🌿',   // 🕉️ की जगह
             };
         }        
+        if (this._ctxCard === 'naama') {
+            return {
+                shloka:        NAAMA_CARD.shloka,
+                shlokaCredit:  t('tutorial.naama.credit'),
+                shlokaMeaning: t('tutorial.naama.meaning'),
+                task:          t('tutorial.naama.task'),
+                hint:          t('tutorial.naama.hint'),
+                badge:         '📿',   // step-counter की जगह
+                icon:          '📿',   // 🕉️ की जगह
+            };
+        }
         // ── event card (क्रमिक steps से स्वतंत्र) ──
         if (this._eventCardId !== null) {
             const ev = TUTORIAL_EVENT_CARDS[this._eventCardId];
