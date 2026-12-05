@@ -437,8 +437,8 @@ export class TutorialManager {
                 shlokaMeaning: t('tutorial.naama.meaning'),
                 task:          t('tutorial.naama.task'),
                 hint:          t('tutorial.naama.hint'),
-                badge:         '📿',   // step-counter की जगह
-                icon:          '📿',   // 🕉️ की जगह
+                badge:         '🕉️',
+                icon:          '🕉️',
             };
         }
         // ── event card (क्रमिक steps से स्वतंत्र) ──
