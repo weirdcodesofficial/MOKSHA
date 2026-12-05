@@ -162,6 +162,12 @@ const STRINGS = {
         'tutorial.punya.task': 'यह 🌿 पुण्य-माया है — इंद्रिय-घोड़े इसकी ओर खिंच रहे हैं।\nटकराने पर सिर के ऊपर हरा काउंटर (पुण्य +N) ३ सेकंड चलेगा।\n⏳ इसी बीच S | Gamepad: X दबाकर पुण्य छोड़ दो — यही वैराग्य है।\nन छोड़ा तो पुण्य जुड़ेगा — सुखद, परंतु बंधन।',
         'tutorial.punya.hint': 'पुण्य का भोग भी बंधन है — ३ सेकंड में छोड़ना ही वैराग्य है।',        
 
+        // ── नाम-माया (संदर्भ-दीक्षा) — श्लोक tutorial.js में, यहाँ केवल स्रोत/निर्देश ──
+        'tutorial.naama.credit': '— भगवद्गीता १०.२५',
+        'tutorial.naama.meaning': '',
+        'tutorial.naama.task': 'यह 📿 नाम-माया है — इंद्रिय-घोड़े इसकी ओर खिंच रहे हैं।\nटकराने पर नाम संचित होगा।\n📿 नाम-जाप: SPACE | Gamepad: RT (नाम संग्रह होने पर ही काम करेगा)\n५ नाम संचित हों तो जाप की वलय पाप-माया को समर्पित कर देती है।',
+        'tutorial.naama.hint': 'नाम ही रक्षा करता है — संचय करो, जपो।',
+
         // 🥀 पाप-माया का प्रथम आकर्षण — event-triggered कार्ड (केवल एक बार)
         'tutorial.paapaMaya.credit': '— भगवद्गीता ७.१४',
         'tutorial.paapaMaya.meaning': '',
@@ -408,6 +414,12 @@ const STRINGS = {
         'tutorial.punya.meaning': 'Having enjoyed the vast heaven, when their merit is exhausted, they re-enter the mortal world.',
         'tutorial.punya.task': 'This is 🌿 Punya Maya — the senses are being pulled toward it.\nOn contact, a green counter (Punya +N) runs for 3 seconds above you.\n⏳ Press S | Gamepad: X within that time to let the Punya go — that is Vairaagya.\nIf you hold on, the Punya binds — pleasant, yet bondage.',
         'tutorial.punya.hint': 'Enjoying Punya is itself bondage — letting go within 3 seconds is Vairaagya.',        
+
+        // ── Naama Maya (contextual initiation) — shloka lives in tutorial.js ──
+        'tutorial.naama.credit': '— Bhagavad Gita 10.25',
+        'tutorial.naama.meaning': 'Among sacrifices, I am the sacrifice of silent chanting (Japa).',
+        'tutorial.naama.task': 'This is 📿 Naama Maya — the senses are being pulled toward it.\nOn contact, Naama is gathered.\n📿 Chant (Naama-Jaapa): SPACE | Gamepad: RT (works only once Naama is gathered)\nWith 5 Naama gathered, the Jaapa ring surrenders Paapa Maya.',
+        'tutorial.naama.hint': 'Naama alone protects — gather it, chant it.',
 
         // 🥀 First Paapa-Maya pull — event-triggered card (shown once)
         'tutorial.paapaMaya.credit': '— Bhagavad Gita 7.14',
