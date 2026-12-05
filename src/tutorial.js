@@ -230,14 +230,13 @@ export class TutorialManager {
 
     /**
      * पहली बार नाम-माया खिंचने पर बुलाएँ (हर frame सुरक्षित — idempotent)।
-     * क्रमिक tutorial चालू (!_done) हो तो false — steps 'maya'/'jaapa' नाम पहले से सिखाते हैं;
-     * यह कार्ड उन खिलाड़ियों के लिए है जिन्होंने tutorial skip किया या पूरा कर लिया।
+     * क्रमिक tutorial चालू हो तब भी खुलता है (action phase में); क्रमिक card खुला हो तो नहीं।
      * दूसरा संदर्भ-card खुला हो तो भी false, और "देखा हुआ" चिह्नित नहीं होता
      * (अगले खिंचाव पर फिर प्रयास होगा)।
      * @returns {boolean} — true: card अभी खुला (caller touch-sync करे)
      */
     triggerNaamaCard() {
-        if (!this._done || this._naamaSeen || this._ctxCard || this._cardVisible) return false;
+        if (this._naamaSeen || this._ctxCard || this._cardVisible) return false;
         this._ctxCard   = 'naama';
         this._naamaSeen = true;
         _writeSeen(NAAMA_STORAGE_KEY);   // तुरंत लिखें — बीच में tab बंद हो तो भी एक बार

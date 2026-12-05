@@ -418,13 +418,13 @@ const STRINGS = {
         // ── Naama Maya (contextual initiation) — shloka lives in tutorial.js ──
         'tutorial.naama.credit': '— Bhagavad Gita 10.25',
         'tutorial.naama.meaning': 'Among sacrifices, I am the sacrifice of silent chanting (Japa).',
-        'tutorial.naama.task': 'This is 📿 Naama Maya — the senses are being pulled toward it.\nOn contact, Naama is gathered.\n📿 Chant (Naama-Jaapa): SPACE | Gamepad: RT (works only once Naama is gathered)\nWith 5 Naama gathered, the Jaapa ring surrenders Paapa Maya.',
+        'tutorial.naama.task': 'This is ॐ Naama Maya — the senses are being pulled toward it.\nOn contact, Naama is gathered.\n📿 Chant the Naama (Naama-Jaapa): SPACE | Gamepad: RT (works only once Naama is gathered)\nWith 5 Naama gathered, the Jaapa ring surrenders Paapa Maya.',
         'tutorial.naama.hint': 'Naama alone protects — gather it, chant it.',
 
         // 🥀 First Paapa-Maya pull — event-triggered card (shown once)
         'tutorial.paapaMaya.credit': '— Bhagavad Gita 7.14',
         'tutorial.paapaMaya.meaning': 'This divine Maya of Mine, woven of the gunas, is hard to cross; those who take refuge in Me alone cross beyond it.',
-        'tutorial.paapaMaya.task': '🥀 Paapa-Maya is pulling you in!\\n🪢 Steer with the reins and move away.\\n📿 Chant the Naama — 1 ✋ Kripa per 20 Naama; as Kripa grows, Paapa-Maya wanes.\\n🪔 If it touches you, your vision clouds — use Jyoti (B) to restore it.',
+        'tutorial.paapaMaya.task': '🥀 Paapa-Maya is pulling you in!\\n🪢 Steer with the reins and move away.\\n📿 Chant the Naama (Naama-Jaapa) with SPACE | Gamepad: RT — 1 ✋ Kripa per 20 Naama; as Kripa grows, 🥀 Paapa-Maya  wanes.\\n If it touches you, your vision clouds — use 🪔 Jyoti (B) to restore it.',
         'tutorial.paapaMaya.hint': 'Maya is hard to cross — taking refuge in the Naama is the way across.',        
 
         // ── End screens ──
