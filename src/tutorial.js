@@ -74,6 +74,14 @@ const KRIPA_CARD = {
     shloka: 'सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।\nअहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः॥',
 };
 
+/** ज्योति-माया की संदर्भ-दीक्षा — एक बार ही दिखे (मुख्य tutorial से स्वतंत्र) */
+const JYOTI_STORAGE_KEY = 'moksha_jyoti_seen';
+
+/** ज्योति-माया card — श्लोक मूल देवनागरी में, कभी अनूदित नहीं (नियम E-1) — गीता १०.११ */
+const JYOTI_CARD = {
+    shloka: 'तेषामेवानुकम्पार्थमहमज्ञानजं तमः।\nनाशयाम्यात्मभावस्थो ज्ञानदीपेन भास्वता॥',
+};
+
 function _readSeen(key) {
     try { return localStorage.getItem(key) === '1'; } catch (_) { return false; }
 }
@@ -185,6 +193,7 @@ export class TutorialManager {
         this._punyaSeen = _readSeen(PUNYA_STORAGE_KEY);           
         this._naamaSeen = _readSeen(NAAMA_STORAGE_KEY);
         this._kripaSeen = _readSeen(KRIPA_STORAGE_KEY);
+        this._jyotiSeen = _readSeen(JYOTI_STORAGE_KEY);
     }
 
     // ── Public API ───────────────────────────────────────────
@@ -200,6 +209,7 @@ export class TutorialManager {
         this._punyaSeen = _readSeen(PUNYA_STORAGE_KEY);        
         this._naamaSeen = _readSeen(NAAMA_STORAGE_KEY);
         this._kripaSeen = _readSeen(KRIPA_STORAGE_KEY);
+        this._jyotiSeen = _readSeen(JYOTI_STORAGE_KEY);
         // engine.reset() के बाद कोई अधूरा event card न बचे
         this._eventCardId = null;
 
@@ -264,6 +274,21 @@ export class TutorialManager {
         this._ctxCard   = 'kripa';
         this._kripaSeen = true;
         _writeSeen(KRIPA_STORAGE_KEY);   // तुरंत लिखें — बीच में tab बंद हो तो भी एक बार
+        return true;
+    }
+
+    /**
+     * पहली बार ज्योति-माया खिंचने पर बुलाएँ (हर frame सुरक्षित — idempotent)।
+     * दूसरा संदर्भ-card या क्रमिक card खुला हो तो false लौटता है और "देखा हुआ"
+     * चिह्नित नहीं करता, इसलिए अगले खिंचाव पर यह कार्ड फिर आएगा।
+     * @returns {boolean} — true: card अभी खुला (caller touch-sync करे)
+     */
+    triggerJyotiCard() {
+        console.log('[jyoti-card]', { seen: this._jyotiSeen, ctx: this._ctxCard, vis: this._cardVisible });
+        if (this._jyotiSeen || this._ctxCard || this._cardVisible) return false;
+        this._ctxCard   = 'jyoti';
+        this._jyotiSeen = true;
+        _writeSeen(JYOTI_STORAGE_KEY);   // तुरंत लिखें — बीच में tab बंद हो तो भी एक बार
         return true;
     }
 
@@ -474,6 +499,17 @@ export class TutorialManager {
                 hint:          t('tutorial.kripa.hint'),
                 badge:         '✋',   // step-counter की जगह
                 icon:          '✋',   // 🕉️ की जगह
+            };
+        }
+        if (this._ctxCard === 'jyoti') {
+            return {
+                shloka:        JYOTI_CARD.shloka,
+                shlokaCredit:  t('tutorial.jyoti.credit'),
+                shlokaMeaning: t('tutorial.jyoti.meaning'),
+                task:          t('tutorial.jyoti.task'),
+                hint:          t('tutorial.jyoti.hint'),
+                badge:         '🪔',   // step-counter की जगह
+                icon:          '🪔',   // 🕉️ की जगह
             };
         }
         // ── event card (क्रमिक steps से स्वतंत्र) ──
