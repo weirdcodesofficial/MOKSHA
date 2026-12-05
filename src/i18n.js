@@ -174,6 +174,12 @@ const STRINGS = {
         'tutorial.kripa.task': 'यह ✋ कृपा-माया है — इंद्रिय-घोड़े इसकी ओर खिंच रहे हैं।\nयह दुर्लभ है — टकराकर इसे ग्रहण करो।\n🙏 पुण्य/पाप का बंधन हो तो कृपा उसे समर्पित कर देती है (कृपा खर्च होती है)।\nबंधन न हो तो कृपा जमा होती है — और कृपा बढ़ने से पाप-माया घटती है।',
         'tutorial.kripa.hint': 'कृपा से ही सब बंधन कटते हैं — शरण में रहो।',
 
+        // ── ज्योति-माया (संदर्भ-दीक्षा) — श्लोक tutorial.js में, यहाँ केवल स्रोत/निर्देश ──
+        'tutorial.jyoti.credit': '— भगवद्गीता १०.११',
+        'tutorial.jyoti.meaning': '',
+        'tutorial.jyoti.task': 'यह 🪔 ज्योति-माया है — इंद्रिय-घोड़े इसकी ओर खिंच रहे हैं।\nटकराने पर ज्योति संग्रहित होती है।\n३ पाप होने पर दृष्टि अवरुद्ध हो जाती है (पाप-अंधकार)।\n🪔 तब B | Gamepad: B दबाकर ज्योति जलाओ — अंधकार में प्रकाश फैलेगा।\nज्योति संग्रह न हो तो B काम नहीं करेगा।',
+        'tutorial.jyoti.hint': 'पाप का अंधकार ज्योति से कटता है — पहले संग्रह करो, फिर जलाओ।',
+
         // 🥀 पाप-माया का प्रथम आकर्षण — event-triggered कार्ड (केवल एक बार)
         'tutorial.paapaMaya.credit': '— भगवद्गीता ७.१४',
         'tutorial.paapaMaya.meaning': '',
@@ -432,6 +438,12 @@ const STRINGS = {
         'tutorial.kripa.meaning': 'Abandon all duties and take refuge in Me alone; I shall free you from all sins — do not grieve.',
         'tutorial.kripa.task': 'This is ✋ Kripa Maya — the senses are being pulled toward it.\nIt is rare — collect it by touching it.\n🙏 If you carry bondage (Punya/Paapa), Kripa surrenders it (Kripa is spent).\nIf you carry none, Kripa is stored — and as Kripa grows, Paapa Maya wanes.',
         'tutorial.kripa.hint': 'Grace alone cuts every bond — stay in refuge.',
+
+        // ── Jyoti Maya (contextual initiation) — shloka lives in tutorial.js ──
+        'tutorial.jyoti.credit': '— Bhagavad Gita 10.11',
+        'tutorial.jyoti.meaning': 'Out of compassion for them, I destroy the darkness born of ignorance with the shining lamp of knowledge.',
+        'tutorial.jyoti.task': 'This is 🪔 Jyoti Maya — the senses are being pulled toward it.\nOn contact, Jyoti is gathered.\nWith 3 Paapa your vision is obscured (the dark of Paapa).\n🪔 Then press B | Gamepad: B to light the Jyoti — light spreads in the dark.\nWithout gathered Jyoti, B does nothing.',
+        'tutorial.jyoti.hint': 'The dark of Paapa is cut by Jyoti — gather first, then light it.',
 
         // 🥀 First Paapa-Maya pull — event-triggered card (shown once)
         'tutorial.paapaMaya.credit': '— Bhagavad Gita 7.14',
