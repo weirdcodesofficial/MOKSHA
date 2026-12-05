@@ -168,6 +168,12 @@ const STRINGS = {
         'tutorial.naama.task': 'यह ॐ नाम-माया है — इंद्रिय-घोड़े इसकी ओर खिंच रहे हैं।\nटकराने पर नाम संचित होगा।\n📿 नाम-जाप: SPACE | Gamepad: RT (नाम संग्रह होने पर ही काम करेगा)\n५ नाम संचित हों तो जाप की वलय 🥀 पाप-माया को समर्पित कर देती है।',
         'tutorial.naama.hint': 'नाम ही रक्षा करता है — संचय करो, जपो।',
 
+        // ── कृपा-माया (संदर्भ-दीक्षा) — श्लोक tutorial.js में, यहाँ केवल स्रोत/निर्देश ──
+        'tutorial.kripa.credit': '— भगवद्गीता १८.६६',
+        'tutorial.kripa.meaning': '',
+        'tutorial.kripa.task': 'यह ✋ कृपा-माया है — इंद्रिय-घोड़े इसकी ओर खिंच रहे हैं।\nयह दुर्लभ है — टकराकर इसे ग्रहण करो।\n🙏 पुण्य/पाप का बंधन हो तो कृपा उसे समर्पित कर देती है (कृपा खर्च होती है)।\nबंधन न हो तो कृपा जमा होती है — और कृपा बढ़ने से पाप-माया घटती है।',
+        'tutorial.kripa.hint': 'कृपा से ही सब बंधन कटते हैं — शरण में रहो।',
+
         // 🥀 पाप-माया का प्रथम आकर्षण — event-triggered कार्ड (केवल एक बार)
         'tutorial.paapaMaya.credit': '— भगवद्गीता ७.१४',
         'tutorial.paapaMaya.meaning': '',
@@ -420,6 +426,12 @@ const STRINGS = {
         'tutorial.naama.meaning': 'Among sacrifices, I am the sacrifice of silent chanting (Japa).',
         'tutorial.naama.task': 'This is ॐ Naama Maya — the senses are being pulled toward it.\nOn contact, Naama is gathered.\n📿 Chant the Naama (Naama-Jaapa): SPACE | Gamepad: RT (works only once Naama is gathered)\nWith 5 Naama gathered, the Jaapa ring surrenders Paapa Maya.',
         'tutorial.naama.hint': 'Naama alone protects — gather it, chant it.',
+
+        // ── Kripa Maya (contextual initiation) — shloka lives in tutorial.js ──
+        'tutorial.kripa.credit': '— Bhagavad Gita 18.66',
+        'tutorial.kripa.meaning': 'Abandon all duties and take refuge in Me alone; I shall free you from all sins — do not grieve.',
+        'tutorial.kripa.task': 'This is ✋ Kripa Maya — the senses are being pulled toward it.\nIt is rare — collect it by touching it.\n🙏 If you carry bondage (Punya/Paapa), Kripa surrenders it (Kripa is spent).\nIf you carry none, Kripa is stored — and as Kripa grows, Paapa Maya wanes.',
+        'tutorial.kripa.hint': 'Grace alone cuts every bond — stay in refuge.',
 
         // 🥀 First Paapa-Maya pull — event-triggered card (shown once)
         'tutorial.paapaMaya.credit': '— Bhagavad Gita 7.14',
