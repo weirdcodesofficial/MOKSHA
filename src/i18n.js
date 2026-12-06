@@ -180,6 +180,12 @@ const STRINGS = {
         'tutorial.jyoti.task': 'यह 🪔 ज्योति-माया है — इंद्रिय-घोड़े इसकी ओर खिंच रहे हैं।\nटकराने पर ज्योति संग्रहित होती है।\n३ पाप होने पर दृष्टि अवरुद्ध हो जाती है (पाप-अंधकार)।\n🪔 तब B | Gamepad: B दबाकर ज्योति जलाओ — अंधकार में प्रकाश फैलेगा।\nज्योति संग्रह न हो तो B काम नहीं करेगा।',
         'tutorial.jyoti.hint': 'पाप का अंधकार ज्योति से कटता है — पहले संग्रह करो, फिर जलाओ।',
 
+        // ── शंख-माया (संदर्भ-दीक्षा) — श्लोक tutorial.js में, यहाँ केवल स्रोत/निर्देश ──
+        'tutorial.shankha.credit': '— भगवद्गीता १.१९',
+        'tutorial.shankha.meaning': '',
+        'tutorial.shankha.task': 'यह 🐚 शंख-माया है — इंद्रिय-घोड़े इसकी ओर खिंच रहे हैं।\nटकराने पर शंख संग्रहित होता है।\n🌀 चक्रवात निकट आए तो Y | Gamepad: Y दबाओ — शंख-ध्वनि से वह नष्ट (समर्पित) होगा।\nन रोका तो चक्रवात रथ को झकझोर देगा (विक्षेप)।\nशंख संग्रह न हो तो Y काम नहीं करेगा।',
+        'tutorial.shankha.hint': 'विक्षेप का शमन शंख-ध्वनि से होता है — पहले संग्रह करो, फिर बजाओ।',
+
         // 🥀 पाप-माया का प्रथम आकर्षण — event-triggered कार्ड (केवल एक बार)
         'tutorial.paapaMaya.credit': '— भगवद्गीता ७.१४',
         'tutorial.paapaMaya.meaning': '',
@@ -444,6 +450,12 @@ const STRINGS = {
         'tutorial.jyoti.meaning': 'Out of compassion for them, I destroy the darkness born of ignorance with the shining lamp of knowledge.',
         'tutorial.jyoti.task': 'This is 🪔 Jyoti Maya — the senses are being pulled toward it.\nOn contact, Jyoti is gathered.\nWith 3 Paapa your vision is obscured (the dark of Paapa).\n🪔 Then press B | Gamepad: B to light the Jyoti — light spreads in the dark.\nWithout gathered Jyoti, B does nothing.',
         'tutorial.jyoti.hint': 'The dark of Paapa is cut by Jyoti — gather first, then light it.',
+
+        // ── Shankha Maya (contextual initiation) — shloka lives in tutorial.js ──
+        'tutorial.shankha.credit': '— Bhagavad Gita 1.19',
+        'tutorial.shankha.meaning': 'That tumultuous sound, echoing through sky and earth, shattered the hearts of the sons of Dhritarashtra.',
+        'tutorial.shankha.task': 'This is 🐚 Shankha Maya — the senses are being pulled toward it.\nOn contact, a Shankha is gathered.\n🌀 When a Chakravaata (storm) draws near, press Y | Gamepad: Y — the conch sound destroys it.\nIf you leave it, the chariot is shaken (Vikshepa).\nWithout a gathered Shankha, Y does nothing.',
+        'tutorial.shankha.hint': 'The conch sound quells Vikshepa — gather first, then sound it.',
 
         // 🥀 First Paapa-Maya pull — event-triggered card (shown once)
         'tutorial.paapaMaya.credit': '— Bhagavad Gita 7.14',
