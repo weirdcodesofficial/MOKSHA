@@ -724,6 +724,10 @@ function gameLoop(ts) {
         if (engine.pulledMayaType === 'shankha' && tutorial.triggerShankhaCard()) {
             touch.syncWithTutorial(true);
         }        
+        // 🌀 पहली बार चक्रवात का सामना → संदर्भ-दीक्षा (एक बार, स्थायी)
+        if (engine.pulledMayaType === 'chakravaata' && tutorial.triggerChakravaataCard()) {
+            touch.syncWithTutorial(true);
+        }        
     }
 
     // ── Fix B (Issue #64): Audio updates — draw() से यहाँ move ──
@@ -921,7 +925,8 @@ tutorialBtn?.addEventListener('click', () => {
     try { localStorage.removeItem('moksha_naama_seen');} catch (_) {}
     try { localStorage.removeItem('moksha_kripa_seen');} catch (_) {}
     try { localStorage.removeItem('moksha_jyoti_seen');} catch (_) {}
-    try { localStorage.removeItem('moksha_shankha_seen');} catch (_) {}    
+    try { localStorage.removeItem('moksha_shankha_seen');} catch (_) {} 
+    try { localStorage.removeItem('moksha_chakravaata_seen');} catch (_) {}   
     isGameStarted = true;
     _hideStartScreen();
     _initDefaultGyroSteering(); // iOS — user-gesture पर tilt default चालू

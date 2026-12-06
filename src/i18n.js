@@ -186,6 +186,12 @@ const STRINGS = {
         'tutorial.shankha.task': 'यह 🐚 शंख-माया है — इंद्रिय-घोड़े इसकी ओर खिंच रहे हैं।\nटकराने पर शंख संग्रहित होता है।\n🌀 चक्रवात निकट आए तो Y | Gamepad: Y दबाओ — शंख-ध्वनि से वह नष्ट (समर्पित) होगा।\nन रोका तो चक्रवात रथ को झकझोर देगा (विक्षेप)।\nशंख संग्रह न हो तो Y काम नहीं करेगा।',
         'tutorial.shankha.hint': 'विक्षेप का शमन शंख-ध्वनि से होता है — पहले संग्रह करो, फिर बजाओ।',
 
+        // ── चक्रवात (संदर्भ-दीक्षा) — श्लोक tutorial.js में, यहाँ केवल स्रोत/निर्देश ──
+        'tutorial.chakravaata.credit': '— भगवद्गीता २.६७',
+        'tutorial.chakravaata.meaning': '',
+        'tutorial.chakravaata.task': 'यह 🌀 चक्रवात है — पास आने पर यह रथ को अपनी ओर खींचता है।\nसीधी टक्कर हुई तो रथ झकझोर उठेगा (विक्षेप) और पाप +१ होगा।\n📿 नाम-जाप (SPACE | Gamepad: RT) की वलय इसे नष्ट करती है — नाम-मार्ग।\n🐚 नाम न हो तो Y | Gamepad: Y — शंख-ध्वनि से नष्ट करें (यंत्र-मार्ग)।',
+        'tutorial.chakravaata.hint': 'चक्रवात विक्षेप है — नाम से या शंख से उसका शमन करो।',
+
         // 🥀 पाप-माया का प्रथम आकर्षण — event-triggered कार्ड (केवल एक बार)
         'tutorial.paapaMaya.credit': '— भगवद्गीता ७.१४',
         'tutorial.paapaMaya.meaning': '',
@@ -456,6 +462,12 @@ const STRINGS = {
         'tutorial.shankha.meaning': 'That tumultuous sound, echoing through sky and earth, shattered the hearts of the sons of Dhritarashtra.',
         'tutorial.shankha.task': 'This is 🐚 Shankha Maya — the senses are being pulled toward it.\nOn contact, a Shankha is gathered.\n🌀 When a Chakravaata (storm) draws near, press Y | Gamepad: Y — the conch sound destroys it.\nIf you leave it, the chariot is shaken (Vikshepa).\nWithout a gathered Shankha, Y does nothing.',
         'tutorial.shankha.hint': 'The conch sound quells Vikshepa — gather first, then sound it.',
+
+        // ── Chakravaata (contextual initiation) — shloka lives in tutorial.js ──
+        'tutorial.chakravaata.credit': '— Bhagavad Gita 2.67',
+        'tutorial.chakravaata.meaning': 'The mind that follows the roaming senses carries away his wisdom, as the wind carries a boat on the water.',
+        'tutorial.chakravaata.task': 'This is 🌀 Chakravaata — when near, it pulls the chariot toward it.\nA direct hit shakes the chariot (Vikshepa) and adds +1 Paapa.\n📿 The Naama-Jaapa ring (SPACE | Gamepad: RT) destroys it — the Naama path.\n🐚 No Naama? Press Y | Gamepad: Y — the conch sound destroys it (the Yantra path).',
+        'tutorial.chakravaata.hint': 'Chakravaata is Vikshepa — quell it with Naama or the conch.',
 
         // 🥀 First Paapa-Maya pull — event-triggered card (shown once)
         'tutorial.paapaMaya.credit': '— Bhagavad Gita 7.14',
