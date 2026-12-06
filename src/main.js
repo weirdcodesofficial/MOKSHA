@@ -531,8 +531,6 @@ document.getElementById('punarjanma-btn')?.addEventListener('click', () => {
     const homeBtn = document.getElementById('home-btn');
     if (!homeBtn) return;
 
-    const HOME_LABEL_DEFAULT = homeBtn.textContent;          // "🏠 गृह"
-    const HOME_LABEL_CONFIRM = '⚠️ पक्का? कर्म-फल खो जाएगा';
     const HOME_CONFIRM_WINDOW_MS = 3000;                     // दोबारा दबाने की अवधि
     let homeConfirmTimer = null;
 
@@ -540,13 +538,15 @@ document.getElementById('punarjanma-btn')?.addEventListener('click', () => {
         // दूसरा दबाव (अवधि के भीतर) → मुख्य पृष्ठ पर लौटें
         if (homeConfirmTimer) {
             clearTimeout(homeConfirmTimer);
-            location.reload();
+            homeConfirmTimer = null;
+            homeBtn.textContent = t('viraama.home');
+            goHome();            
             return;
         }
         // पहला दबाव → पुष्टि माँगें, अवधि बीतने पर लेख पहले जैसा
-        homeBtn.textContent = HOME_LABEL_CONFIRM;
+        homeBtn.textContent = t('viraama.homeConfirm');
         homeConfirmTimer = setTimeout(() => {
-            homeBtn.textContent = HOME_LABEL_DEFAULT;
+             homeBtn.textContent = t('viraama.home');   // वर्तमान भाषा में
             homeConfirmTimer = null;
         }, HOME_CONFIRM_WINDOW_MS);
     });
@@ -586,7 +586,7 @@ function goHome() {
     startScreenGpState.start = true;   // START बटन दबा हो तो तुरंत game शुरू न हो
     requestAnimationFrame(pollGamepadOnStartScreen);
 }
-document.getElementById('home-btn')?.addEventListener('click', goHome);
+document.getElementById('home-btn-end')?.addEventListener('click', goHome);
 document.getElementById('home-btn-end')?.addEventListener('click', goHome);
 document.getElementById('music-toggle-btn')?.addEventListener('click', () => {
     AM?.ensureAudio(); AM?.toggleBgMusic();
