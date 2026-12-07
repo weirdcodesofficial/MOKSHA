@@ -522,35 +522,10 @@ document.getElementById('punarjanma-btn')?.addEventListener('click', () => {
     engine.reset(); lastTime = performance.now();
 });
 
-// ── गृह बटन (स्तम्भन overlay) — मुख्य पृष्ठ पर लौटना ──
-// start-screen game शुरू होते ही DOM से हट जाता है (देखें: remove()), इसलिए
-// page reload ही audio, gyro और engine state को एक साथ साफ़ करता है।
+// ── गृह बटन (स्तम्भन overlay) — एक क्लिक में मुख्य पृष्ठ पर लौटना ──
 // यह मोक्ष या पुनर्जन्म नहीं है: प्रारब्ध नहीं बढ़ता, कर्म-फल सहेजा नहीं जाता।
-// native confirm() iframe (itch.io) में ब्लॉक हो सकता है, इसलिए दो-चरण पुष्टि।
-(() => {
-    const homeBtn = document.getElementById('home-btn');
-    if (!homeBtn) return;
+document.getElementById('home-btn')?.addEventListener('click', goHome);
 
-    const HOME_CONFIRM_WINDOW_MS = 3000;                     // दोबारा दबाने की अवधि
-    let homeConfirmTimer = null;
-
-    homeBtn.addEventListener('click', () => {
-        // दूसरा दबाव (अवधि के भीतर) → मुख्य पृष्ठ पर लौटें
-        if (homeConfirmTimer) {
-            clearTimeout(homeConfirmTimer);
-            homeConfirmTimer = null;
-            homeBtn.textContent = t('viraama.home');
-            goHome();            
-            return;
-        }
-        // पहला दबाव → पुष्टि माँगें, अवधि बीतने पर लेख पहले जैसा
-        homeBtn.textContent = t('viraama.homeConfirm');
-        homeConfirmTimer = setTimeout(() => {
-             homeBtn.textContent = t('viraama.home');   // वर्तमान भाषा में
-            homeConfirmTimer = null;
-        }, HOME_CONFIRM_WINDOW_MS);
-    });
-})();
 document.getElementById('quit-btn')?.addEventListener('click', () => {
     UI.viraamaOverlay.style.display = 'none';
     engine.actionPralaya();
