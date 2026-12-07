@@ -206,6 +206,10 @@ export const KarmaMixin = {
      * Maya spawn logic — spawnTimer overflow पर एक entity spawn।
      */
     _spawnMaya() {
+        // 🪔 गुरु-दीक्षा gate — पिछली माया का card देखे बिना नई माया नहीं।
+        // _tutorialSpawnGate main.js से inject होता है (null हो तो gate निष्क्रिय)।
+        if (this._tutorialSpawnGate && !this._tutorialSpawnGate(this.mayaPool)) return;
+
         const rand = Math.random();
         let type = "ashuvha"; let xPos;
 

@@ -96,6 +96,9 @@ const tutorial = new TutorialManager(
     HEIGHT
 );
 
+// 🪔 एक-एक करके दीक्षा — spawn से पहले tutorial की अनुमति ली जाए
+engine._tutorialSpawnGate = (pool) => tutorial.canSpawnMaya(pool);
+
 // ====================== RENDERER INIT ======================
 Renderer.init(ctx, WIDTH, HEIGHT);
 
