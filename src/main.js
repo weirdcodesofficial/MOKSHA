@@ -836,7 +836,7 @@ function applyStartScreenLanguage() {
     }
 }
 
-initLang();
+await initLang();   // सहेजी भाषा की locale लोड होने तक यहीं रुकें (top-level await)
 
 // ── Tooltips (title / aria-label) की भाषा ──
 applyTitles();                        // page load पर सही भाषा में सेट करो
@@ -844,10 +844,14 @@ onLangChange(() => applyTitles());    // हर भाषा-बदलाव प
 
 if(languageToggle) languageToggle.checked = (getLang() === 'hi'); // ON = हिंदी (दाईं ओर)
 applyStartScreenLanguage();
+document.documentElement.classList.remove('i18n-pending');  // सही भाषा तैयार: start-screen दिखाएँ
 
-languageToggle?.addEventListener('change', () => {
-    setLang(languageToggle.checked ? 'hi' : 'en');
-    if (languageToggle) languageToggle.checked = (getLang() === 'hi');
+languageToggle?.addEventListener('change', async () => {
+    languageToggle.disabled = true;   // locale लोड होते समय दोहरा toggle रोकें
+    await setLang(languageToggle.checked ? 'hi' : 'en');
+    // लोड विफल हुआ हो तो checkbox वर्तमान (असली) भाषा पर लौट आता है
+    languageToggle.checked = (getLang() === 'hi');
+    languageToggle.disabled = false;
     applyStartScreenLanguage();
 });
 
