@@ -17,7 +17,7 @@ export default {
         'viraama.homeConfirm': '⚠️ पक्का? कर्म-फल खो जाएगा',
         'shaashtra.title':   '॥ शास्त्र ॥',
         'shaashtra.subtitle':'रथ का ज्ञान',
-        'tutorial.dismiss':'जारी रखने के लिए ENTER दबाएं / TAP करें',
+        'tutorial.dismiss':'आगे बढ़ें · ENTER / स्पर्श',
         'tutorial.skip':     '✕ छोड़ें',
         'tutorial.resolved': '✓  आगे बढ़ रहे हैं…',        
         'loading.text':    'रथ तैयार हो रहा है...',
