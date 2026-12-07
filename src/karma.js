@@ -228,6 +228,13 @@ export const KarmaMixin = {
         else if (rand > shuvhaThreshold) { type = "shuvha";      xPos = this._spawnXPos(0.15); }
         else                             { type = "ashuvha";     xPos = this._spawnXPos(0.15); }
 
+        // 🪔 tutorial चालू हो तो random प्रकार की जगह अगला अनदेखा प्रकार
+        const _tutType = this._tutorialPickType?.() ?? null;
+        if (_tutType) {
+            type = _tutType;
+            xPos = this._spawnXPos(type === "naama" ? 1.0 : 0.15);
+        }
+
         for (let i = 0; i < this.mayaPool.length; i++) {
             if (!this.mayaPool[i].active) {
                 const sizeInfo = MAYA_SIZE_TABLE[type] || MAYA_SIZE_TABLE.default;

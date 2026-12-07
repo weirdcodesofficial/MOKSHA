@@ -385,6 +385,20 @@ export class TutorialManager {
     }
 
     /**
+     * क्रमिक tutorial चालू हो तो अगला अनदेखा माया-प्रकार लौटाता है
+     * (पुण्य → पाप → नाम → शंख → ज्योति → चक्रवात → कृपा)। नहीं तो null।
+     * @returns {string|null}
+     */
+    nextUnseenType() {
+        if (this._done) return null;
+        const order = ['shuvha', 'ashuvha', 'naama', 'shankha', 'jyoti', 'chakravaata', 'kripa'];
+        for (const type of order) {
+            if (!this._isCardSeenForType(type)) return type;
+        }
+        return null;
+    }
+
+    /**
      * ENTER / click पर call करो।
      * Card dismiss होती है → force spawn (if needed) → action phase।
      * Step 4 में dismiss = skip()।

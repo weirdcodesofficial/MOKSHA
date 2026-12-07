@@ -99,6 +99,8 @@ const tutorial = new TutorialManager(
 // 🪔 एक-एक करके दीक्षा — spawn से पहले tutorial की अनुमति ली जाए
 engine._tutorialSpawnGate = (pool) => tutorial.canSpawnMaya(pool);
 
+engine._tutorialPickType = () => tutorial.nextUnseenType();
+
 // ====================== RENDERER INIT ======================
 Renderer.init(ctx, WIDTH, HEIGHT);
 
@@ -677,6 +679,10 @@ function gameLoop(ts) {
                 '| cardVisible:', tutorial._cardVisible,
                 '| ls:', localStorage.getItem('moksha_punya_seen'));
         }
+
+        // खिंचाव या सीधी टक्कर — जो भी हुआ, उसी माया का card
+        const _cardType = engine.pulledMayaType ?? engine.touchedMayaType;
+                
         // 🥀 पहली बार पाप-माया खिंची → संदर्भ-दीक्षा (एक बार, स्थायी)
         if (engine.pulledMayaType === 'ashuvha' && tutorial.triggerPaapaCard()) {
             touch.syncWithTutorial(true);   // card खुलते ही touch controls छिपें
