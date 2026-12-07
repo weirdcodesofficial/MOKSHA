@@ -340,6 +340,64 @@ export class TutorialManager {
         return true;
     }
 
+    // ── Spawn gate (एक-एक करके दीक्षा) ───────────────────────
+
+    /**
+     * माया-प्रकार की संदर्भ-दीक्षा अब तक देखी जा चुकी है?
+     * जिस प्रकार का कोई card नहीं, उसे "देखा हुआ" मानें (gate न रोके)।
+     * @param {string} type — माया का प्रकार
+     * @returns {boolean}
+     */
+    _isCardSeenForType(type) {
+        switch (type) {
+            case 'ashuvha':     return this._paapaSeen;
+            case 'shuvha':      return this._punyaSeen;
+            case 'naama':       return this._naamaSeen;
+            case 'kripa':       return this._kripaSeen;
+            case 'jyoti':       return this._jyotiSeen;
+            case 'shankha':     return this._shankhaSeen;
+            case 'chakravaata': return this._chakravaataSeen;
+            default:            return true;
+        }
+    }
+
+    /**
+     * नई माया spawn करने की अनुमति है?
+     *  • क्रमिक tutorial चालू (!_done): स्क्रीन पर कोई भी माया सक्रिय हो तो false
+     *    — एक समय में केवल एक माया, किसी भी प्रकार की।
+     *  • tutorial पूरा: केवल तब false जब ऐसी माया सक्रिय हो जिसका
+     *    संदर्भ-card अभी नहीं देखा गया (अगली दीक्षा पिछली के बाद)।
+     *  • कोई card खुला हो तो हर हाल में false।
+     * @param {Array<{active:boolean,type:string}>} mayaPool — engine.mayaPool
+     * @returns {boolean}
+     */
+    canSpawnMaya(mayaPool) {
+        if (this.hasActiveCard()) return false;
+        // क्रमिक tutorial चालू (!_done): कोई भी माया सक्रिय हो तो नई नहीं।
+        // tutorial पूरा: केवल अनदेखे-card वाली माया सक्रिय हो तो नई नहीं।
+        const strict = !this._done;
+        for (let i = 0; i < mayaPool.length; i++) {
+            const m = mayaPool[i];
+            if (!m.active) continue;
+            if (strict || !this._isCardSeenForType(m.type)) return false;
+        }
+        return true;
+    }
+
+    /**
+     * क्रमिक tutorial चालू हो तो अगला अनदेखा माया-प्रकार लौटाता है
+     * (पुण्य → पाप → नाम → शंख → ज्योति → चक्रवात → कृपा)। नहीं तो null।
+     * @returns {string|null}
+     */
+    nextUnseenType() {
+        if (this._done) return null;
+        const order = ['shuvha', 'ashuvha', 'naama', 'shankha', 'jyoti', 'chakravaata', 'kripa'];
+        for (const type of order) {
+            if (!this._isCardSeenForType(type)) return type;
+        }
+        return null;
+    }
+
     /**
      * ENTER / click पर call करो।
      * Card dismiss होती है → force spawn (if needed) → action phase।

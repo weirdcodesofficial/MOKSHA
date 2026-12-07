@@ -563,6 +563,7 @@ export class KarmaEngine {
         let isAlreadyPulled = false;
         this.pulledHorseIndex = -1;
         this.pulledMayaType   = null;
+        this.touchedMayaType  = null;   // इस frame में सीधे टकराई माया (card का backup trigger)
         for (let i = 0; i < this.mayaPool.length; i++) this.mayaPool[i].isPulling = false;
 
         const horseCount   = 6;
@@ -863,6 +864,7 @@ export class KarmaEngine {
                     m.active = false; continue;
                 }
                 this.shakeTimer = 8;
+                this.touchedMayaType = m.type;           // tutorial-card backup trigger
                 this._handlePlayerMayaCollision(m, cx);  // karma.js
             }
         }
