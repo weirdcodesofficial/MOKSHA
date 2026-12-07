@@ -811,7 +811,15 @@ function applyStartScreenLanguage() {
     }
 }
 
-await initLang();   // सहेजी भाषा की locale लोड होने तक यहीं रुकें (top-level await)
+/**
+ * सहेजी भाषा का locale लोड होने के बाद ही खेल शुरू करो।
+ * (iife बिल्ड में top-level await नहीं चलता, इसलिए async फ़ंक्शन में लपेटा गया)
+ */
+async function bootstrapMoksha() {
+    await initLang();
+    // ← लाइन 815 से फ़ाइल के अंत तक का जो कोड locale पर निर्भर है, वह यहाँ आएगा
+}
+bootstrapMoksha();
 
 // ── Tooltips (title / aria-label) की भाषा ──
 applyTitles();                        // page load पर सही भाषा में सेट करो
