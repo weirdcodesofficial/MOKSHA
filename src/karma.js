@@ -34,6 +34,9 @@
 import { SAMAYA_PRAARAMBHIKA, MAYA_SIZE_TABLE, RESOURCE_PICKUP_TABLE, PRARABDHA_BHOG_FRAMES, MAX_PRARABDHA } from './engine.js';
 import { t } from './i18n.js';
 
+/** समर्पण केवल तब मान्य जब samaya इस मान से कम हो (अंतिम चरण) */
+const SAMARPANA_ANTIMA_SAMAYA = 100;
+
 export const KarmaMixin = {
 
     // ====================== ORBIT SYNC ======================
@@ -496,15 +499,33 @@ export const KarmaMixin = {
     },
 
     /**
+     * बंधन-मुक्ति: कोई शुभ/अशुभ कर्म, प्रारब्ध या लंबित पुण्य शेष नहीं।
+     * _checkMokhsha() की शर्त (§1.2) का वही भाग, यहाँ एक जगह पर।
+     */
+    _isBandhanaMukta() {
+        return this.shuvhaKarma  === 0 &&
+               this.ashuvhaKarma === 0 &&
+               this.praarabdha   === 0 &&
+               !this._pendingGoodKarma;
+    },
+
+    /**
      * W / ↑ / RB — अंतिम-चरण में नाम-समर्पण
      */
     actionNaamaSamarpan() {
         if (this.gameOver || this.isPaused) return;
-        if (this.samaya >= 100) {
+        // १. समय: अंतिम चरण में ही समर्पण का काल है
+        if (this.samaya >= SAMARPANA_ANTIMA_SAMAYA) {
             this._alertKey('errSamarpanaPhase', '❌', 'warning');
             this._cb.playSound?.('ashuvha'); return;
         }
-        if (this.sanchitaNaama === 0) {
+        // २. अधिकार: बंधन-मुक्त (शुभ/अशुभ कर्म, प्रारब्ध और लंबित पुण्य शेष नहीं)
+        if (!this._isBandhanaMukta()) {
+            this._alertKey('errSamarpanaBandhana', '❌', 'warning');
+            this._cb.playSound?.('ashuvha'); return;
+        }
+        // ३. साधन: कम से कम एक नाम-संचित चाहिए
+        if (this.sanchitaNaama < 1) {
             this._alertKey('errSamarpanaNoNaam', '❌', 'warning');
             this._cb.playSound?.('ashuvha'); return;
         }
