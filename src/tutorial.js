@@ -191,6 +191,9 @@ const CTX_FOCUS_GRACE_MS = 400;
 /** कार्ड बंद होने के बाद अगली वस्तु spawn होने से पहले का ठहराव (ms); 0 = बंद */
 const SPAWN_AFTER_CARD_MS = 1500;
 
+/** क्रमिक tutorial में: स्क्रीन खाली होने के बाद अगली माया आने से पहले का न्यूनतम अंतर (ms); 0 = बंद */
+const TUTORIAL_SPAWN_GAP_MS = 2500;
+
 // संदर्भ-card के बाद: जब तक यह true लौटाए, क्रिया लंबित है → हाइलाइट रहे।
 // s = main.js का focus-snapshot: { mayaPool, isNaamaJaapa, glowRings, punyaPending }
 const _pulling = (s, type) => s.mayaPool.some(m => m.active && m.type === type && m.isPulling);
@@ -266,6 +269,9 @@ export class TutorialManager {
 
         /** इस समय (performance.now) तक कोई नई वस्तु spawn नहीं होगी */
         this._spawnBlockedUntil = 0;
+
+        /** स्क्रीन कब खाली हुई (performance.now); 0 = अभी माया मौजूद है */
+        this._emptySince = 0;
     }
 
     // ── Public API ───────────────────────────────────────────
@@ -289,6 +295,7 @@ export class TutorialManager {
         this._afterFocus  = null;   // पुरानी हाइलाइट न बचे
         this._waitingForCtxIntro = false;
         this._spawnBlockedUntil = 0;
+        this._emptySince = 0;
 
         if (localStorage.getItem(TUTORIAL_STORAGE_KEY) === '1') {
             this._done = true;
@@ -438,6 +445,9 @@ export class TutorialManager {
     canSpawnMaya(mayaPool) {
         if (this.hasActiveCard()) return false;
         if (performance.now() < this._spawnBlockedUntil) return false;   // कार्ड बंद होने के बाद का ठहराव
+        // क्रमिक tutorial: स्क्रीन खाली होने के बाद अगली माया आने में कुछ देर — पकड़ना आसान रहे
+        if (!this._done && this._emptySince !== 0
+            && performance.now() - this._emptySince < TUTORIAL_SPAWN_GAP_MS) return false;
         // क्रमिक tutorial में 'maya' कार्ड बंद होने से पहले कोई माया spawn नहीं।
         // (उसके बाद की पहली naama forceSpawn से आती है, जो इस गेट से गुज़रती ही नहीं)
         if (!this._done && this._step < TUTORIAL_STEPS.findIndex(s => s.id === 'maya')) return false;
@@ -560,6 +570,10 @@ export class TutorialManager {
      */
     checkCompletion(state) {
         if (this._done || this._cardVisible) return;
+
+        // स्क्रीन खाली होने का क्षण दर्ज करें (spawn-अंतर के लिए)
+        if (state.mayaActive) this._emptySince = 0;
+        else if (this._emptySince === 0) this._emptySince = performance.now();
         // ── antima-charana-wait: antimaCharana शुरू हो तो tunnel card दिखाएँ ──
         if (this._waitingForAntimaCharana) {
             if (state.antimaCharanaStarted) {
