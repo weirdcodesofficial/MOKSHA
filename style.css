@@ -260,6 +260,32 @@ button.hud-icon-btn:hover {
 #jyoti        { color: #ffe932; }          /* 🪔 ज्योति — सुवर्ण-पीत  */
 #chetana      { color: #2dd4bf; }          /* 👁️ चेतना — वैदूर्य-हरा  */
 #drishti      { color: #facc15; }          /* ☀️ दृष्टि — तेज-पीत     */
+
+/* ── Tutorial focus — HUD stat-line की आभा (currentColor = उसी stat का रंग) ──
+   केवल transform+opacity animate होते हैं; pointer-events बंद */
+.stat-line.tut-focus-hud {
+    position: relative;
+}
+
+.stat-line.tut-focus-hud::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 2px solid currentColor;
+    border-radius: 7px;
+    pointer-events: none;
+    animation: tutHudPulse 1.1s ease-in-out infinite;
+}
+
+@keyframes tutHudPulse {
+    0%   { transform: scale(0.96); opacity: 0.95; }
+    100% { transform: scale(1.12); opacity: 0;    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stat-line.tut-focus-hud::after { animation: none; opacity: 0.9; }
+}
+
 #poornaSamarpana { color: #e879f9; }        /* 🙌 पूर्ण  — दिव्य-नील   */
 
 /* ====================== PAUSE (VIRAAMA) OVERLAY ====================== */
@@ -867,6 +893,32 @@ button.hud-icon-btn:hover {
 
 #gyro-btn.gyro-active.touch-active {
     transform: scale(0.91);
+}
+
+/* ── Tutorial focus — लक्ष्य बटन की बाहरी आभा ──
+   केवल transform+opacity animate होते हैं (GPU), pointer-events बंद — असली स्पर्श नहीं रुकता */
+.touch-btn.tut-focus {
+    position: relative;
+    border-color: rgba(255, 215, 0, 0.95);
+}
+
+.touch-btn.tut-focus::after {
+    content: '';
+    position: absolute;
+    inset: -7px;                 /* उंगली से ढके बटन के बाहर दिखे */
+    border-radius: 50%;
+    border: 2px solid rgba(255, 215, 0, 0.85);
+    pointer-events: none;
+    animation: tutFocusPulse 1.1s ease-in-out infinite;
+}
+
+@keyframes tutFocusPulse {
+    0%   { transform: scale(0.92); opacity: 0.95; }
+    100% { transform: scale(1.22); opacity: 0;    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .touch-btn.tut-focus::after { animation: none; opacity: 0.9; }
 }
 
 /* ── CSS fallback (JS load से पहले touch CSS media query) ── */

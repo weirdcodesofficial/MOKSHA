@@ -36,6 +36,8 @@ export class TouchControls {
         this._keys   = keys;
         this._el     = document.getElementById('touch-controls');
         this._active = false;
+        /** पिछला focus-हस्ताक्षर — हर frame DOM न छेड़ने के लिए */
+        this._focusSig = '';
         /** visibility blockers — जब तक कोई भी active है, controls hidden रहेंगे */
         this._blockers = new Set(['start']); // start-screen शुरू में blocking        
 
@@ -144,6 +146,25 @@ export class TouchControls {
     syncWithTutorial(cardVisible) {
         if (!this._active) return;
         cardVisible ? this.block('tutorial') : this.unblock('tutorial');
+    }
+
+    /**
+     * Tutorial के लक्ष्य बटन हाइलाइट करें (.tut-focus क्लास)।
+     * हर frame बुलाना सुरक्षित है — focus न बदले तो DOM नहीं छुआ जाता।
+     * @param {string[]} keys — हाइलाइट होने वाली data-key सूची
+     * @param {boolean}  gyro — true: #gyro-btn भी हाइलाइट
+     */
+    setFocus(keys = [], gyro = false) {
+        if (!this._active || !this._el) return;
+        const sig = keys.join(',') + (gyro ? '|g' : '');
+        if (sig === this._focusSig) return;
+        this._focusSig = sig;
+
+        this._el.querySelectorAll('.touch-btn').forEach(btn => {
+            const hit = (btn.dataset.key && keys.includes(btn.dataset.key))
+                     || (gyro && btn.id === 'gyro-btn');
+            btn.classList.toggle('tut-focus', !!hit);
+        });
     }
 
     /** Internal: blocker set के आधार पर display apply करें */
