@@ -614,6 +614,28 @@ document.getElementById('gyro-btn')?.addEventListener('click', async () => {
 // engine.getState() से सभी visual state पढ़ता है।
 // Renderer utility functions + direct ctx draws — सब यहाँ।
 
+// ── Tutorial HUD focus — DOM stat-line (#naama, #punya …) पर .tut-focus-hud ──
+const HUD_FOCUS_IDS = ['naama', 'punya', 'paap', 'praarabdha', 'samarpita',
+                       'kripa', 'shankha', 'jyoti', 'chetana', 'drishti'];
+let _hudFocusSig = '';
+
+/** tutorial.getFocus() को दिया जाने वाला snapshot — हर frame वही object, नई allocation नहीं */
+const _focusState = { mayaPool: null, isNaamaJaapa: false, glowRings: null, punyaPending: false };
+
+/**
+ * HUD के लक्ष्य stat-line हाइलाइट करें। हर frame बुलाना सुरक्षित है —
+ * सूची न बदले तो DOM नहीं छुआ जाता।
+ * @param {string[]} ids — UI object के नाम
+ */
+function _applyHudFocus(ids = []) {
+    const sig = ids.join(',');
+    if (sig === _hudFocusSig) return;
+    _hudFocusSig = sig;
+    for (const id of HUD_FOCUS_IDS) {
+        UI[id]?.classList.toggle('tut-focus-hud', ids.includes(id));
+    }
+}
+
 function draw() {
     const st = engine.getState();
 
@@ -634,6 +656,31 @@ function draw() {
         punyaTimer:            engine._punyaTimer,
         pendingGoodKarmaCount: engine._pendingGoodKarmaCount,
     });
+
+    // ── Tutorial focus — लक्ष्य वस्तुओं की हाइलाइट (scene के ऊपर, card के नीचे) ──
+    // start-screen / game-over / जीत में नहीं। card खुला हो तो getFocus() खुद null देता है।
+    // ⚠️ गेम शुरू होने से पहले getFocus() 'move' लौटाएगा — इसीलिए isGameStarted की जाँच ज़रूरी है।
+    _focusState.mayaPool     = st.mayaPool;
+    _focusState.isNaamaJaapa = st.isNaamaJaapa;
+    _focusState.glowRings    = st.glowRings;
+    _focusState.punyaPending = !!engine._pendingGoodKarma;   // 3-सेकंड पुण्य-काउंटर चालू?
+    const focus = (isGameStarted && !engine.gameOver && !engine.won)
+        ? tutorial.getFocus(_focusState)
+        : null;
+    touch.setFocus(focus?.touch ?? [], !!focus?.gyro);   // DOM touch बटन
+    _applyHudFocus(focus?.hud ?? []);                     // DOM HUD stat-line
+    // 🔍 अस्थायी जाँच — काम होने पर हटाएँ
+    if (focus !== window._dbgFocus) { window._dbgFocus = focus; console.log('[focus]', focus); }
+    if (focus) {
+        // canvas वस्तुएँ — drawTutorialFocus को केवल ज़रूरी फ़ील्ड चाहिए
+        Renderer.drawTutorialFocus({
+            mayaPool:     st.mayaPool,
+            player:       st.player,
+            smoothSize:   st.smoothSize,
+            ashuvhaKarma: st.ashuvhaKarma,
+            TUNNEL_X, TUNNEL_WIDTH, frameNow,
+        }, focus);
+    }
 
     // ── Tutorial card overlay — game scene के ऊपर ──
     if (tutorial.hasActiveCard()) {

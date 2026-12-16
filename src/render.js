@@ -473,7 +473,10 @@ function drawProximateAlerts(alertQueue, player, smoothSize, WIDTH) {
 
         // ── colored border ──
         ctx.strokeStyle = color;
-        ctx.lineWidth   = 1;
+        // warning की सीमा हल्की स्पंदित (1.4–2.6px); guidance स्थिर
+        ctx.lineWidth   = a.category === 'warning'
+            ? 1.4 + (lutSin(performance.now() / 160) + 1) * 0.6
+            : 1;
         ctx.shadowBlur  = sb(5);
         ctx.shadowColor = color;
         ctx.beginPath();
@@ -501,6 +504,48 @@ function drawProximateAlerts(alertQueue, player, smoothSize, WIDTH) {
         ctx.fillText(title, textStartX, pillY, PILL_W - (icon ? 30 : 12));
         ctx.restore();
     }
+}
+
+// ====================== 🔆 Tutorial Focus — हाइलाइट वलय ======================
+
+/** हाइलाइट-वलय के रंग (r,g,b) — कर्म के अनुरूप: पुण्य स्वर्णिम, पाप रक्तिम-बैंगनी */
+const FOCUS_RGB = {
+    player:      '255,166,0',
+    shuvha:      '255,200,60',
+    ashuvha:     '190,50,110',
+    naama:       '255,240,210',
+    jyoti:       '255,240,210',
+    kripa:       '255,230,160',
+    shankha:     '230,245,255',
+    chakravaata: '170,140,255',
+};
+
+/**
+ * एक हाइलाइट-वलय — भीतर ठोस स्पंदित वलय, बाहर घूमता dashed वलय।
+ * shadowBlur नहीं — केवल alpha stroke (मोबाइल GPU सुरक्षित)।
+ * @param {number} x      — केंद्र X
+ * @param {number} y      — केंद्र Y
+ * @param {number} r      — आधार त्रिज्या
+ * @param {string} rgb    — "r,g,b"
+ * @param {number} pulse  — 0..1 स्पंदन
+ * @param {number} now    — frameNow (dash-घूर्णन हेतु)
+ */
+function drawFocusRing(x, y, r, rgb, pulse, now) {
+    ctx.beginPath();
+    ctx.arc(x, y, r + pulse * 4, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(${rgb},${0.55 + pulse * 0.35})`;
+    ctx.lineWidth   = 2;
+    ctx.stroke();
+
+    ctx.save();
+    ctx.setLineDash([6, 8]);
+    ctx.lineDashOffset = -now / 40;
+    ctx.beginPath();
+    ctx.arc(x, y, r + 10 + pulse * 4, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(${rgb},${0.30 + pulse * 0.25})`;
+    ctx.lineWidth   = 1.5;
+    ctx.stroke();
+    ctx.restore();
 }
 
 // ====================== 🎬 मुख्य रेंडरर मॉड्यूल (Main Renderer Module) ======================
@@ -1438,6 +1483,46 @@ export const Renderer = {
         drawAlerts(alertQueue ?? [], WIDTH);
         // ── Proximate Alerts — warning/guidance player के ऊपर ──
         drawProximateAlerts(alertQueue ?? [], player, smoothSize, WIDTH);    },
+
+    /**
+     * Tutorial focus overlay — drawScene के तुरंत बाद बुलाएँ।
+     * मूल देह/पंखुड़ी नहीं बदलती; ऊपर से केवल वलय बनते हैं।
+     *
+     * @param {Object} state — drawScene को दिया गया वही state
+     * @param {Object|null} focus — tutorial.getFocus()
+     */
+    drawTutorialFocus(state, focus) {
+        if (!focus || (!focus.player && !focus.world)) return;
+        const { mayaPool, player, smoothSize, frameNow, TUNNEL_X, TUNNEL_WIDTH, ashuvhaKarma } = state;
+        const pulse = (lutSin(frameNow / 220) + 1) / 2;
+
+        ctx.save();
+
+        // ── खिलाड़ी की देह ──
+        if (focus.player) {
+            drawFocusRing(
+                player.x + smoothSize / 2, player.y + smoothSize / 2,
+                smoothSize / 2 + 8, FOCUS_RGB.player, pulse, frameNow
+            );
+        }
+
+        // ── माया-वस्तुएँ (ring/पंखुड़ी आदि) ──
+        if (focus.world) {
+            for (const m of mayaPool) {
+                if (!m.active || !focus.world.includes(m.type)) continue;
+                // छिपे पाप-माया (ashuvhaKarma >= 3) को हाइलाइट करके प्रकट न करें
+                if (m.type === 'ashuvha' && ashuvhaKarma >= 3) continue;
+                const inTunnel = (m.x >= TUNNEL_X && (m.x + m.width) <= (TUNNEL_X + TUNNEL_WIDTH));
+                const sc = inTunnel ? 0.5 : 1;
+                drawFocusRing(
+                    m.x + m.width / 2, m.y + m.height / 2,
+                    Math.max(m.width, m.height) * sc / 2 + 8,
+                    FOCUS_RGB[m.type] ?? FOCUS_RGB.player, pulse, frameNow
+                );
+            }
+        }
+        ctx.restore();
+    },
 
     // ====================== 📜 गुरु-दीक्षा Tutorial Card ======================
 

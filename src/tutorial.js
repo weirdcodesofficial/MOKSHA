@@ -159,6 +159,48 @@ const TUTORIAL_STEPS = [
     },
 ];
 
+// ── Focus नक्शा — action phase में कौन-सी वस्तु हाइलाइट हो ──────────────
+// touch : touch बटन की data-key (नाम-जप का बटन data-key="space" है, ' ' नहीं)
+// gyro  : true → #gyro-btn भी हाइलाइट
+// player: true → खिलाड़ी की देह पर वलय
+// world : mayaPool के type — इन माया-वस्तुओं पर वलय
+// hud   : HUD stat-line के id (main.js की ui object के नाम: naama, punya, paap …)
+const STEP_FOCUS = {
+    move:  { touch: ['arrowleft', 'arrowright'], gyro: true, player: true },
+    maya:  { world: ['naama'], hud: ['naama'] },
+    jaapa: { touch: ['space'], player: true, hud: ['naama'] },   // नाम-जप = Space
+};
+
+// संदर्भ-card (_ctxCard id) → dismiss के बाद की afterglow
+const CTX_FOCUS = {
+    paapa:       { world: ['ashuvha'], player: true, hud: ['paap'] },
+    punya:       { world: ['shuvha'], touch: ['s', 'arrowdown'], hud: ['punya'] },   // वैराग्य = S / ↓ / गेमपैड X
+    naama:       { world: ['naama'], touch: ['space'], hud: ['naama'] },
+    kripa:       { world: ['kripa'], hud: ['kripa'] },
+    jyoti:       { world: ['jyoti'], touch: ['b'], hud: ['jyoti'] },
+    shankha:     { world: ['shankha'], touch: ['y'], hud: ['shankha'] },
+    chakravaata: { world: ['chakravaata'], player: true, hud: ['paap'] },   // टकराव → अशुभ कर्म +1
+};
+
+/** सुरक्षा-सीमा (ms): क्रिया कभी न हो (जैसे वैकल्पिक शंख) तो भी हाइलाइट इतने बाद बंद */
+const CTX_AFTERGLOW_MS = 30000;
+
+/** "लंबित" संकेत इतनी देर लगातार false रहे, तभी क्रिया पूर्ण मानें (एक-frame के झटके से बचाव) */
+const CTX_FOCUS_GRACE_MS = 400;
+
+// संदर्भ-card के बाद: जब तक यह true लौटाए, क्रिया लंबित है → हाइलाइट रहे।
+// s = main.js का focus-snapshot: { mayaPool, isNaamaJaapa, glowRings, punyaPending }
+const _pulling = (s, type) => s.mayaPool.some(m => m.active && m.type === type && m.isPulling);
+const CTX_PENDING = {
+    paapa:       s => _pulling(s, 'ashuvha'),                       // खिंचाव चलने तक
+    punya:       s => s.punyaPending || _pulling(s, 'shuvha'),      // 3-सेकंड काउंटर / खिंचाव
+    naama:       s => !s.isNaamaJaapa && _pulling(s, 'naama'),      // जाप होने तक
+    kripa:       s => s.mayaPool.some(m => m.active && m.type === 'kripa'),
+    jyoti:       s => !s.glowRings?.jyoti?.active,                  // ज्योति (B) सक्रिय होने तक
+    shankha:     s => !s.glowRings?.shankha?.active,                // शंख (Y) सक्रिय होने तक
+    chakravaata: s => s.mayaPool.some(m => m.active && m.type === 'chakravaata'),
+};
+
 // ── TutorialManager ──────────────────────────────────────────
 
 export class TutorialManager {
@@ -212,6 +254,9 @@ export class TutorialManager {
         this._jyotiSeen = _readSeen(JYOTI_STORAGE_KEY);
         this._shankhaSeen = _readSeen(SHANKHA_STORAGE_KEY);
         this._chakravaataSeen = _readSeen(CHAKRAVAATA_STORAGE_KEY);
+
+        /** संदर्भ-card बंद होने के बाद की afterglow — null | { id, until } */
+        this._afterFocus = null;
     }
 
     // ── Public API ───────────────────────────────────────────
@@ -232,6 +277,7 @@ export class TutorialManager {
         this._chakravaataSeen = _readSeen(CHAKRAVAATA_STORAGE_KEY);
         // engine.reset() के बाद कोई अधूरा event card न बचे
         this._eventCardId = null;
+        this._afterFocus  = null;   // पुरानी हाइलाइट न बचे
 
         if (localStorage.getItem(TUTORIAL_STORAGE_KEY) === '1') {
             this._done = true;
@@ -404,7 +450,13 @@ export class TutorialManager {
      * Step 4 में dismiss = skip()।
      */
     dismiss() {
-        if (this._ctxCard) { this._ctxCard = null; return; }
+        if (this._ctxCard) {
+            // कार्ड बंद → संबंधित वस्तु कुछ देर चमके
+            // lostAt: "लंबित" संकेत कब से false है (0 = अभी true)
+            this._afterFocus = { id: this._ctxCard, until: performance.now() + CTX_AFTERGLOW_MS, lostAt: 0 };
+            this._ctxCard = null;
+            return;
+        }
         // event card खुली हो तो पहले वही बंद हो (क्रमिक tutorial अछूता रहे)
         if (this._eventCardId !== null) {
             this._eventCardId = null;
@@ -546,6 +598,41 @@ export class TutorialManager {
      */
     hasActiveCard() {
         return (!this._done && this._cardVisible) || this._ctxCard !== null;
+    }
+
+    /**
+     * इस क्षण कौन-सी वस्तुएँ हाइलाइट हों (action phase / afterglow)।
+     * कार्ड खुला हो तो null — तब touch बटन वैसे भी छिपे रहते हैं।
+     * @returns {{touch?:string[], gyro?:boolean, player?:boolean, world?:string[]}|null}
+     */
+    getFocus(state) {
+        if (this.hasActiveCard()) return null;
+
+        // संदर्भ-card के बाद — क्रिया होने तक (घटना-आधारित, इसलिए step-focus से पहले)
+        if (this._afterFocus) {
+            const af  = this._afterFocus;
+            const now = performance.now();
+            // state न मिले (या शर्त परिभाषित न हो) तो केवल सुरक्षा-सीमा लागू
+            const pending = (state && CTX_PENDING[af.id]) ? CTX_PENDING[af.id](state) : true;
+
+            if (pending) {
+                af.lostAt = 0;
+            } else if (af.lostAt === 0) {
+                af.lostAt = now;                      // ढील की घड़ी शुरू
+            }
+            const finished = (af.lostAt !== 0 && now - af.lostAt > CTX_FOCUS_GRACE_MS);
+
+            if (!finished && now < af.until) {
+                return CTX_FOCUS[af.id] ?? null;
+            }
+            this._afterFocus = null;   // क्रिया पूर्ण (या सीमा पूरी) → step-focus लौटे
+        }
+        // क्रमिक step का कर्म-चरण
+        if (!this._done) {
+            const f = STEP_FOCUS[TUTORIAL_STEPS[this._step]?.id];
+            if (f) return f;
+        }
+        return null;
     }
 
     /**
