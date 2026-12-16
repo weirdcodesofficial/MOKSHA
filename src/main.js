@@ -91,7 +91,11 @@ engine.init(WIDTH, HEIGHT, TUNNEL_X, TUNNEL_WIDTH, HUD_TOP_Y);
 
 // ====================== TUTORIAL INIT ======================
 const tutorial = new TutorialManager(
-    (...args) => engine._forceSpawnMaya?.(...args),
+    (...args) => {
+        // forced spawn से पहले बाकी सक्रिय माया हटाएँ — एक समय में एक वस्तु
+        for (const m of engine.mayaPool) m.active = false;
+        engine._forceSpawnMaya?.(...args);
+    },
     WIDTH,
     HEIGHT
 );
@@ -689,6 +693,56 @@ function draw() {
     }
 }
 
+// ====================== Tutorial: एक समय में एक वस्तु (सुरक्षा-जाल) ======================
+// tutorial.canSpawnMaya() से बाहर के spawn-रास्तों से भी एक से ज़्यादा माया न दिखे।
+// नियम: update से पहले जो सक्रिय थी वह रहती है; update में नई जुड़ी अतिरिक्त माया हटती है।
+
+/** engine.update से पहले: हर सक्रिय माया पर निशान लगाएँ (नई allocation नहीं) */
+function _markActiveMaya() {
+    for (const m of engine.mayaPool) m._wasActive = m.active;
+}
+
+/** engine.update के बाद: एक से ज़्यादा सक्रिय हों तो अतिरिक्त (नई) माया हटाएँ */
+function _enforceSingleMaya() {
+    let kept = null;
+    // पहले पुरानी (update से पहले भी सक्रिय) माया रखें
+    for (const m of engine.mayaPool) {
+        if (m.active && m._wasActive) { kept = m; break; }
+    }
+    for (const m of engine.mayaPool) {
+        if (!m.active) continue;
+        if (!kept) { kept = m; continue; }                 // कोई पुरानी नहीं थी → पहली नई रखें
+        if (m !== kept) {
+            m.active = false;
+            // 🔍 अस्थायी जाँच — कौन-सा spawn-रास्ता गेट से बाहर है, यह यहीं दिखेगा
+            console.warn('[tutorial] अतिरिक्त माया हटाई:', m.type);
+        }
+    }
+}
+
+// ====================== Tutorial: spawn का क्रम (punya → paapa → naama) ======================
+// इंजन गलत प्रकार की माया spawn करे तो उसी जगह सही प्रकार की माया रख दें।
+
+/** engine.update से पहले: हर सक्रिय माया पर निशान (नई allocation नहीं) */
+function _snapshotActiveForOrder() {
+    for (const m of engine.mayaPool) m._orderWasActive = m.active;
+}
+
+/**
+ * engine.update के बाद: इसी frame में आई नई माया गलत प्रकार की हो तो बदलें।
+ * @param {string} allowed — tutorial.allowedSpawnType()
+ */
+function _enforceSpawnOrder(allowed) {
+    for (const m of engine.mayaPool) {
+        if (!m.active || m._orderWasActive || m.type === allowed) continue;
+        // 🔍 अस्थायी जाँच — काम होने पर हटाएँ। यह बताती है कि इंजन कितनी बार गलत चुनता है
+        console.warn('[tutorial] क्रम-विरुद्ध माया बदली:', m.type, '→', allowed);
+        const x = Math.round(m.x), y = Math.round(m.y);
+        m.active = false;
+        engine._forceSpawnMaya?.(allowed, x, y);
+    }
+}
+
 // ====================== GAME LOOP ======================
 lastTime = performance.now();
 
@@ -714,10 +768,17 @@ function gameLoop(ts) {
             playerInTunnel: engine.playerInTunnel,
             praarabdha:     engine.praarabdha,
             antimaCharanaStarted: engine.samaya < 100 && engine.samaya > 0 && !engine.swaansaSamapta,
+            mayaActive:     !tutorial.isDone() && engine.mayaPool.some(m => m.active),   // ctx-परिचय के अंत की शर्त
         });
         // tutorial card visible होने पर touch controls hide
         touch.syncWithTutorial(tutorial.hasActiveCard());
+        const _single = !tutorial.isDone();     // क्रमिक tutorial: एक समय में एक वस्तु
+        if (_single) _markActiveMaya();
+        const _allowedType = tutorial.allowedSpawnType();   // null = कोई रोक नहीं
+        if (_allowedType) _snapshotActiveForOrder();
         engine.update(dt, keys, frameNow);
+        if (_allowedType) _enforceSpawnOrder(_allowedType);
+        if (_single) _enforceSingleMaya();
         // 🔍 अस्थायी जाँच — काम होने पर हटाएँ
         if (engine.pulledMayaType !== window._dbgPMT) {
             window._dbgPMT = engine.pulledMayaType;
