@@ -38,6 +38,8 @@ export class TouchControls {
         this._active = false;
         /** पिछला focus-हस्ताक्षर — हर frame DOM न छेड़ने के लिए */
         this._focusSig = '';
+        /** कार्ड खुला है → controls दिखें पर निष्क्रिय (preview) */
+        this._cardPreview = false;
         /** visibility blockers — जब तक कोई भी active है, controls hidden रहेंगे */
         this._blockers = new Set(['start']); // start-screen शुरू में blocking        
 
@@ -144,8 +146,13 @@ export class TouchControls {
      * @param {boolean} cardVisible — tutorial.hasActiveCard()
      */
     syncWithTutorial(cardVisible) {
-        if (!this._active) return;
-        cardVisible ? this.block('tutorial') : this.unblock('tutorial');
+        if (!this._active || !this._el) return;
+        if (cardVisible === this._cardPreview) return;   // बदला नहीं → कुछ न करें
+        this._cardPreview = cardVisible;
+
+        // छिपाते नहीं — दिखें पर निष्क्रिय (.tut-preview), ताकि highlight कार्ड के समय भी दिखे
+        this._el.classList.toggle('tut-preview', cardVisible);
+        if (cardVisible) this.clearAll();   // कार्ड के बीच कोई कुंजी अटकी न रहे
     }
 
     /**

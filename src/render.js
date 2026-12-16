@@ -1493,8 +1493,10 @@ export const Renderer = {
      */
     drawTutorialFocus(state, focus) {
         if (!focus || (!focus.player && !focus.world)) return;
-        const { mayaPool, player, smoothSize, frameNow, TUNNEL_X, TUNNEL_WIDTH, ashuvhaKarma } = state;
-        const pulse = (lutSin(frameNow / 220) + 1) / 2;
+        const { mayaPool, player, smoothSize, TUNNEL_X, TUNNEL_WIDTH, ashuvhaKarma } = state;
+        // frameNow नहीं: कार्ड के समय वह रुकी रहती है (update-block बंद) → wall-clock से धड़कन चलती रहे
+        const now   = performance.now();
+        const pulse = (lutSin(now / 220) + 1) / 2;
 
         ctx.save();
 
@@ -1502,7 +1504,7 @@ export const Renderer = {
         if (focus.player) {
             drawFocusRing(
                 player.x + smoothSize / 2, player.y + smoothSize / 2,
-                smoothSize / 2 + 8, FOCUS_RGB.player, pulse, frameNow
+                smoothSize / 2 + 8, FOCUS_RGB.player, pulse, now
             );
         }
 
@@ -1517,7 +1519,7 @@ export const Renderer = {
                 drawFocusRing(
                     m.x + m.width / 2, m.y + m.height / 2,
                     Math.max(m.width, m.height) * sc / 2 + 8,
-                    FOCUS_RGB[m.type] ?? FOCUS_RGB.player, pulse, frameNow
+                    FOCUS_RGB[m.type] ?? FOCUS_RGB.player, pulse, now
                 );
             }
         }

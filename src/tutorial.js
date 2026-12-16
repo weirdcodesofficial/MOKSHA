@@ -606,7 +606,8 @@ export class TutorialManager {
      * @returns {{touch?:string[], gyro?:boolean, player?:boolean, world?:string[]}|null}
      */
     getFocus(state) {
-        if (this.hasActiveCard()) return null;
+        // कार्ड खुला है → उसी कार्ड के लक्ष्य अभी से दिखें (dismiss से पहले ही)
+        if (this.hasActiveCard()) return this._cardFocus();
 
         // संदर्भ-card के बाद — क्रिया होने तक (घटना-आधारित, इसलिए step-focus से पहले)
         if (this._afterFocus) {
@@ -631,6 +632,20 @@ export class TutorialManager {
         if (!this._done) {
             const f = STEP_FOCUS[TUTORIAL_STEPS[this._step]?.id];
             if (f) return f;
+        }
+        return null;
+    }
+
+    /**
+     * अभी खुले कार्ड के लक्ष्य। dismiss के बाद वही focus step-focus / afterglow में
+     * आगे चलता है, इसलिए highlight बीच में टूटती नहीं।
+     * @returns {Object|null}
+     */
+    _cardFocus() {
+        if (this._ctxCard) return CTX_FOCUS[this._ctxCard] ?? null;
+        if (this._eventCardId !== null) return null;        // event card का कोई लक्ष्य नहीं
+        if (!this._done && this._cardVisible) {
+            return STEP_FOCUS[TUTORIAL_STEPS[this._step]?.id] ?? null;
         }
         return null;
     }
