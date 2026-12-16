@@ -895,6 +895,17 @@ button.hud-icon-btn:hover {
     transform: scale(0.91);
 }
 
+/* ── Card खुला हो तो controls दिखें पर निष्क्रिय — लक्ष्य बटन उज्ज्वल, बाकी धूमिल ── */
+#touch-controls.tut-preview .touch-btn {
+    pointer-events: none;
+    opacity: 0.35;
+    transition: opacity 0.2s ease;
+}
+
+#touch-controls.tut-preview .touch-btn.tut-focus {
+    opacity: 1;
+}
+
 /* ── Tutorial focus — लक्ष्य बटन की बाहरी आभा ──
    केवल transform+opacity animate होते हैं (GPU), pointer-events बंद — असली स्पर्श नहीं रुकता */
 .touch-btn.tut-focus {

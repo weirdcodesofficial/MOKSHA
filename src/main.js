@@ -667,6 +667,7 @@ function draw() {
     const focus = (isGameStarted && !engine.gameOver && !engine.won)
         ? tutorial.getFocus(_focusState)
         : null;
+    touch.syncWithTutorial(tutorial.hasActiveCard());     // कार्ड के समय controls preview-मोड में
     touch.setFocus(focus?.touch ?? [], !!focus?.gyro);   // DOM touch बटन
     _applyHudFocus(focus?.hud ?? []);                     // DOM HUD stat-line
     // 🔍 अस्थायी जाँच — काम होने पर हटाएँ
