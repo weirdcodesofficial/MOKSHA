@@ -136,7 +136,7 @@ const TUTORIAL_STEPS = [
     {
         id: 'maya',
         shloka: 'मायाजालमिदं विश्वं मोहयत्यखिलं जगत्।',
-        forceSpawn: { type: 'naama', xRatio: 0.5, yRatio: 0.15 },
+        forceSpawn: null,   // कार्ड बंद होने पर परिचय-चरण शुरू होता है: punya → paapa → naama
         dismissToComplete: false,
     },
     {
@@ -187,6 +187,12 @@ const CTX_AFTERGLOW_MS = 30000;
 
 /** "लंबित" संकेत इतनी देर लगातार false रहे, तभी क्रिया पूर्ण मानें (एक-frame के झटके से बचाव) */
 const CTX_FOCUS_GRACE_MS = 400;
+
+/** कार्ड बंद होने के बाद अगली वस्तु spawn होने से पहले का ठहराव (ms); 0 = बंद */
+const SPAWN_AFTER_CARD_MS = 1500;
+
+/** क्रमिक tutorial में: स्क्रीन खाली होने के बाद अगली माया आने से पहले का न्यूनतम अंतर (ms); 0 = बंद */
+const TUTORIAL_SPAWN_GAP_MS = 2500;
 
 // संदर्भ-card के बाद: जब तक यह true लौटाए, क्रिया लंबित है → हाइलाइट रहे।
 // s = main.js का focus-snapshot: { mayaPool, isNaamaJaapa, glowRings, punyaPending }
@@ -257,6 +263,15 @@ export class TutorialManager {
 
         /** संदर्भ-card बंद होने के बाद की afterglow — null | { id, until } */
         this._afterFocus = null;
+
+        /** move के बाद: punya → paapa की दीक्षा चल रही है, 'maya' card अभी रुका है */
+        this._waitingForCtxIntro = false;
+
+        /** इस समय (performance.now) तक कोई नई वस्तु spawn नहीं होगी */
+        this._spawnBlockedUntil = 0;
+
+        /** स्क्रीन कब खाली हुई (performance.now); 0 = अभी माया मौजूद है */
+        this._emptySince = 0;
     }
 
     // ── Public API ───────────────────────────────────────────
@@ -278,6 +293,9 @@ export class TutorialManager {
         // engine.reset() के बाद कोई अधूरा event card न बचे
         this._eventCardId = null;
         this._afterFocus  = null;   // पुरानी हाइलाइट न बचे
+        this._waitingForCtxIntro = false;
+        this._spawnBlockedUntil = 0;
+        this._emptySince = 0;
 
         if (localStorage.getItem(TUTORIAL_STORAGE_KEY) === '1') {
             this._done = true;
@@ -294,6 +312,8 @@ export class TutorialManager {
      */
     triggerPaapaCard() {
         if (this._paapaSeen || this._ctxCard || this._cardVisible) return false;
+        // परिचय-चरण में क्रम: punya पहले। उससे पहले की paapa पर कार्ड नहीं।
+        if (this._waitingForCtxIntro && !this._punyaSeen) return false;
         this._ctxCard   = 'paapa';
         this._paapaSeen = true;
         _writeSeen(PAAPA_STORAGE_KEY);   // तुरंत लिखें — बीच में tab बंद हो तो भी एक बार
@@ -323,6 +343,11 @@ export class TutorialManager {
      */
     triggerNaamaCard() {
         if (this._naamaSeen || this._ctxCard || this._cardVisible) return false;
+        // क्रमिक tutorial में naama का संदर्भ-card तभी, जब punya → paapa हो चुके
+        // (यानी ctx-परिचय चल रहा हो)। maya चरण की जबरन naama पर यह कार्ड नहीं खुलेगा।
+        if (!this._done && !this._waitingForCtxIntro) return false;
+        // परिचय-चरण में क्रम: punya → paapa → naama। उससे पहले की naama पर कार्ड नहीं।
+        if (this._waitingForCtxIntro && !(this._punyaSeen && this._paapaSeen)) return false;
         this._ctxCard   = 'naama';
         this._naamaSeen = true;
         _writeSeen(NAAMA_STORAGE_KEY);   // तुरंत लिखें — बीच में tab बंद हो तो भी एक बार
@@ -419,6 +444,18 @@ export class TutorialManager {
      */
     canSpawnMaya(mayaPool) {
         if (this.hasActiveCard()) return false;
+        if (performance.now() < this._spawnBlockedUntil) return false;   // कार्ड बंद होने के बाद का ठहराव
+        // क्रमिक tutorial: स्क्रीन खाली होने के बाद अगली माया आने में कुछ देर — पकड़ना आसान रहे
+        if (!this._done && this._emptySince !== 0
+            && performance.now() - this._emptySince < TUTORIAL_SPAWN_GAP_MS) return false;
+        // क्रमिक tutorial में 'maya' कार्ड बंद होने से पहले कोई माया spawn नहीं।
+        // (उसके बाद की पहली naama forceSpawn से आती है, जो इस गेट से गुज़रती ही नहीं)
+        if (!this._done && this._step < TUTORIAL_STEPS.findIndex(s => s.id === 'maya')) return false;
+
+        // punya + paapa की दीक्षा पूरी, पर jaapa-card अभी खुला नहीं: कोई नई वस्तु नहीं
+        if (!this._done && this._waitingForCtxIntro
+            && this._punyaSeen && this._paapaSeen && this._naamaSeen) return false;
+
         // क्रमिक tutorial चालू (!_done): कोई भी माया सक्रिय हो तो नई नहीं।
         // tutorial पूरा: केवल अनदेखे-card वाली माया सक्रिय हो तो नई नहीं।
         const strict = !this._done;
@@ -454,6 +491,7 @@ export class TutorialManager {
             // कार्ड बंद → संबंधित वस्तु कुछ देर चमके
             // lostAt: "लंबित" संकेत कब से false है (0 = अभी true)
             this._afterFocus = { id: this._ctxCard, until: performance.now() + CTX_AFTERGLOW_MS, lostAt: 0 };
+            this._spawnBlockedUntil = performance.now() + SPAWN_AFTER_CARD_MS;   // कार्ड बंद → कुछ देर नया spawn नहीं
             this._ctxCard = null;
             return;
         }
@@ -475,6 +513,16 @@ export class TutorialManager {
 
         // card hide करो → action phase शुरू
         this._cardVisible = false;
+
+        // ── maya चरण: card बंद होते ही punya → paapa → naama की दीक्षा शुरू ──
+        if (step.id === 'maya') {
+            if (!this._punyaSeen || !this._paapaSeen || !this._naamaSeen) {
+                this._waitingForCtxIntro = true;
+            } else {
+                this._onStepComplete();   // तीनों पहले देखी जा चुकी हैं — सीधे jaapa card
+            }
+        }
+        this._spawnBlockedUntil = performance.now() + SPAWN_AFTER_CARD_MS;   // forceSpawn इससे अछूता है
 
         // forced spawn trigger
         if (step.forceSpawn) {
@@ -505,6 +553,7 @@ export class TutorialManager {
         }
 
         if (this._done) return;
+        this._waitingForCtxIntro = false;
         this._done        = true;
         this._cardVisible = false;
         try {
@@ -521,11 +570,25 @@ export class TutorialManager {
      */
     checkCompletion(state) {
         if (this._done || this._cardVisible) return;
+
+        // स्क्रीन खाली होने का क्षण दर्ज करें (spawn-अंतर के लिए)
+        if (state.mayaActive) this._emptySince = 0;
+        else if (this._emptySince === 0) this._emptySince = performance.now();
         // ── antima-charana-wait: antimaCharana शुरू हो तो tunnel card दिखाएँ ──
         if (this._waitingForAntimaCharana) {
             if (state.antimaCharanaStarted) {
                 this._waitingForAntimaCharana = false;
                 this._cardVisible = true;
+            }
+            return;
+        }
+        // ── ctx-intro-wait: punya और paapa दोनों की दीक्षा हो चुकी + स्क्रीन खाली → jaapa card ──
+        if (this._waitingForCtxIntro) {
+            if (this._punyaSeen && this._paapaSeen && this._naamaSeen && !state.mayaActive) {
+                this._waitingForCtxIntro = false;
+                // maya चरण का अंत → jaapa card; (पुराने रास्ते में step पहले ही jaapa होता है)
+                if (TUTORIAL_STEPS[this._step].id === 'maya') this._onStepComplete();
+                else this._cardVisible = true;
             }
             return;
         }
@@ -628,8 +691,8 @@ export class TutorialManager {
             }
             this._afterFocus = null;   // क्रिया पूर्ण (या सीमा पूरी) → step-focus लौटे
         }
-        // क्रमिक step का कर्म-चरण
-        if (!this._done) {
+        // क्रमिक step का कर्म-चरण (ctx-परिचय के दौरान नहीं — तब punya/paapa की बारी है)
+        if (!this._done && !this._waitingForCtxIntro) {
             const f = STEP_FOCUS[TUTORIAL_STEPS[this._step]?.id];
             if (f) return f;
         }
@@ -647,6 +710,20 @@ export class TutorialManager {
         if (!this._done && this._cardVisible) {
             return STEP_FOCUS[TUTORIAL_STEPS[this._step]?.id] ?? null;
         }
+        return null;
+    }
+
+    /**
+     * क्रमिक tutorial के परिचय-चरण में इस क्षण spawn होने योग्य एकमात्र प्रकार।
+     * क्रम: punya (shuvha) → paapa (ashuvha) → naama। null = कोई रोक नहीं।
+     * main.js इसी से इंजन के गलत spawn को सही प्रकार से बदलता है।
+     * @returns {string|null}
+     */
+    allowedSpawnType() {
+        if (this._done || !this._waitingForCtxIntro) return null;
+        if (!this._punyaSeen) return 'shuvha';
+        if (!this._paapaSeen) return 'ashuvha';
+        if (!this._naamaSeen) return 'naama';
         return null;
     }
 
@@ -868,6 +945,15 @@ export class TutorialManager {
         if (TUTORIAL_STEPS[this._step].id === 'praarabdha') {
             this._waitingForPraarabdha = true;
             this._cardVisible = false;  // card छिपी रहेगी
+            return;
+        }
+
+        // ── jaapa चरण से पहले (maya चरण पूरा होने के बाद): punya → paapa की दीक्षा ──
+        // maya कार्ड हमेशा पहले आता है। दोनों कार्ड पहले देखे जा चुके हों तो परिचय छूट जाता है।
+        if (TUTORIAL_STEPS[this._step].id === 'jaapa'
+            && (!this._punyaSeen || !this._paapaSeen || !this._naamaSeen)) {
+            this._waitingForCtxIntro = true;
+            this._cardVisible = false;   // jaapa card अभी नहीं
             return;
         }
 
