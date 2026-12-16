@@ -873,8 +873,18 @@ function applyStartScreenLanguage() {
  * (iife बिल्ड में top-level await नहीं चलता, इसलिए async फ़ंक्शन में लपेटा गया)
  */
 async function bootstrapMoksha() {
-    await initLang();
-    // ← लाइन 815 से फ़ाइल के अंत तक का जो कोड locale पर निर्भर है, वह यहाँ आएगा
+    try {
+        await initLang();   // सहेजी भाषा की table लोड (hi हो तो dynamic import)
+
+        // ⚠️ नीचे का top-level कोड locale लोड होने से पहले चल चुका होता है (तब getLang() = 'en')।
+        // इसलिए असली भाषा आने पर UI को यहीं दोबारा sync करें।
+        applyTitles();
+        if (languageToggle) languageToggle.checked = (getLang() === 'hi'); // ON = हिंदी
+        applyStartScreenLanguage();
+    } finally {
+        // सही भाषा तैयार (या लोड विफल → English fallback): start-screen दिखाएँ
+        document.documentElement.classList.remove('i18n-pending');
+    }
 }
 bootstrapMoksha();
 
@@ -883,8 +893,7 @@ applyTitles();                        // page load पर सही भाषा
 onLangChange(() => applyTitles());    // हर भाषा-बदलाव पर दोबारा सेट करो
 
 if(languageToggle) languageToggle.checked = (getLang() === 'hi'); // ON = हिंदी (दाईं ओर)
-applyStartScreenLanguage();
-document.documentElement.classList.remove('i18n-pending');  // सही भाषा तैयार: start-screen दिखाएँ
+applyStartScreenLanguage();   // अंतिम sync bootstrapMoksha() में, locale लोड होने के बाद
 
 languageToggle?.addEventListener('change', async () => {
     languageToggle.disabled = true;   // locale लोड होते समय दोहरा toggle रोकें
