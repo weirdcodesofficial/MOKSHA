@@ -15,7 +15,7 @@
 An HTML5 browser game rooted in **Sanatan Shaashtra** and **Karmic Philosophy**.
 Control your chariot through the cosmic field, master your senses, burn your karma, and attain **Moksha**.
 
-⚠️ **Important Notice** This game requires a **keyboard** or a **gamepad**. For the best experience, please open it on a **desktop** or **laptop Chrome browser**.
+⚠️ **Important Notice** Play with a **keyboard**, a **gamepad**, or **touch controls**. Best experience: **Chrome** on a **desktop/laptop**. On old smartphones, use **[Opera GX]
 
 🎮 **[Play on itch.io](https://weirdcodes.itch.io/moksha)** &nbsp;|&nbsp;
 💛 **[Support on PayPal](https://paypal.me/pankajsharma18)**
@@ -956,7 +956,7 @@ If you like this spiritual and technical endeavour and wish to support it direct
 सनातन शास्त्र और **कर्म-दर्शन** पर आधारित एक HTML5 ब्राउज़र गेम।
 ब्रह्मांडीय क्षेत्र में अपने रथ का संचालन करें, इंद्रियों को साधें, अपने कर्मों को भस्म करें और **मोक्ष** प्राप्त करें।
 
-⚠️ **महत्वपूर्ण चेतावनी (Important Notice)** यह गेम खेलने के लिए **कीबोर्ड (Keyboard)** या **गेमपैड (Gamepad)** की आवश्यकता है। कृपया बेहतर अनुभव के लिए इसे अपने **डेस्कटॉप** या **लैपटॉप Chrome ब्राउज़र** पर ही खोलें।
+⚠️ **महत्वपूर्ण चेतावनी (Important Notice)** इस गेम को **कीबोर्ड**, **गेमपैड** या **टच कंट्रोल** से खेल सकते हैं। सर्वोत्तम अनुभव के लिए **डेस्कटॉप/लैपटॉप** पर **Chrome** का उपयोग करें। पुराने स्मार्टफ़ोन पर **[Opera GX]
 
 🎮 **[itch.io पर खेलें](https://weirdcodes.itch.io/moksha)** &nbsp;|&nbsp;
 💛 **[PayPal से सहयोग करें](https://paypal.me/pankajsharma18)**
