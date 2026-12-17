@@ -118,6 +118,7 @@ http://localhost:8080
 
 ### Browser
 - ✅ **Recommended:** Chrome (fully tested — smooth 60fps)
+- ✅ **Recommended for old smartphones:** [Opera GX Gaming Browser]
 - ⚠️ **Firefox:** gamepad auto-detect, audio autoplay blocked
 - ⚠️ **Edge / Safari:** untested
 - **Required APIs:** HTML5 Canvas 2D, RequestAnimationFrame, Web Audio API, Fetch, **ES6 Modules**
@@ -1058,6 +1059,7 @@ http://localhost:8080
 
 ### ब्राउज़र
 - ✅ **अनुशंसित:** Chrome (पूर्णतः परीक्षित — सहज 60fps)
+- ✅ **पुराने स्मार्टफ़ोन के लिए अनुशंसित:** [Opera GX गेमिंग ब्राउज़र]
 - ⚠️ **Firefox:** gamepad auto-detect, audio autoplay अवरुद्ध
 - ⚠️ **Edge / Safari:** अपरीक्षित
 - **आवश्यक APIs:** HTML5 Canvas 2D, RequestAnimationFrame, Web Audio API, Fetch, **ES6 Modules**
