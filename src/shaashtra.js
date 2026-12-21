@@ -1,38 +1,9 @@
-/**
- * ============================================================
- * src/shaashtra.js — मोक्ष शास्त्र-ग्रंथ (Wisdom Scroll)
- * ============================================================
- *
- * ESC / BACK पर खुलने वाला दार्शनिक विवेचन — 3 pages।
- *
- * ── क्यों अलग मॉड्यूल ───────────────────────────────────────
- *  i18n.js छोटे UI strings के लिए है (alerts, buttons)।
- *  शास्त्र एक लंबा सतत दस्तावेज़ है जिसमें markup और श्लोक हैं —
- *  उसे वहाँ मिलाने से दोनों ढूँढ़ना कठिन हो जाता।
- *
- * ── Block types ─────────────────────────────────────────────
- *  heading — अनुभाग-शीर्षक
- *  term    — <strong>label</strong> + विवरण (अधिकांश पंक्तियाँ)
- *  para    — सादा अनुच्छेद
- *  shloka  — ⚠️ मूल देवनागरी, कभी अनूदित नहीं (नियम E-1)
- *  note    — रंगीन चेतावनी/टिप्पणी
- *
- * ── शास्त्रीय नियम ──────────────────────────────────────────
- *  type:'shloka' के blocks दोनों भाषाओं में समान रहते हैं।
- *  इसलिए वे SHAASHTRA_SHLOKAS में एक ही बार लिखे जाते हैं और
- *  दोनों भाषाओं से id द्वारा referenced होते हैं — duplication
- *  नहीं, इसलिए एक जगह सुधारने पर दोनों भाषाओं में सुधरता है।
- * ============================================================
- */
-
-// ── श्लोक-कोश — भाषा-निरपेक्ष (नियम E-1) ─────────────────────
-// अर्थ भाषा के अनुसार बदलता है; मूल पाठ कभी नहीं।
 export const SHAASHTRA_SHLOKAS = {
     gita437: {
         text:   'यथैधांसि समिद्धोऽग्निर्भस्मसात्कुरुतेऽर्जुन।\nज्ञानाग्निः सर्वकर्माणि भस्मसात्कुरुते तथा॥',
         credit: { hi: 'गीता ४.३७', en: 'Bhagavad Gita 4.37' },
         meaning: {
-            hi: '',   // हिंदी पाठक के लिए अर्थ आसपास के गद्य में है
+            hi: '',
             en: 'The fire of knowledge reduces all karmas to ashes.',
         },
     },
@@ -61,8 +32,6 @@ export const SHAASHTRA_SHLOKAS = {
         },
     },
 };
-
-// ── Page 1: ब्रह्मांड विज्ञान ────────────────────────────────
 const PAGE_1 = {
     hi: {
         title: '🌀 ब्रह्मांड विज्ञान 🌀',
@@ -89,12 +58,10 @@ const PAGE_1 = {
         ],
     },
 };
-// ── Page 2: यंत्रिकी + अंतिम चरण + कर्मफल ────────────────────
 const PAGE_2 = {
     hi: {
         title: '⚙️ यंत्रिकी ⚙️',
         blocks: [
-            // ── नियंत्रण ──
             { type: 'term', label: '☸️ ⬅️ ➡️ | DPAD_LEFT/RIGHT | A/D (रथ संचालन)', text: 'रथ का संचालन करें।' },
             { type: 'note', text: '📱 Mobile: स्क्रीन पर virtual buttons (ॐ 🌿 🙏 💀 ♻️ 🐚 🪔) | 🔄 Gyroscope: device बाईं/दाईं झुकाएँ — iOS 13+ पर permission dialog।', color: '#a78bfa' },
             { type: 'term', label: '📿 नाम जाप : RT/R1 | SPACE', text: '1 नाम व्यय कर एक फैलती हुई आभा उत्पन्न करें।' },
@@ -107,15 +74,11 @@ const PAGE_2 = {
             { type: 'note', text: 'नाम अनुपलब्ध हो तो यंत्र-मार्ग।', color: '#7dd3fc' },
             { type: 'term', label: '🪔 ज्योति (दृष्टि-प्रकाश) : B | GAMEPAD B', text: 'पाप-अंधकार में दृष्टि पुनः प्राप्त करें।' },
             { type: 'note', text: 'पाप ≥ 3 होने पर दृष्टि अवरुद्ध।', color: '#ffe932' },
-
-            // ── चक्रवात ──
             { type: 'heading', text: '🌀 चक्रवात — माया का भय-रूप 🌀' },
             { type: 'term', label: '🌀 चक्रवात', text: 'संसार का भ्रम-तूफ़ान — 160px range में player को स्वयं की ओर खींचता है। अन्य शुभ/अशुभ माया को भी खींचता है।' },
             { type: 'term', label: 'ॐ नाम-मार्ग', text: 'नाम-जाप वलय चक्रवात को भस्म करती है — नाम सर्वशक्तिमान है।' },
             { type: 'term', label: '🐚 यंत्र-मार्ग', text: 'शंख-वलय (Y) भी चक्रवात नष्ट करती है — जब नाम संचित न हो।' },
             { type: 'note', text: '⚠️ सीधे टकराने पर +1 अशुभ कर्म — नाम या शंख ही एकमात्र रक्षा।', color: '#ff3232' },
-
-            // ── अंतिम चरण ──
             { type: 'heading', text: '🏔️ अंतिम चरण 🏔️' },
             { type: 'term', label: '🌌 भक्ति-मार्ग', text: '1 नाम → पुण्य भस्म | 5 नाम → पाप भस्म | 10 नाम → प्रारब्ध भस्म।' },
             { type: 'term', label: '🙏 समर्पित (50)', text: 'चेतना जागृत होती है — मोक्ष-पथ की ओर।' },
@@ -126,8 +89,6 @@ const PAGE_2 = {
             { type: 'term', label: '🤲 माँगने (संग्रह करने) की अवस्था', text: 'भक्ति-मार्ग में नाम और समर्पण का संग्रह — पूर्ण समर्पण (🙌) से पहले की अवस्था।' },
             { type: 'term', label: '🙌 पूर्ण समर्पण की अवस्था: ⬆️ | RB/R1 | W', text: 'भक्ति-मार्ग के भीतर समस्त पूर्ण समर्पण करें।' },
             { type: 'note', text: '⚠️ केवल "अंतिम चरण" (समय < 100s) में।', color: '#ff3232' },
-
-            // ── कर्मफल ──
             { type: 'heading', text: '⏳ कर्मफल ⏳' },
             { type: 'term', label: '🌿 पुण्य', text: 'अच्छे कर्म — सुखद, परंतु बंधन।' },
             { type: 'term', label: '🥀 पाप', text: 'बुरे कर्म — आघात + दृष्टि-भ्रम।' },
@@ -141,7 +102,6 @@ const PAGE_2 = {
     en: {
         title: '⚙️ Mechanics ⚙️',
         blocks: [
-            // ── Controls ──
             { type: 'term', label: '☸️ ⬅️ ➡️ | DPAD_LEFT/RIGHT | A/D (steer)', text: 'Steer the chariot.' },
             { type: 'note', text: '📱 Mobile: on-screen virtual buttons (ॐ 🌿 🙏 🌊 ♻️ 🐚 🪔) | 🔄 Gyroscope: tilt device left/right — iOS 13+ shows a permission dialog.', color: '#a78bfa' },
             { type: 'term', label: '📿 Naama-Japa : RT/R1 | SPACE', text: 'Spend 1 Naama to raise an expanding aura.' },
@@ -154,15 +114,11 @@ const PAGE_2 = {
             { type: 'note', text: 'The Yantra path — for when Naama is unavailable.', color: '#7dd3fc' },
             { type: 'term', label: '🪔 Jyoti (light of sight) : B | GAMEPAD B', text: 'Regain vision in the darkness of Paapa.' },
             { type: 'note', text: 'Vision is obscured once Paapa ≥ 3.', color: '#ffe932' },
-
-            // ── Chakravaata ──
             { type: 'heading', text: '🌀 Chakravaata — The face of fear in Maya 🌀' },
             { type: 'term', label: '🌀 Chakravaata', text: 'The storm of Samsara — pulls the player toward itself within a 160px range. Also drags nearby Shuvha and Ashuvha Maya into its vortex.' },
             { type: 'term', label: 'ॐ Naama-Maarga', text: 'The Naama-Japa ring burns the Chakravaata — Naama is all-powerful.' },
             { type: 'term', label: '🐚 Yantra-Maarga', text: 'The Shankha ring (Y) also destroys the Chakravaata — for when no Naama is available.' },
             { type: 'note', text: '⚠️ A direct collision adds +1 Ashuvha Karma — only Naama or Shankha can protect you.', color: '#ff3232' },
-
-            // ── Final phase ──
             { type: 'heading', text: '🏔️ The Final Phase 🏔️' },
             { type: 'term', label: '🌌 The Bhakti path', text: '1 Naama → burns Punya | 5 Naama → burns Paapa | 10 Naama → burns Praarabdha.' },
             { type: 'term', label: '🙏 Samarpita (50)', text: 'Chetana awakens — the path toward Moksha opens.' },
@@ -173,8 +129,6 @@ const PAGE_2 = {
             { type: 'term', label: '🤲 Seeking (gathering) state', text: 'On the Bhakti path, gathering Naama and surrender — the state before Poorna-Samarpana (🙌).' },
             { type: 'term', label: '🙌 Poorna-Samarpana state: ⬆️ | RB/R1 | W', text: 'Surrender completely while inside the Bhakti path.' },
             { type: 'note', text: '⚠️ Only during the final phase (Samaya < 100s).', color: '#ff3232' },
-
-            // ── Fruits of karma ──
             { type: 'heading', text: '⏳ Fruits of Karma ⏳' },
             { type: 'term', label: '🌿 Punya', text: 'Good karma — pleasant, yet bondage.' },
             { type: 'term', label: '🥀 Paapa', text: 'Bad karma — a strike, and clouded vision.' },
@@ -186,7 +140,6 @@ const PAGE_2 = {
         ],
     },
 };
-// ── Page 3: प्रतीकवाद ────────────────────────────────────────
 const PAGE_3 = {
     hi: {
         title: '👁️ प्रतीकवाद 👁️',
@@ -221,62 +174,38 @@ const PAGE_3 = {
         ],
     },
 };
-// ── सम्पूर्ण ग्रंथ ───────────────────────────────────────────
 export const SHAASHTRA_PAGES = [PAGE_1, PAGE_2, PAGE_3];
-
-/**
- * escapeHtml — पाठ को सुरक्षित बनाएँ।
- * सामग्री हमारी अपनी है, फिर भी innerHTML में जाने वाला हर पाठ
- * escape करना नियम है — भविष्य में कोई बाहरी अनुवाद जुड़ सकता है।
- */
 function escapeHtml(s) {
     return String(s ?? '')
         .replace(/&/g, '&amp;').replace(/</g, '&lt;')
         .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
-
-/**
- * renderShaashtraPage — एक page का HTML बनाएँ।
- *
- * @param {number} pageIndex — 0-based
- * @param {string} lang      — 'hi' | 'en'
- * @returns {string} — HTML string
- */
 export function renderShaashtraPage(pageIndex, lang) {
     const page = SHAASHTRA_PAGES[pageIndex]?.[lang]
-              ?? SHAASHTRA_PAGES[pageIndex]?.hi;      // fallback
+              ?? SHAASHTRA_PAGES[pageIndex]?.hi;
     if (!page) return '';
-
     let html = `<h3>${escapeHtml(page.title)}</h3>`;
-
     for (const b of page.blocks) {
         switch (b.type) {
             case 'heading':
                 html += `<h3>${escapeHtml(b.text)}</h3>`;
                 break;
-
             case 'para':
                 html += `<p>${escapeHtml(b.text)}</p>`;
                 break;
-
             case 'term':
-                // text वैकल्पिक है — न हो तो केवल label दिखाएँ (अनाथ ':' नहीं)
                 html += b.text
                     ? `<p><strong>${escapeHtml(b.label)} :</strong> ${escapeHtml(b.text)}</p>`
                     : `<p><strong>${escapeHtml(b.label)}</strong></p>`;
                 break;
-
             case 'note':
                 html += `<p><span style="color:${escapeHtml(b.color)};">${escapeHtml(b.text)}</span></p>`;
                 break;
-
             case 'shloka': {
-                // ⚠️ मूल देवनागरी दोनों भाषाओं में समान (नियम E-1)
                 const sh = SHAASHTRA_SHLOKAS[b.id];
                 if (!sh) break;
                 html += `<p style="text-align:center;margin:14px 0;">`
                      +  `<em style="color:#ffecb4;">`
-                     // बहु-पंक्ति श्लोक — '\n' को <br> बनाएँ (escape के बाद, सुरक्षित)
                      +  escapeHtml(sh.text).replace(/\n/g, '<br>')
                      +  `</em>`;
                 const meaning = sh.meaning?.[lang];
