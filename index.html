@@ -7,9 +7,6 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>ॐ</text></svg>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>मोक्ष</title>
-
-    <!-- Social share meta tags-->
-
     <meta property="og:title" content="मोक्ष — Moksha">
     <meta property="og:description" content="जीवन और मृत्यु के चक्र से मुक्त हों। A spiritual HTML5 game rooted in Sanatan Shaashtra.">
     <meta property="og:image" content="https://raw.githubusercontent.com/weirdcodesofficial/MOKSHA/main/assets/wclog.png">
@@ -30,27 +27,21 @@
             href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap"
             rel="stylesheet">
     </noscript>
-
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-<!-- ── HUD Overlay — scale-independent, full viewport width ── -->
 <div id="ui-overlay">
-        <!-- Row 1: आत्म-स्थिति — पुनर्जन्म, चेतना, दृष्टि, पूर्ण-समर्पण -->
         <div class="stat-row">
             <div class="stat-line" id="punaraJanma"    data-i18n-title="stat.punarjanma"   style="color:#f87171;background:rgba(248,113,113,0.07);border:1px solid rgba(248,113,113,0.2);font-size:9.5px;padding:4px 7px;opacity:0.9;">♻️ 0</div>
             <div class="stat-line" id="chetana"         data-i18n-title="stat.chetana"       style="color:#93c5fd;background:rgba(147,197,253,0.07);border:1px solid rgba(147,197,253,0.2);font-size:9.5px;padding:4px 7px;opacity:0.9;">😴</div>
             <div class="stat-line" id="drishti"         data-i18n-title="stat.drishti"      style="color:#ffe9a8;background:rgba(255,215,0,0.05);border:1px solid rgba(255,215,0,0.15);font-size:9.5px;padding:4px 7px;opacity:0.9;">☀️</div>
             <div class="stat-line" id="poornaSamarpana"  data-i18n-title="stat.poornaSamarpana" style="color:#fde68a;background:rgba(253,230,138,0.05);border:1px solid rgba(253,230,138,0.15);font-size:9.5px;padding:4px 7px;opacity:0.9;">🤲</div>
         </div>
-        <!-- Row 2: कर्म-त्रय — पुण्य, पाप, प्रारब्ध -->
         <div class="stat-row">
             <div class="stat-line" id="punya"     data-i18n-title="stat.punya"    style="color:#32ff32;background:rgba(50,255,50,0.07);border:1px solid rgba(50,255,50,0.2);">🌿 0</div>
             <div class="stat-line" id="paap"      data-i18n-title="stat.paap"      style="color:#ff3232;background:rgba(255,50,50,0.07);border:1px solid rgba(255,50,50,0.2);">🥀 0</div>
             <div class="stat-line" id="praarabdha" data-i18n-title="stat.praarabdha" style="color:#a78bfa;background:rgba(167,139,250,0.07);border:1px solid rgba(167,139,250,0.2);">📜 0</div>
         </div>
-        <!-- Row 3: संग्रह — नाम, कृपा, शंख, ज्योति, समर्पित -->
         <div class="stat-row">
             <div class="stat-line" id="naama"        data-i18n-title="stat.naama"      style="color:#fff;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);">ॐ 0</div>
             <div class="stat-line" id="kripa"        data-i18n-title="stat.kripa"     style="color:#ffe9a8;background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.25);font-size:9.5px;padding:4px 7px;opacity:0.9;">✋ 0</div>
@@ -58,24 +49,16 @@
             <div class="stat-line" id="jyoti"        data-i18n-title="stat.jyoti"  style="color:#ffe932;background:rgba(255,233,50,0.08);border:1px solid rgba(255,233,50,0.25);font-size:9.5px;padding:4px 7px;opacity:0.9;">🪔 0</div>
             <div class="stat-line" id="samarpita"    data-i18n-title="stat.samarpita"  style="color:#fb923c;background:rgba(251,146,60,0.07);border:1px solid rgba(251,146,60,0.2);font-size:9.5px;padding:4px 7px;opacity:0.9;">🙏 0 / 50</div>
         </div>
-        <!-- Row 4: यात्रा-स्थिति — गति, श्वास, समय -->
         <div class="stat-row">
             <div class="stat-line" id="samaya-gatee"  data-i18n-title="stat.samayaGatee"  style="color:#e9d5ff;background:rgba(233,213,255,0.07);border:1px solid rgba(233,213,255,0.2);">⚡ 100%</div>
             <div class="stat-line" id="shareera-gatee"  data-i18n-title="stat.shareeraGatee"  style="color:#67e8f9;background:rgba(103,232,249,0.07);border:1px solid rgba(103,232,249,0.2);">🚶 100%</div>
             <div class="stat-line" id="ui-swaansa" data-i18n-title="stat.swaansa" style="color:#93c5fd;background:rgba(147,197,253,0.07);border:1px solid rgba(147,197,253,0.2);">🌬️ <span id="ui-swaansa-val" class="breathing-text" style="display:inline-block;width:12px;text-align:center;font-weight:800;">10</span></div>
             <div class="stat-line" id="ui-samaya"  data-i18n-title="stat.samaya"  style="color:#ffffff;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.2);">⏳<span id="ui-samaya-val" style="display:inline-block;width:44px;text-align:center;font-weight:800;text-shadow:0 0 10px rgba(255,255,255,0.4);">2880s</span></div>
         </div>
-
-</div><!-- /#ui-overlay -->
-
-<!-- ── Outer wrapper: canvas scale होगा, HUD नहीं ── -->
+</div>
 <div id="moksha-outer">
 <main id="gameContainer">
-
-    <!-- sci-fi radar sweep overlay (decorative) -->
     <div id="scifi-scan-sweep"></div>
-
-    <!-- ── Start Screen ── -->
     <div id="start-screen"
         style="position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,1);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:50;">
         <h1 id="start-title" class="scifi-title"
@@ -97,22 +80,14 @@
         <button id="start-btn" disabled
             style="padding:15px 40px;font-size:24px;font-weight:bold;background:rgba(255,100,20,0.18);color:#ffa600;border:2px solid rgba(255,120,30,0.75);border-radius:8px;cursor:pointer;font-family:'Noto Sans Devanagari',sans-serif;box-shadow:0 0 18px rgba(255,120,30,0.45);transition:transform 0.2s,opacity 0.2s;">
             खेल प्रारंभ करें</button>
-            <!-- गुरु-दीक्षा — पहले खिलाड़ियों के लिए tutorial reset button -->
             <button id="tutorial-btn" disabled style="margin-top:14px;padding:10px 28px;font-size:15px;font-weight:700;font-family:'Noto Sans Devanagari',sans-serif;background:rgba(255,140,0,0.07);border-radius:6px;cursor:pointer;letter-spacing:0.5px;transition:transform 0.18s ease,border-color 0.18s ease,box-shadow 0.18s ease;">🕉️ गुरु-दीक्षा देखें</button>
         <div id="credits">Developed by Weird Codes</div>
     </div>
-
-
-
-    <!-- ── Canvas ── -->
     <canvas id="gameCanvas" width="600" height="680"></canvas>
-    <!-- ── Alert Box ── -->
     <div id="alert-box"
         style=" display:none;position:absolute;bottom:30px;left:0;width:100%;font-family:'Orbitron',sans-serif;font-size:9.5px;color:rgb(255,255,255);font-weight:600;text-align:center;text-transform:uppercase;letter-spacing:1.2px;background:rgba(0,0,0,0.85);padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06);z-index:6;">
         सारथी ⬅️ ➡️ या A/D से घोड़ों को संचालित करे। पुण्य से वैराग्य के लिए ⬇️ या S दबाएं।
     </div>
-
-    <!-- ── End Screen Overlay ── -->
     <div id="screen-overlay"
         style="position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;z-index:10;">
         <h1 id="overlay-title"
@@ -122,7 +97,6 @@
             style="font-family:'Rajdhani',sans-serif;font-size:15px;line-height:1.8;color:rgba(255,255,255,0.55);max-width:80%;font-weight:500;"></p>
         <p id="restart-hint-text" style="font-family:'Orbitron',sans-serif;color:rgba(255,255,255,0.2);margin-top:32px;font-size:10px;letter-spacing:3px;font-weight:700;text-transform:uppercase;">
             'R' दबाएं जीवन रथ को पुनः आरंभ करने के लिए</p>
-        <!-- पुनर्जन्म बटन — प्रलय/पुनर्जन्म screen पर; मोक्ष पर hidden रहेगा -->
         <button id="punarjanma-btn"
             style="display:none;margin-top:24px;padding:12px 36px;font-size:16px;font-weight:700;
                    font-family:'Noto Sans Devanagari',sans-serif;color:#fff;
@@ -140,8 +114,6 @@
             🏠 मुख्य पृष्ठ
         </button>        
     </div>
-
-    <!-- ── Stambhan (Pause) Overlay ── -->
     <div id="viraama-overlay">
         <div class="viraama-content">
             <h2>॥ स्तम्भन ॥</h2>
@@ -151,8 +123,6 @@
             <button id="quit-btn">छोड़ें</button>
         </div>
     </div>
-
-    <!-- ── Shaashtra (Knowledge) Overlay ── -->
     <div id="shaashtra-overlay">
         <div class="shaashtra-content">
             <button id="shaashtra-close-btn" title="बंद करें">✕</button>
@@ -160,31 +130,23 @@
                 <h2>॥ शास्त्र ॥</h2>
                 <p>रथ का ज्ञान</p>
             </div>
-
             <div class="shaashtra-body" id="shaashtra-body">
-                <!-- ⚠️ सामग्री अब src/shaashtra.js में है — यहाँ केवल खाली container।
-                    main.js की updateShaashtraPage() इन्हें भाषा के अनुसार भरती है। -->
                 <div class="shaashtra-page active" id="shaashtra-page-1"></div>
                 <div class="shaashtra-page" id="shaashtra-page-2"></div>
                 <div class="shaashtra-page" id="shaashtra-page-3"></div>
-            </div><!-- /.shaashtra-body -->
-
+            </div>
             <div class="shaashtra-footer" style="justify-content:center;">
-                <!-- पाठ main.js की updateShaashtraPage() भरती है -->
                 <button id="shaashtra-nav-btn"></button>                
             </div>
-        </div><!-- /.shaashtra-content -->
-    </div><!-- /#shaashtra-overlay -->
-
-    <!-- ── Loading / Readiness Overlay (highest z-index) ── -->
+        </div>
+    </div>
     <div id="loading-overlay">
         <div class="loading-icon">⚠️</div>
         <div class="loading-text" id="loading-overlay-text">रथ तैयार हो रहा है...</div>
     </div>
 
-</main><!-- /#gameContainer -->
-</div><!-- /#moksha-outer -->
-<!-- ── Footer (mode badge + HUD controls) — screen bottom पर ── -->
+</main>
+</div>
 <div id="ui-footer">
     <span id="mode-badge" class="mode-badge" data-i18n-title="hud.modeCheckingTip">⏳ Checking...</span>
     <div id="hud-controls">
@@ -197,11 +159,7 @@
         </div>
     </div>
 </div>
-
-<!-- ── Touch Controls Overlay (mobile only — viewport-level, scale-independent) ── -->
 <div id="touch-controls">
-
-    <!-- Left cluster: Movement (gyro replaces ◀ ▶ when supported) -->
     <div class="touch-cluster touch-cluster-left">
         <div class="touch-steer-slot">
             <button id="gyro-btn" type="button" class="touch-btn touch-btn-xl" style="display:none;">🌀</button>
@@ -211,16 +169,12 @@
             </div>
         </div>
     </div>
-
-    <!-- Center cluster: Secondary actions -->
     <div class="touch-cluster touch-cluster-center">
         <div class="touch-btn touch-btn-sm" data-key="y">🐚</div>
         <div class="touch-btn touch-btn-sm" data-key="b">🪔</div>
         <div class="touch-btn touch-btn-sm" data-key="escape">📜</div>
         <div class="touch-btn touch-btn-sm" data-key="f">⏸</div>
     </div>
-
-    <!-- Right cluster: Primary actions -->
     <div class="touch-cluster touch-cluster-right">
         <div class="touch-btn touch-btn-primary" data-key="space">ॐ</div>
         <div class="touch-secondary-row">
@@ -228,18 +182,7 @@
             <div class="touch-btn touch-btn-md" data-key="w">🙌</div>
         </div>
     </div>
-
 </div>
-
-
-<!-- ====================== SCRIPTS ======================
-     ⚠️  लोड-क्रम महत्वपूर्ण:
-     1. audio.js  — audio.js — ES6 default export (AudioManager singleton)
-     2. main.js   — ES6 module (type="module" — always deferred)
-     audio.js में window.AudioManager assign होता है जिसे main.js
-     window.AudioManager से पढ़ता है।
-================================================================ -->
 <script type="module" src="src/main.js"></script>
-
 </body>
 </html>
