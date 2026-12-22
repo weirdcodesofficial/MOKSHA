@@ -774,7 +774,7 @@ export const Renderer = {
                 ctx.font      = "700 9px 'Orbitron', sans-serif";
                 ctx.fillStyle = "rgba(180, 255, 180, 0.85)";
                 ctx.shadowBlur = 0;
-                ctx.fillText(t('hud.punyaTimerLabel') + pendingGoodKarmaCount, timerCx, baseY - 13);                // countdown
+                ctx.fillText(t('hud.punyaTimerLabel') + pendingGoodKarmaCount, timerCx, baseY - 13);
                 ctx.font      = "900 " + (20 + pulse * 3) + "px 'Orbitron', sans-serif";
                 ctx.fillStyle = "#ffffff";
                 ctx.shadowBlur = sb(12 + pulse * 10); ctx.shadowColor = "#00ff00";
