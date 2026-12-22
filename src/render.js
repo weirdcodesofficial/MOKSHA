@@ -1381,6 +1381,18 @@ export const Renderer = {
         const BTN_W  = 160;
         const BTN_X  = (W - BTN_W) / 2;
         const BTN_Y  = CARD_Y + CARD_H - BTN_H - 14;
+        if (Renderer._tutorialFocus) {
+            const isSkip = Renderer._tutorialFocus === 'skip';
+            context.save();
+            context.strokeStyle = '#ffd07a';
+            context.lineWidth   = 3;
+            context.beginPath();
+            context.roundRect(
+                (isSkip ? SKIP_X : BTN_X) - 4, (isSkip ? SKIP_Y : BTN_Y) - 4,
+                (isSkip ? SKIP_W : BTN_W) + 8, (isSkip ? SKIP_H : BTN_H) + 8, 8);
+            context.stroke();
+            context.restore();
+        }        
 
         if (card.resolved) {
             context.font         = "700 11px 'Orbitron', sans-serif";

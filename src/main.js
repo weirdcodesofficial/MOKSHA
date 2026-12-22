@@ -1,3 +1,4 @@
+import { createMenuNav } from './gamepadNav.js';
 import { initLang, setLang, getLang, t, tLines, onLangChange, applyTitles } from './i18n.js';
 import { Renderer }     from './render.js';
 import { KarmaEngine, SAMAYA_PRAARAMBHIKA }  from './engine.js';
@@ -5,6 +6,59 @@ import Audio from './audio.js';
 import { TutorialManager } from './tutorial.js';
 import { renderShaashtraPage } from './shaashtra.js';
 import { TouchControls, GyroscopeControls } from './touch.js';
+const byId      = (id) => document.getElementById(id);
+const clickId   = (id) => () => byId(id)?.click();
+const clickItem = (el) => el?.click();
+const toggleHelp = () => toggleShaashtra();
+
+function cardButton(name, onClick) {
+    return {
+        closest: () => null,
+        classList: {
+            add:    () => { Renderer._tutorialFocus = name; },
+            remove: () => { Renderer._tutorialFocus = null; },
+        },
+        click: onClick,
+    };
+}
+const cardContinue = cardButton('continue', () => tutorial.dismiss());
+const cardSkip     = cardButton('skip',     () => tutorial.skip());
+const { A, B, BACK, START, LT } = { A: 0, B: 1, BACK: 8, START: 9, LT: 6 };
+
+const menuNav = createMenuNav([
+    {
+        name: 'shaashtra',
+        isOpen: () => engine.isShaashtraVisible,
+        onFrame: handleShaashtraGamepadNav,
+        actions: { [A]: clickId('shaashtra-nav-btn'), [B]: toggleHelp, [BACK]: toggleHelp },
+    },
+    {
+        name: 'tutorial',
+        isOpen: () => isGameStarted && tutorial.hasActiveCard(),
+        items: () => tutorial.getCurrentCard()?.resolved ? [cardContinue] : [cardContinue, cardSkip],
+        initial: cardContinue,
+        actions: { [A]: clickItem, [START]: () => tutorial.dismiss(), [BACK]: toggleHelp },
+    },
+    {
+        name: 'end',
+        isOpen: () => isGameStarted && byId('screen-overlay')?.style.display === 'flex',
+        items: () => [byId('punarjanma-btn'), byId('home-btn-end')],
+        actions: { [A]: clickItem, [BACK]: toggleHelp, [LT]: () => dispatchKey('keydown', 'r') },
+    },
+    {
+        name: 'pause',
+        isOpen: () => isGameStarted && engine.isPaused && !engine.gameOver,
+        items: () => [...document.querySelectorAll('.viraama-content button')],
+        actions: { [A]: clickItem, [BACK]: toggleHelp, [B]: clickId('resume-btn'), [START]: clickId('resume-btn') },
+    },
+    {
+        name: 'home',
+        isOpen: () => !isGameStarted && !startBtn.disabled,
+        items: () => [languageToggle, startBtn, tutorialBtn],
+        initial: document.getElementById('start-btn'),
+        actions: { [A]: clickItem, [BACK]: toggleHelp, [START]: clickId('start-btn') },
+    },
+]);
 const AM = Audio;
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d', {
@@ -172,6 +226,48 @@ function handleShaashtraGamepadNav(gp) {
         if (body) body.scrollTop += stickY * 6 * 2;
     }
 }
+
+const PAUSE_STICK_THRESHOLD = 0.5;
+const pauseButtons = [...document.querySelectorAll('.viraama-content button')];
+let pauseFocusIndex = -1;
+
+function setPauseFocus(index) {
+    const count = pauseButtons.length;
+    pauseFocusIndex = (index + count) % count;
+    pauseButtons.forEach((btn, i) => btn.classList.toggle('gp-focus', i === pauseFocusIndex));
+}
+
+function clearPauseFocus() {
+    if (pauseFocusIndex === -1) return;
+    pauseButtons.forEach(btn => btn.classList.remove('gp-focus'));
+    pauseFocusIndex = -1;
+}
+
+function handlePauseGamepadNav(gp) {
+    const pressed = (i) => !!gp.buttons[i]?.pressed;
+    const stickX  = gp.axes[0] || 0;
+    const stickY  = gp.axes[1] || 0;
+    const prev = pressed(GAMEPAD_BUTTON.DPAD_LEFT) || pressed(GAMEPAD_BUTTON.DPAD_UP)
+        || stickX < -PAUSE_STICK_THRESHOLD || stickY < -PAUSE_STICK_THRESHOLD;
+    const next = pressed(GAMEPAD_BUTTON.DPAD_RIGHT) || pressed(GAMEPAD_BUTTON.DPAD_DOWN)
+        || stickX > PAUSE_STICK_THRESHOLD || stickY > PAUSE_STICK_THRESHOLD;
+
+    if (pauseFocusIndex === -1) setPauseFocus(0);
+
+    handleShaashtraDirection('pause_prev', prev, () => setPauseFocus(pauseFocusIndex - 1));
+    handleShaashtraDirection('pause_next', next, () => setPauseFocus(pauseFocusIndex + 1));
+    const CONFIRM_INDEX = 0;
+    const backDown      = pressed(GAMEPAD_BUTTON.BACK);
+    const confirmDown   = pressed(CONFIRM_INDEX);
+
+    gpButtonStates[GAMEPAD_BUTTON.BACK] = backDown;
+    gpButtonStates[CONFIRM_INDEX]       = confirmDown;
+
+    handleShaashtraDirection('pause_select', backDown || confirmDown,
+        () => pauseButtons[pauseFocusIndex].click());
+    handleDiscreteButton(gp, GAMEPAD_BUTTON.START, 'f');
+}
+
 function pollGamepad() {
     if (gamepadIndex === null) {
         const pads = navigator.getGamepads();
@@ -186,30 +282,29 @@ function pollGamepad() {
     const stickX    = gp.axes[0] || 0;
     const dpadLeft  = !!gp.buttons[GAMEPAD_BUTTON.DPAD_LEFT]?.pressed;
     const dpadRight = !!gp.buttons[GAMEPAD_BUTTON.DPAD_RIGHT]?.pressed;
-    const _tStartPressed = !!gp.buttons[GAMEPAD_BUTTON.START]?.pressed;
-    if (_tStartPressed && !gpButtonStates['_tut_start'] && (!tutorial.isDone() || tutorial.hasActiveCard())) {
-        tutorial.dismiss();
-    }
-    gpButtonStates['_tut_start'] = _tStartPressed;
 
-    if (engine.isShaashtraVisible) {
-        handleShaashtraGamepadNav(gp);
+    const isPauseMenuOpen = engine.isPaused && !engine.gameOver && !engine.isShaashtraVisible;
+    if (!isPauseMenuOpen) clearPauseFocus();
+    if (menuNav.update(gp)) {
+        gp.buttons.forEach((b, i) => { gpButtonStates[i] = b.pressed; });
         keys['arrowleft'] = false; keys['arrowright'] = false;
-    } else {
-        const gpLeft  = (stickX < -GAMEPAD_DEADZONE) || dpadLeft;
-        const gpRight = (stickX > GAMEPAD_DEADZONE)  || dpadRight;
-        keys['arrowleft']  = gpLeft  || (gyro.isActive() && keys['arrowleft']);
-        keys['arrowright'] = gpRight || (gyro.isActive() && keys['arrowright']);
-        handleDiscreteButton(gp, GAMEPAD_BUTTON.RT,    ' ');
-        handleDiscreteButton(gp, GAMEPAD_BUTTON.X,     's');
-        handleDiscreteButton(gp, GAMEPAD_BUTTON.RB,    'arrowup');
-        handleDiscreteButton(gp, GAMEPAD_BUTTON.LB,    'q');
-        handleDiscreteButton(gp, GAMEPAD_BUTTON.LT,    'r');
-        handleDiscreteButton(gp, GAMEPAD_BUTTON.START, 'f');
-        handleDiscreteButton(gp, GAMEPAD_BUTTON.Y,     'y');
-        handleDiscreteButton(gp, GAMEPAD_BUTTON.B,     'b');
+        return;
     }
-    handleDiscreteButton(gp, GAMEPAD_BUTTON.BACK, 'Escape');
+
+    const gpLeft  = (stickX < -GAMEPAD_DEADZONE) || dpadLeft;
+    const gpRight = (stickX > GAMEPAD_DEADZONE)  || dpadRight;
+    keys['arrowleft']  = gpLeft  || (gyro.isActive() && keys['arrowleft']);
+    keys['arrowright'] = gpRight || (gyro.isActive() && keys['arrowright']);
+    handleDiscreteButton(gp, GAMEPAD_BUTTON.RT,    ' ');
+    handleDiscreteButton(gp, GAMEPAD_BUTTON.X,     's');
+    handleDiscreteButton(gp, GAMEPAD_BUTTON.RB,    'arrowup');
+    handleDiscreteButton(gp, GAMEPAD_BUTTON.LB,    'q');
+    handleDiscreteButton(gp, GAMEPAD_BUTTON.LT,    'r');
+    handleDiscreteButton(gp, GAMEPAD_BUTTON.START, 'f');
+    handleDiscreteButton(gp, GAMEPAD_BUTTON.Y,     'y');
+    handleDiscreteButton(gp, GAMEPAD_BUTTON.B,     'b');
+    handleShaashtraDirection(GAMEPAD_BUTTON.BACK,
+        !!gp.buttons[GAMEPAD_BUTTON.BACK]?.pressed, toggleShaashtra);
 }
 function updateShaashtraPage() {
     const lang  = getLang();
@@ -292,6 +387,8 @@ window.addEventListener('keydown', (e) => {
         if (!tutorial.isDone() || tutorial.hasActiveCard()) { tutorial.skip(); return; }
         toggleShaashtra(); return;
     }
+    const isPauseMenuOpen = engine.isPaused && !engine.gameOver && !engine.isShaashtraVisible;
+    if (!isPauseMenuOpen) clearPauseFocus();
     if (engine.isShaashtraVisible) {
         const body = document.getElementById('shaashtra-body');
         if (key === 'arrowleft'  && currentShaashtraPage > 1) { currentShaashtraPage--; updateShaashtraPage(); if (body) body.scrollTop = 0; }
@@ -404,6 +501,9 @@ function goHome() {
     AM?.updateAmbientVolumes();
     _showStartScreen();
     startScreenGpState.start = true;
+    startScreenGpState.confirm = true;
+    homeFocusIndex = -1;
+    startScreenGpState.back  = true;
     requestAnimationFrame(pollGamepadOnStartScreen);
 }
 document.getElementById('home-btn-end')?.addEventListener('click', goHome);
@@ -525,6 +625,7 @@ function _enforceSpawnOrder(allowed) {
 lastTime = performance.now();
 function gameLoop(ts) {
     pollGamepad();
+    if (!isGameStarted) return;
     if (engine.isShaashtraVisible && shaashtraBody) {
         if (shaashtraKeyState.up)   shaashtraBody.scrollTop -= 6;
         if (shaashtraKeyState.down) shaashtraBody.scrollTop += 6;
@@ -689,27 +790,51 @@ window.addEventListener('pageshow', (e) => {
     if (languageToggle) languageToggle.checked = (getLang() === 'hi');
     applyStartScreenLanguage();
 });
+
+const HOME_CONFIRM_INDEX   = 0;
+const HOME_STICK_THRESHOLD = 0.5;
+const homeItems = [languageToggle, startBtn, tutorialBtn].filter(Boolean);
+let homeFocusIndex = -1;
+
+function setHomeFocus(index) {
+    const count = homeItems.length;
+    homeFocusIndex = (index + count) % count;
+    homeItems.forEach((el, i) => {
+        const target = el === languageToggle ? el.closest('.language-switch') : el;
+        target?.classList.toggle('gp-focus', i === homeFocusIndex);
+    });
+}
+
+function handleHomeGamepadNav(gp) {
+    const pressed = (i) => !!gp.buttons[i]?.pressed;
+    const stickX  = gp.axes[0] || 0;
+    const stickY  = gp.axes[1] || 0;
+    const prev = pressed(GAMEPAD_BUTTON.DPAD_UP) || pressed(GAMEPAD_BUTTON.DPAD_LEFT)
+        || stickY < -HOME_STICK_THRESHOLD || stickX < -HOME_STICK_THRESHOLD;
+    const next = pressed(GAMEPAD_BUTTON.DPAD_DOWN) || pressed(GAMEPAD_BUTTON.DPAD_RIGHT)
+        || stickY > HOME_STICK_THRESHOLD || stickX > HOME_STICK_THRESHOLD;
+    const confirmDown = pressed(HOME_CONFIRM_INDEX);
+    const confirmRise = confirmDown && !startScreenGpState.confirm;
+    startScreenGpState.confirm = confirmDown;
+
+    if (homeFocusIndex === -1) setHomeFocus(homeItems.indexOf(startBtn));
+
+    handleShaashtraDirection('home_prev', prev, () => setHomeFocus(homeFocusIndex - 1));
+    handleShaashtraDirection('home_next', next, () => setHomeFocus(homeFocusIndex + 1));
+
+    if (confirmRise) {
+        gpButtonStates[HOME_CONFIRM_INDEX] = true;
+        homeItems[homeFocusIndex].click();
+    }
+}
+
 function pollGamepadOnStartScreen() {
     if (isGameStarted) return;
-    const pads = navigator.getGamepads();
-    let gp = null;
-    for (let i = 0; i < pads.length; i++) { if (pads[i]) { gp = pads[i]; break; } }
+    const gp = [...navigator.getGamepads()].find(Boolean);
     if (gp) {
-        const startBtnGp   = gp.buttons[GAMEPAD_BUTTON.START];
-        const startPressed  = !!(startBtnGp?.pressed);
-        const startRise     = startPressed && !startScreenGpState.start;
-        startScreenGpState.start = startPressed;
-        if (startRise && !engine.isShaashtraVisible) {
-            gpButtonStates[GAMEPAD_BUTTON.START] = true;
-            startBtn?.click();
-        }
-        const backBtnGp  = gp.buttons[GAMEPAD_BUTTON.BACK];
-        const backPressed = !!(backBtnGp?.pressed);
-        const backRise    = backPressed && !startScreenGpState.back;
-        startScreenGpState.back = backPressed;
-        if (backRise) dispatchKey('keydown', 'Escape');
-        if (engine.isShaashtraVisible) handleShaashtraGamepadNav(gp);
-}
+        gp.buttons.forEach((b, i) => { gpButtonStates[i] = b.pressed; });
+        menuNav.update(gp);
+    }
     requestAnimationFrame(pollGamepadOnStartScreen);
 }
 requestAnimationFrame(pollGamepadOnStartScreen);

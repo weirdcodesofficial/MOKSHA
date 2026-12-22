@@ -278,9 +278,23 @@ button.hud-icon-btn:hover {
     text-transform: uppercase;
     transition: 0.2s;
 }
-.viraama-content button:hover {
+.viraama-content button:hover,
+.viraama-content button.gp-focus {
     background: rgba(255, 120, 30, 0.25);
     filter: drop-shadow(0 0 8px rgba(255, 120, 30, 0.6));
+}
+.viraama-content button.gp-focus {
+    outline: 2px solid #ffd07a;
+    outline-offset: 3px;
+}
+.language-switch.gp-focus {
+    outline: 3px solid #ffd07a;
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+.gp-focus {
+    outline: 3px solid #ffd07a !important;
+    outline-offset: 4px;
 }
 #shaashtra-overlay {
     position: absolute;
